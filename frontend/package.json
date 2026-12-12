@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "generate:types": "openapi-typescript ../backend/openapi.json -o src/lib/api-types.generated.ts",
-    "check:contracts": "node scripts/check-contracts.mjs"
+    "check:contracts": "node scripts/check-contracts.mjs",
+    "test:campaigns": "node --experimental-strip-types --test scripts/test-campaigns.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.66.0",

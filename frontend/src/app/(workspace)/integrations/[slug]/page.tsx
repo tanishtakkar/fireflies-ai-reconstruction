@@ -18,12 +18,12 @@ export default async function IntegrationDetailPage({
     return (
       <div className="mx-auto max-w-2xl px-6 py-16 text-center">
         <h1 className="text-xl font-semibold text-white">Connector not found</h1>
-        <p className="mt-2 text-sm text-[#9CA3AF]">
+        <p className="mt-2 text-sm text-[#A0A0A0]">
           The requested integration slug does not exist in the demo catalog.
         </p>
         <Link
           href="/integrations"
-          className="mt-5 inline-block rounded-lg bg-[#7C4DFF] px-4 py-2 text-xs font-semibold text-white"
+          className="mt-5 inline-block rounded-lg bg-[#7045EA] px-4 py-2 text-xs font-semibold text-white"
         >
           Return to Connectors
         </Link>

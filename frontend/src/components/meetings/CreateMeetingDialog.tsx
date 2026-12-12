@@ -75,7 +75,7 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
     >
       <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
         <div>
-          <label htmlFor="new-meeting-title" className="block font-medium text-[#D1D5DB]">
+          <label htmlFor="new-meeting-title" className="block font-medium text-[#D4D4D4]">
             Meeting Title *
           </label>
           <input
@@ -85,12 +85,12 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Q1 Architecture Sync"
-            className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-sm text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-sm text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="new-meeting-desc" className="block font-medium text-[#D1D5DB]">
+          <label htmlFor="new-meeting-desc" className="block font-medium text-[#D4D4D4]">
             Description
           </label>
           <textarea
@@ -99,20 +99,20 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Optional meeting agenda or context"
-            className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="new-meeting-platform" className="block font-medium text-[#D1D5DB]">
+            <label htmlFor="new-meeting-platform" className="block font-medium text-[#D4D4D4]">
               Platform
             </label>
             <select
               id="new-meeting-platform"
               value={platform}
               onChange={(e) => setPlatform(e.target.value as MeetingPlatform)}
-              className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
             >
               <option value="google_meet">Google Meet</option>
               <option value="zoom">Zoom</option>
@@ -122,7 +122,7 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
             </select>
           </div>
           <div>
-            <label htmlFor="new-meeting-duration" className="block font-medium text-[#D1D5DB]">
+            <label htmlFor="new-meeting-duration" className="block font-medium text-[#D4D4D4]">
               Duration (mins)
             </label>
             <input
@@ -131,13 +131,13 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
               min={0}
               value={durationMins}
               onChange={(e) => setDurationMins(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="new-meeting-participants" className="block font-medium text-[#D1D5DB]">
+          <label htmlFor="new-meeting-participants" className="block font-medium text-[#D4D4D4]">
             Participants (comma-separated)
           </label>
           <input
@@ -145,12 +145,12 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
             type="text"
             value={participantsText}
             onChange={(e) => setParticipantsText(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="new-meeting-topics" className="block font-medium text-[#D1D5DB]">
+          <label htmlFor="new-meeting-topics" className="block font-medium text-[#D4D4D4]">
             Topics (comma-separated)
           </label>
           <input
@@ -158,7 +158,7 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
             type="text"
             value={topicsText}
             onChange={(e) => setTopicsText(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
           />
         </div>
 
@@ -172,14 +172,14 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-[#D1D5DB] hover:bg-white/5"
+            className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-[#D4D4D4] hover:bg-white/5"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={createMeeting.isPending}
-            className="rounded-lg bg-[#7C4DFF] px-4 py-2 font-semibold text-white hover:bg-[#6B3BF5] disabled:opacity-50"
+            className="rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white hover:bg-[#6237DC] disabled:opacity-50"
           >
             {createMeeting.isPending ? "Creating..." : "Create Meeting"}
           </button>

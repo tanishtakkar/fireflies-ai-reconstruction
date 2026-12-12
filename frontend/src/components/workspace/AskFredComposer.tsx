@@ -110,22 +110,22 @@ export function AskFredComposer() {
   };
 
   return (
-    <div id="askfred" className="w-full max-w-[660px]">
-      <h1 className="text-center text-2xl font-semibold tracking-tight text-white sm:text-[28px]">
+    <div id="askfred" className="w-full max-w-[600px]">
+      <h1 className="text-center text-[22px] font-medium tracking-[-0.02em] text-[#F2F2F2] sm:text-[24px]">
         How can I help you today?
       </h1>
 
       {activeThread && (
-        <div className="mt-5 max-h-60 space-y-2.5 overflow-y-auto rounded-2xl border border-[#232530] bg-[#14151B] p-4 text-xs">
-          <div className="flex items-center justify-between border-b border-[#20222C] pb-2">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-violet-300">
+        <div className="mt-5 max-h-60 space-y-2.5 overflow-y-auto rounded-xl border border-[#252525] bg-[#151515] p-4 text-xs">
+          <div className="flex items-center justify-between border-b border-[#222222] pb-2">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#A88BFF]">
               <Sparkles className="h-3.5 w-3.5" />
               AskFred · Grounded Local Search (Deterministic)
             </span>
             <button
               type="button"
               onClick={() => setActiveChatId(null)}
-              className="text-[11px] text-[#9CA3AF] hover:text-white"
+              className="text-[11px] text-[#A0A0A0] hover:text-[#F2F2F2]"
             >
               Clear view
             </button>
@@ -135,8 +135,8 @@ export function AskFredComposer() {
               key={msg.id}
               className={`whitespace-pre-line rounded-xl px-3 py-2 leading-relaxed ${
                 msg.role === "user"
-                  ? "ml-8 bg-[#23203A] text-white"
-                  : "mr-4 border border-[#22242E] bg-[#101116] text-[#D1D5DB]"
+                  ? "ml-8 bg-[#1F1A36] text-[#F2F2F2]"
+                  : "mr-4 border border-[#242424] bg-[#111111] text-[#D4D4D4]"
               }`}
             >
               {msg.content}
@@ -147,7 +147,7 @@ export function AskFredComposer() {
 
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="mt-6 rounded-2xl border border-[#262833] bg-[#16171C] p-3.5 shadow-lg transition-colors focus-within:border-violet-500/60"
+        className="mt-5 rounded-[13px] border border-[#262626] bg-[#161616] px-3.5 pb-3 pt-3.5 transition-colors focus-within:border-[#7045EA]/55"
       >
         <label htmlFor="askfred-input" className="sr-only">
           Ask, find, or tell me what to do next
@@ -163,17 +163,17 @@ export function AskFredComposer() {
               void handleSubmit(e);
             }
           }}
-          placeholder="Ask, find, or tell me what to do next (e.g. Northstar, FTS5, webhook)"
-          className="w-full resize-none bg-transparent px-1 text-sm text-white placeholder-[#7F8496] focus:outline-none"
+          placeholder="Ask, find, or tell me what to do next"
+          className="w-full resize-none bg-transparent px-1 text-[13.5px] leading-relaxed text-[#F2F2F2] placeholder-[#707070] focus:outline-none"
         />
 
-        <div className="mt-2 flex items-center justify-between">
+        <div className="mt-2.5 flex items-center justify-between">
           <div className="relative flex items-center gap-1">
             <Link
               href="/meetings/import"
               title="Import transcript"
               aria-label="Import transcript"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] transition-colors hover:bg-white/5 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8A8A8A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2]"
             >
               <Plus className="h-4 w-4" />
             </Link>
@@ -184,15 +184,15 @@ export function AskFredComposer() {
               title="Connected demo tools"
               aria-label="Connected demo tools"
               aria-expanded={toolsOpen}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] transition-colors hover:bg-white/5 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8A8A8A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2]"
             >
               <Layers className="h-4 w-4" />
             </button>
 
             {toolsOpen && (
-              <div className="absolute bottom-10 left-0 z-40 w-60 rounded-xl border border-[#262834] bg-[#15161E] p-3 text-xs shadow-2xl">
-                <div className="font-semibold text-white">Workspace Context (Demo)</div>
-                <p className="mt-1 text-[11px] text-[#9CA3AF]">
+              <div className="absolute bottom-10 left-0 z-40 w-60 rounded-xl border border-[#262626] bg-[#161616] p-3 text-xs shadow-2xl">
+                <div className="font-medium text-[#F2F2F2]">Workspace Context (Demo)</div>
+                <p className="mt-1 text-[11px] text-[#A0A0A0]">
                   {state.connectedIntegrations.length > 0
                     ? `Active: ${state.connectedIntegrations.join(", ")}`
                     : "No demo connectors active yet."}
@@ -200,7 +200,7 @@ export function AskFredComposer() {
                 <Link
                   href="/integrations"
                   onClick={() => setToolsOpen(false)}
-                  className="mt-2 inline-block text-[11px] font-semibold text-violet-400 hover:text-violet-300"
+                  className="mt-2 inline-block text-[11px] font-medium text-[#A88BFF] hover:text-white"
                 >
                   Manage Connectors →
                 </Link>
@@ -208,13 +208,13 @@ export function AskFredComposer() {
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setMicNotice((v) => !v)}
               title="Voice dictation (Demo placeholder)"
               aria-label="Voice input placeholder"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] transition-colors hover:bg-white/5 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8A8A8A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2]"
             >
               <Mic className="h-4 w-4" />
             </button>
@@ -223,7 +223,7 @@ export function AskFredComposer() {
               type="submit"
               disabled={!prompt.trim() || searching}
               aria-label="Send prompt to AskFred"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#4A3B8C] text-white transition-colors hover:bg-[#7C4DFF] disabled:opacity-45"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#7045EA] text-white transition-colors hover:bg-[#6237DC] disabled:bg-[#2B2446] disabled:text-[#8E82B8]"
             >
               <ArrowUp className="h-4 w-4" />
             </button>
@@ -231,7 +231,7 @@ export function AskFredComposer() {
         </div>
 
         {micNotice && (
-          <p className="mt-2 border-t border-[#22242E] pt-2 text-[11px] text-amber-300">
+          <p className="mt-2 border-t border-[#242424] pt-2 text-[11px] text-amber-300">
             Voice input is a demonstration placeholder—type a keyword above to search SQLite meetings.
           </p>
         )}

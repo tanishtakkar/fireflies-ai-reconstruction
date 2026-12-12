@@ -47,7 +47,7 @@ export default function MeetingDetailPage({
 
   if (meetingQuery.isLoading) {
     return (
-      <div className="flex h-full items-center justify-center text-xs text-[#9CA3AF]">
+      <div className="flex h-full items-center justify-center text-xs text-[#A0A0A0]">
         Loading meeting intelligence workspace...
       </div>
     );
@@ -57,12 +57,12 @@ export default function MeetingDetailPage({
     return (
       <div className="mx-auto max-w-lg px-6 py-16 text-center text-xs">
         <h1 className="text-base font-semibold text-white">Meeting not found</h1>
-        <p className="mt-2 text-[#9CA3AF]">
+        <p className="mt-2 text-[#A0A0A0]">
           {meetingQuery.error?.message ?? "This meeting may have been deleted."}
         </p>
         <Link
           href="/meetings"
-          className="mt-5 inline-block rounded-lg bg-[#7C4DFF] px-4 py-2 font-semibold text-white"
+          className="mt-5 inline-block rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white"
         >
           Back to Meetings Library
         </Link>
@@ -80,7 +80,7 @@ export default function MeetingDetailPage({
       />
 
       {/* Mobile / Tablet 3-Tab Switcher */}
-      <div className="flex shrink-0 border-b border-[#1E2028] bg-[#131419] px-3 text-xs lg:hidden">
+      <div className="flex shrink-0 border-b border-[#222222] bg-[#121212] px-3 text-xs lg:hidden">
         {[
           { id: "insights" as const, label: "Smart Search & Speakers" },
           { id: "summary" as const, label: "Summary & Tasks" },
@@ -92,8 +92,8 @@ export default function MeetingDetailPage({
             onClick={() => setMobileTab(t.id)}
             className={`flex-1 border-b-2 py-2.5 text-center font-semibold ${
               mobileTab === t.id
-                ? "border-[#7C4DFF] text-white"
-                : "border-transparent text-[#9CA3AF]"
+                ? "border-[#7045EA] text-white"
+                : "border-transparent text-[#A0A0A0]"
             }`}
           >
             {t.label}
@@ -105,7 +105,7 @@ export default function MeetingDetailPage({
       <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-12">
         {/* Column 1: Smart Search & Speaker Intelligence */}
         <div
-          className={`min-h-0 overflow-hidden border-r border-[#1E2028] lg:col-span-3 lg:block ${
+          className={`min-h-0 overflow-hidden border-r border-[#222222] lg:col-span-3 lg:block ${
             mobileTab === "insights" ? "block" : "hidden"
           }`}
         >
@@ -122,7 +122,7 @@ export default function MeetingDetailPage({
 
         {/* Column 2: AI Summary & Action Items */}
         <div
-          className={`min-h-0 overflow-hidden border-r border-[#1E2028] lg:col-span-4 lg:block ${
+          className={`min-h-0 overflow-hidden border-r border-[#222222] lg:col-span-4 lg:block ${
             mobileTab === "summary" ? "block" : "hidden"
           }`}
         >

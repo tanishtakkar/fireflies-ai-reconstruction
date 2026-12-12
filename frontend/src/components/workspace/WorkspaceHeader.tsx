@@ -56,14 +56,14 @@ export function WorkspaceHeader() {
   const items = notifsQuery.data?.items ?? [];
 
   return (
-    <header className="flex h-13 shrink-0 items-center justify-between border-b border-[#191B22] bg-[#111214] px-3 py-2.5 sm:px-5">
+    <header className="flex h-13 shrink-0 items-center justify-between border-b border-[#1D1D1D] bg-[#111111] px-3 py-2.5 sm:px-5">
       {/* Left: Mobile menu / Desktop collapsed sidebar restore */}
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => setMobileNavOpen(true)}
           aria-label="Open navigation menu"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] hover:bg-white/5 hover:text-white md:hidden"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#A0A0A0] hover:bg-white/5 hover:text-white md:hidden"
         >
           <Menu className="h-4 w-4" />
         </button>
@@ -79,7 +79,7 @@ export function WorkspaceHeader() {
             }
             title="Expand sidebar"
             aria-label="Expand sidebar"
-            className="hidden h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] hover:bg-white/5 hover:text-white md:inline-flex"
+            className="hidden h-8 w-8 items-center justify-center rounded-lg text-[#A0A0A0] hover:bg-white/5 hover:text-white md:inline-flex"
           >
             <PanelLeftOpen className="h-4 w-4" />
           </button>
@@ -94,7 +94,7 @@ export function WorkspaceHeader() {
           onClick={() => setSearchOpen(true)}
           title="Search workspace (Ctrl+K)"
           aria-label="Search workspace"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] transition-colors hover:bg-white/5 hover:text-white"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#A0A0A0] transition-colors hover:bg-white/5 hover:text-white"
         >
           <Search className="h-4 w-4" />
         </button>
@@ -103,9 +103,9 @@ export function WorkspaceHeader() {
         <Link
           href="/plan"
           title="Free workspace — all core features unlocked"
-          className="hidden items-center gap-2 rounded-lg px-2 py-1 text-xs text-[#D1D5DB] transition-colors hover:bg-white/5 sm:inline-flex"
+          className="hidden items-center gap-2 rounded-lg px-2 py-1 text-[13px] text-[#CCCCCC] transition-colors hover:bg-white/5 sm:inline-flex"
         >
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-emerald-500/20 text-[11px] font-bold text-emerald-400">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-emerald-500/15 text-[11px] font-semibold text-emerald-400">
             3
           </span>
           <span>Free meetings</span>
@@ -114,7 +114,7 @@ export function WorkspaceHeader() {
         {/* Upgrade (Informational Only — Zero Payment Fields) */}
         <Link
           href="/plan"
-          className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20"
+          className="rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-[13px] font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
         >
           Upgrade
         </Link>
@@ -129,7 +129,7 @@ export function WorkspaceHeader() {
             }}
             aria-label="Notifications"
             aria-expanded={notifOpen}
-            className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] transition-colors hover:bg-white/5 hover:text-white"
+            className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#A0A0A0] transition-colors hover:bg-white/5 hover:text-white"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
@@ -146,10 +146,10 @@ export function WorkspaceHeader() {
               <div
                 role="dialog"
                 aria-label="Notifications drawer"
-                className="absolute right-0 top-10 z-50 flex w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-[#262833] bg-[#14151B] text-xs shadow-2xl"
+                className="absolute right-0 top-10 z-50 flex w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-[#262626] bg-[#141414] text-xs shadow-2xl"
               >
                 {/* Top Tabs & Controls */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22242E] px-3 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#252525] px-3 py-2.5">
                   <div className="flex items-center gap-1">
                     {(
                       [
@@ -166,7 +166,7 @@ export function WorkspaceHeader() {
                         className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
                           notifTab === t.id
                             ? "bg-[#252734] text-white"
-                            : "text-[#9CA3AF] hover:bg-white/5 hover:text-white"
+                            : "text-[#A0A0A0] hover:bg-white/5 hover:text-white"
                         }`}
                       >
                         {t.label}
@@ -174,12 +174,12 @@ export function WorkspaceHeader() {
                     ))}
                   </div>
                   <div className="flex items-center gap-2">
-                    <label className="flex cursor-pointer items-center gap-1 text-[11px] text-[#9CA3AF]">
+                    <label className="flex cursor-pointer items-center gap-1 text-[11px] text-[#A0A0A0]">
                       <input
                         type="checkbox"
                         checked={unreadOnly}
                         onChange={(e) => setUnreadOnly(e.target.checked)}
-                        className="h-3 w-3 rounded border-[#343746] bg-[#181922] accent-violet-500"
+                        className="h-3 w-3 rounded border-[#343746] bg-[#1A1A1A] accent-violet-500"
                       />
                       Unread
                     </label>
@@ -188,7 +188,7 @@ export function WorkspaceHeader() {
                       onClick={() => markAllRead.mutate()}
                       title="Mark all as read"
                       aria-label="Mark all notifications as read"
-                      className="rounded p-1 text-[#9CA3AF] hover:bg-white/5 hover:text-white"
+                      className="rounded p-1 text-[#A0A0A0] hover:bg-white/5 hover:text-white"
                     >
                       <CheckCheck className="h-3.5 w-3.5" />
                     </button>
@@ -198,7 +198,7 @@ export function WorkspaceHeader() {
                 {/* Scrollable Notification List */}
                 <div className="max-h-[360px] space-y-2 overflow-y-auto p-3">
                   {items.length === 0 ? (
-                    <div className="py-8 text-center text-[#6B7280]">
+                    <div className="py-8 text-center text-[#707070]">
                       No notifications in this filter.
                     </div>
                   ) : (
@@ -207,7 +207,7 @@ export function WorkspaceHeader() {
                         key={n.id}
                         className={`rounded-xl border p-3 transition-colors ${
                           n.is_read
-                            ? "border-[#22242E] bg-[#16171E]"
+                            ? "border-[#252525] bg-[#161616]"
                             : "border-violet-500/25 bg-[#1B1C26]"
                         }`}
                       >
@@ -231,13 +231,13 @@ export function WorkspaceHeader() {
                               type="button"
                               onClick={() => deleteNotif.mutate(n.id)}
                               aria-label="Dismiss notification"
-                              className="text-[#6B7280] hover:text-white"
+                              className="text-[#707070] hover:text-white"
                             >
                               <X className="h-3.5 w-3.5" />
                             </button>
                           </div>
                         </div>
-                        <p className="mt-1.5 pl-8 text-[11px] leading-relaxed text-[#9CA3AF]">
+                        <p className="mt-1.5 pl-8 text-[11px] leading-relaxed text-[#A0A0A0]">
                           {n.body}
                         </p>
                         {n.action_label && n.action_href && (
@@ -248,7 +248,7 @@ export function WorkspaceHeader() {
                                 if (!n.is_read) markRead.mutate({ id: n.id, isRead: true });
                                 setNotifOpen(false);
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#7C4DFF] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#6B3BF5]"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#7045EA] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#6237DC]"
                             >
                               {n.action_label}
                               <ArrowRight className="h-3 w-3" />
@@ -261,7 +261,7 @@ export function WorkspaceHeader() {
                 </div>
 
                 {/* Bottom Pinned Scheduler Promo (screenshot-134133) */}
-                <div className="border-t border-[#22242E] p-2.5">
+                <div className="border-t border-[#252525] p-2.5">
                   <Link
                     href="/scheduler"
                     onClick={() => setNotifOpen(false)}
@@ -273,7 +273,7 @@ export function WorkspaceHeader() {
                       </span>
                       <div>
                         <div className="font-semibold text-white">Fireflies Scheduler</div>
-                        <div className="text-[10px] text-[#B6BAC7]">
+                        <div className="text-[10px] text-[#B5B5B5]">
                           Get a free booking link people can use to find time with you.
                         </div>
                       </div>
@@ -295,7 +295,7 @@ export function WorkspaceHeader() {
               setNotifOpen(false);
             }}
             aria-expanded={captureOpen}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#6B3BF5]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7045EA] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#6237DC]"
           >
             <Video className="h-3.5 w-3.5" />
             <span>Capture</span>
@@ -303,7 +303,7 @@ export function WorkspaceHeader() {
           </button>
 
           {captureOpen && (
-            <div className="absolute right-0 top-10 z-50 w-60 rounded-xl border border-[#262833] bg-[#15161D] p-1.5 text-xs shadow-2xl">
+            <div className="absolute right-0 top-10 z-50 w-60 rounded-xl border border-[#262626] bg-[#151515] p-1.5 text-xs shadow-2xl">
               <Link
                 href="/meetings/import"
                 onClick={() => setCaptureOpen(false)}
@@ -312,7 +312,7 @@ export function WorkspaceHeader() {
                 <Upload className="h-3.5 w-3.5 text-violet-400" />
                 <div>
                   <div className="font-medium">Upload / Import Transcript</div>
-                  <div className="text-[10px] text-[#9CA3AF]">TXT, VTT, JSON import</div>
+                  <div className="text-[10px] text-[#A0A0A0]">TXT, VTT, JSON import</div>
                 </div>
               </Link>
               <Link
@@ -323,7 +323,7 @@ export function WorkspaceHeader() {
                 <Video className="h-3.5 w-3.5 text-emerald-400" />
                 <div>
                   <div className="font-medium">Open Meetings Library</div>
-                  <div className="text-[10px] text-[#9CA3AF]">Persisted SQLite library</div>
+                  <div className="text-[10px] text-[#A0A0A0]">Persisted SQLite library</div>
                 </div>
               </Link>
               <Link
@@ -334,7 +334,7 @@ export function WorkspaceHeader() {
                 <ZoomIcon className="h-3.5 w-3.5" />
                 <div>
                   <div className="font-medium">Connect Zoom (Demo)</div>
-                  <div className="text-[10px] text-[#9CA3AF]">Auto-join configuration</div>
+                  <div className="text-[10px] text-[#A0A0A0]">Auto-join configuration</div>
                 </div>
               </Link>
             </div>

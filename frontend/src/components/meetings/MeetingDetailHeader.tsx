@@ -81,14 +81,14 @@ export function MeetingDetailHeader({ meeting, onRefresh }: MeetingDetailHeaderP
   };
 
   return (
-    <div className="shrink-0 border-b border-[#1E2028] bg-[#131419] px-4 py-3 sm:px-6">
+    <div className="shrink-0 border-b border-[#222222] bg-[#121212] px-4 py-3 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5">
             <Link
               href="/meetings"
               aria-label="Back to Meetings Library"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#262834] bg-[#181920] text-[#9CA3AF] hover:text-white"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#262626] bg-[#1A1A1A] text-[#A0A0A0] hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
             </Link>
@@ -107,14 +107,14 @@ export function MeetingDetailHeader({ meeting, onRefresh }: MeetingDetailHeaderP
                     }
                   }}
                   autoFocus
-                  className="min-w-0 flex-1 rounded-lg border border-violet-500 bg-[#181922] px-2.5 py-1 text-sm font-semibold text-white focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-violet-500 bg-[#1A1A1A] px-2.5 py-1 text-sm font-semibold text-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => void saveTitle()}
                   disabled={updateMeeting.isPending}
                   aria-label="Save title"
-                  className="rounded-lg bg-[#7C4DFF] p-1.5 text-white hover:bg-[#6B3BF5]"
+                  className="rounded-lg bg-[#7045EA] p-1.5 text-white hover:bg-[#6237DC]"
                 >
                   <Check className="h-3.5 w-3.5" />
                 </button>
@@ -126,7 +126,7 @@ export function MeetingDetailHeader({ meeting, onRefresh }: MeetingDetailHeaderP
                     setTitleError(null);
                   }}
                   aria-label="Cancel title edit"
-                  className="rounded-lg border border-[#2A2C38] p-1.5 text-[#9CA3AF] hover:text-white"
+                  className="rounded-lg border border-[#2B2B2B] p-1.5 text-[#A0A0A0] hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -144,7 +144,7 @@ export function MeetingDetailHeader({ meeting, onRefresh }: MeetingDetailHeaderP
                   }}
                   title="Edit meeting title"
                   aria-label="Edit meeting title"
-                  className="rounded p-1 text-[#7F8496] hover:bg-white/5 hover:text-white"
+                  className="rounded p-1 text-[#808080] hover:bg-white/5 hover:text-white"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                 </button>
@@ -152,16 +152,16 @@ export function MeetingDetailHeader({ meeting, onRefresh }: MeetingDetailHeaderP
             )}
           </div>
 
-          <div className="mt-1.5 flex flex-wrap items-center gap-3 pl-9 text-[11px] text-[#9CA3AF]">
+          <div className="mt-1.5 flex flex-wrap items-center gap-3 pl-9 text-[11px] text-[#A0A0A0]">
             <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3 w-3 text-[#6B7280]" />
+              <Calendar className="h-3 w-3 text-[#707070]" />
               {formatMeetingDate(meeting.started_at)}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3 w-3 text-[#6B7280]" />
+              <Clock className="h-3 w-3 text-[#707070]" />
               {formatMeetingTime(meeting.started_at)} · {formatDurationBadge(meeting.duration_ms)}
             </span>
-            <span className="rounded bg-white/5 px-1.5 py-0.5 capitalize text-[#D1D5DB]">
+            <span className="rounded bg-white/5 px-1.5 py-0.5 capitalize text-[#D4D4D4]">
               {meeting.platform.replace("_", " ")}
             </span>
             {!meeting.has_source_timestamps && (
@@ -179,14 +179,14 @@ export function MeetingDetailHeader({ meeting, onRefresh }: MeetingDetailHeaderP
               type="button"
               onClick={() => setExportOpen((v) => !v)}
               aria-expanded={exportOpen}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A2C38] bg-[#181922] px-3 py-1.5 text-xs font-medium text-white hover:bg-white/5"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-1.5 text-xs font-medium text-white hover:bg-white/5"
             >
               <Download className="h-3.5 w-3.5 text-violet-400" />
               Export
             </button>
 
             {exportOpen && (
-              <div className="absolute right-0 top-9 z-50 w-48 rounded-xl border border-[#282B38] bg-[#15161E] p-1.5 text-xs shadow-2xl">
+              <div className="absolute right-0 top-9 z-50 w-48 rounded-xl border border-[#282B38] bg-[#161616] p-1.5 text-xs shadow-2xl">
                 {[
                   { fmt: "md" as const, label: "Markdown (.md)" },
                   { fmt: "txt" as const, label: "Plain Text (.txt)" },
@@ -260,14 +260,14 @@ export function MeetingDetailHeader({ meeting, onRefresh }: MeetingDetailHeaderP
         title="Delete Meeting?"
         description="Permanently deletes this meeting, transcript segments, summary, tasks, and FTS5 index entries."
       >
-        <p className="text-xs text-[#D1D5DB]">
+        <p className="text-xs text-[#D4D4D4]">
           Confirm deletion of <strong className="text-white">{meeting.title}</strong>?
         </p>
         <div className="mt-5 flex justify-end gap-2 text-xs">
           <button
             type="button"
             onClick={() => setDeleteOpen(false)}
-            className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-[#D1D5DB] hover:bg-white/5"
+            className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-[#D4D4D4] hover:bg-white/5"
           >
             Cancel
           </button>

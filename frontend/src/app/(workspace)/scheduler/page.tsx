@@ -56,11 +56,11 @@ export default function SchedulerPage() {
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-[#111214] px-4 py-8 sm:px-8">
+    <div className="h-full overflow-y-auto bg-[#111111] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-4xl space-y-8">
         {/* Reference Hero (screenshot-133323 / 134008) */}
-        <section className="flex flex-col items-center rounded-2xl border border-[#22242E] bg-gradient-to-b from-[#171625] to-[#13141A] px-6 py-10 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#2B2D3C] bg-[#181924] px-3.5 py-1 text-xs text-[#D1D5DB]">
+        <section className="flex flex-col items-center rounded-2xl border border-[#252525] bg-gradient-to-b from-[#171625] to-[#13141A] px-6 py-10 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#2B2D3C] bg-[#181924] px-3.5 py-1 text-xs text-[#D4D4D4]">
             <Calendar className="h-3.5 w-3.5 text-violet-400" />
             {state.session?.userEmail ?? "alex.morgan@demo.fireflies.local"}
           </span>
@@ -68,7 +68,7 @@ export default function SchedulerPage() {
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white">
             Claim Your Booking Link
           </h1>
-          <p className="mt-2 max-w-md text-sm text-[#9CA3AF]">
+          <p className="mt-2 max-w-md text-sm text-[#A0A0A0]">
             It&apos;s free and only takes a minute to set up. Create booking links with Fred
             Notetaker auto-enabled (local demo persistence).
           </p>
@@ -77,7 +77,7 @@ export default function SchedulerPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#7C4DFF] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#6B3BF5]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#7045EA] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#6237DC]"
             >
               <Plus className="h-4 w-4" />
               New Booking Link
@@ -85,13 +85,13 @@ export default function SchedulerPage() {
             </button>
           </div>
 
-          <p className="mt-4 text-[11px] text-[#6B7280]">
+          <p className="mt-4 text-[11px] text-[#707070]">
             Local demo scheduler — no external Google/Microsoft calendar writes are performed.
           </p>
 
           {/* Interactive Mini Calendar Slot Preview (screenshot-133323) */}
-          <div className="mt-6 w-full max-w-sm rounded-xl border border-[#262834] bg-[#14151C] p-4">
-            <div className="grid grid-cols-3 gap-2 text-[11px] font-medium text-[#9CA3AF]">
+          <div className="mt-6 w-full max-w-sm rounded-xl border border-[#262626] bg-[#141414] p-4">
+            <div className="grid grid-cols-3 gap-2 text-[11px] font-medium text-[#A0A0A0]">
               {(["Tue", "Wed", "Thu"] as const).map((day) => (
                 <div key={day} className="space-y-1.5">
                   <div>{day}</div>
@@ -106,7 +106,7 @@ export default function SchedulerPage() {
                         className={`w-full rounded-md py-1.5 text-[11px] transition-colors ${
                           active
                             ? "border border-violet-500/60 bg-violet-500/20 font-semibold text-violet-200"
-                            : "bg-[#1C1E28] text-[#9CA3AF] hover:bg-[#232634] hover:text-white"
+                            : "bg-[#1E1E1E] text-[#A0A0A0] hover:bg-[#232634] hover:text-white"
                         }`}
                       >
                         {time}
@@ -116,7 +116,7 @@ export default function SchedulerPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#D1D5DB]">
+            <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#D4D4D4]">
               <Sparkles className="h-3.5 w-3.5 text-violet-400" />
               <span>
                 Fred suggests <strong className="text-violet-300">{selectedSlot}</strong>
@@ -131,13 +131,13 @@ export default function SchedulerPage() {
             <h2 className="text-sm font-semibold text-white">
               Your Booking Links ({links.length})
             </h2>
-            <span className="text-xs text-[#9CA3AF]">Persisted in SQLite</span>
+            <span className="text-xs text-[#A0A0A0]">Persisted in SQLite</span>
           </div>
 
           {linksQuery.isLoading ? (
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {[1, 2].map((i) => (
-                <div key={i} className="h-36 animate-pulse rounded-xl border border-[#22242E] bg-[#16171E]" />
+                <div key={i} className="h-36 animate-pulse rounded-xl border border-[#252525] bg-[#161616]" />
               ))}
             </div>
           ) : (
@@ -147,13 +147,13 @@ export default function SchedulerPage() {
                 return (
                   <div
                     key={link.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#22242E] bg-[#15161D] p-5"
+                    className="flex flex-col justify-between rounded-2xl border border-[#252525] bg-[#161616] p-5"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <h3 className="font-semibold text-white">{link.title}</h3>
-                          <div className="mt-1 flex items-center gap-2 text-xs text-[#9CA3AF]">
+                          <div className="mt-1 flex items-center gap-2 text-xs text-[#A0A0A0]">
                             <Clock className="h-3.5 w-3.5 text-violet-400" />
                             <span>{link.duration_minutes} min</span>
                             <span>·</span>
@@ -171,7 +171,7 @@ export default function SchedulerPage() {
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             link.is_active
                               ? "bg-emerald-500/15 text-emerald-300"
-                              : "bg-white/5 text-[#6B7280]"
+                              : "bg-white/5 text-[#707070]"
                           }`}
                         >
                           {link.is_active ? "Active" : "Paused"}
@@ -179,12 +179,12 @@ export default function SchedulerPage() {
                       </div>
 
                       {link.description && (
-                        <p className="mt-2.5 text-xs leading-relaxed text-[#9CA3AF]">
+                        <p className="mt-2.5 text-xs leading-relaxed text-[#A0A0A0]">
                           {link.description}
                         </p>
                       )}
 
-                      <div className="mt-3 rounded-lg bg-[#1A1C25] px-3 py-2 text-[11px] text-[#B6BAC7]">
+                      <div className="mt-3 rounded-lg bg-[#1B1B1B] px-3 py-2 text-[11px] text-[#B5B5B5]">
                         <div>Availability: {link.availability_window}</div>
                         <div className="mt-1 flex items-center justify-between">
                           <span>Auto-join Fred Notetaker</span>
@@ -197,7 +197,7 @@ export default function SchedulerPage() {
                               })
                             }
                             className={`text-[11px] font-semibold ${
-                              link.auto_join_fred ? "text-violet-300" : "text-[#6B7280]"
+                              link.auto_join_fred ? "text-violet-300" : "text-[#707070]"
                             }`}
                           >
                             {link.auto_join_fred ? "Enabled" : "Disabled"}
@@ -206,7 +206,7 @@ export default function SchedulerPage() {
                       </div>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-[#22242E] pt-3">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#252525] pt-3">
                       <button
                         type="button"
                         onClick={() => {
@@ -235,7 +235,7 @@ export default function SchedulerPage() {
                         type="button"
                         onClick={() => deleteLink.mutate(link.id)}
                         aria-label={`Delete ${link.title}`}
-                        className="rounded-lg p-1.5 text-[#6B7280] hover:bg-rose-500/10 hover:text-rose-300"
+                        className="rounded-lg p-1.5 text-[#707070] hover:bg-rose-500/10 hover:text-rose-300"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -257,23 +257,23 @@ export default function SchedulerPage() {
       >
         <form onSubmit={handleCreate} className="space-y-3.5 text-xs">
           <div>
-            <label className="mb-1 block font-medium text-[#D1D5DB]">Event Title</label>
+            <label className="mb-1 block font-medium text-[#D4D4D4]">Event Title</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., 30-Min Architecture Review"
-              className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block font-medium text-[#D1D5DB]">Duration (mins)</label>
+              <label className="mb-1 block font-medium text-[#D4D4D4]">Duration (mins)</label>
               <select
                 value={duration}
                 onChange={(e) => setDuration(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+                className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
               >
                 <option value={15}>15 minutes</option>
                 <option value={30}>30 minutes</option>
@@ -282,11 +282,11 @@ export default function SchedulerPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#D1D5DB]">Timezone</label>
+              <label className="mb-1 block font-medium text-[#D4D4D4]">Timezone</label>
               <select
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+                className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
               >
                 <option value="UTC">UTC</option>
                 <option value="America/New_York">America/New_York</option>
@@ -296,36 +296,36 @@ export default function SchedulerPage() {
             </div>
           </div>
           <div>
-            <label className="mb-1 block font-medium text-[#D1D5DB]">Availability Window</label>
+            <label className="mb-1 block font-medium text-[#D4D4D4]">Availability Window</label>
             <input
               type="text"
               value={windowText}
               onChange={(e) => setWindowText(e.target.value)}
-              className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="mb-1 block font-medium text-[#D1D5DB]">Description</label>
+            <label className="mb-1 block font-medium text-[#D4D4D4]">Description</label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Optional agenda or notes..."
-              className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-[#D1D5DB] hover:bg-white/5"
+              className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-[#D4D4D4] hover:bg-white/5"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createLink.isPending}
-              className="rounded-lg bg-[#7C4DFF] px-4 py-2 font-semibold text-white hover:bg-[#6B3BF5]"
+              className="rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white hover:bg-[#6237DC]"
             >
               {createLink.isPending ? "Creating..." : "Create Link"}
             </button>

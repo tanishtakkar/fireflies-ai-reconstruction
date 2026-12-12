@@ -17,7 +17,7 @@ export default function AnalyticsPage() {
   const data = analyticsQuery.data;
 
   return (
-    <div className="h-full overflow-y-auto bg-[#111214] px-4 py-8 sm:px-8">
+    <div className="h-full overflow-y-auto bg-[#111111] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-5xl space-y-6">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -26,7 +26,7 @@ export default function AnalyticsPage() {
               <BarChart2 className="h-5 w-5 text-violet-400" />
               Workspace &amp; Conversation Analytics
             </h1>
-            <p className="mt-1 text-xs text-[#9CA3AF]">
+            <p className="mt-1 text-xs text-[#A0A0A0]">
               {data?.source_notice ?? "Loading persisted SQLite metrics..."}
             </p>
           </div>
@@ -40,10 +40,10 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Non-blocking Informational Banner (honors Free-Plan guarantee vs screenshot-134043) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-500/25 bg-gradient-to-r from-[#1C1732] via-[#181726] to-[#15161D] px-5 py-3.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-500/25 bg-gradient-to-r from-[#1C1732] via-[#181726] to-[#161616] px-5 py-3.5 text-xs">
           <div>
             <span className="font-semibold text-white">Free Forever Analytics Unlocked: </span>
-            <span className="text-[#B6BAC7]">
+            <span className="text-[#B5B5B5]">
               All workspace meeting, transcript, topic, and speaker metrics below are computed live
               from your SQLite database with zero paywall lockout.
             </span>
@@ -53,22 +53,22 @@ export default function AnalyticsPage() {
         {analyticsQuery.isLoading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-24 animate-pulse rounded-xl border border-[#22242E] bg-[#16171E]" />
+              <div key={i} className="h-24 animate-pulse rounded-xl border border-[#252525] bg-[#161616]" />
             ))}
           </div>
         ) : data ? (
           <>
             {/* KPI Cards */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-[#22242E] bg-[#15161D] p-4">
-                <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+              <div className="rounded-2xl border border-[#252525] bg-[#161616] p-4">
+                <div className="flex items-center justify-between text-xs text-[#A0A0A0]">
                   <span>Total Meetings</span>
                   <Video className="h-4 w-4 text-violet-400" />
                 </div>
                 <div className="mt-2 text-2xl font-bold text-white">{data.total_meetings}</div>
               </div>
-              <div className="rounded-2xl border border-[#22242E] bg-[#15161D] p-4">
-                <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+              <div className="rounded-2xl border border-[#252525] bg-[#161616] p-4">
+                <div className="flex items-center justify-between text-xs text-[#A0A0A0]">
                   <span>Captured Duration</span>
                   <Clock className="h-4 w-4 text-sky-400" />
                 </div>
@@ -76,8 +76,8 @@ export default function AnalyticsPage() {
                   {data.total_duration_minutes} min
                 </div>
               </div>
-              <div className="rounded-2xl border border-[#22242E] bg-[#15161D] p-4">
-                <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+              <div className="rounded-2xl border border-[#252525] bg-[#161616] p-4">
+                <div className="flex items-center justify-between text-xs text-[#A0A0A0]">
                   <span>Transcript Segments</span>
                   <MessageSquareText className="h-4 w-4 text-pink-400" />
                 </div>
@@ -85,15 +85,15 @@ export default function AnalyticsPage() {
                   {data.total_transcript_segments}
                 </div>
               </div>
-              <div className="rounded-2xl border border-[#22242E] bg-[#15161D] p-4">
-                <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+              <div className="rounded-2xl border border-[#252525] bg-[#161616] p-4">
+                <div className="flex items-center justify-between text-xs text-[#A0A0A0]">
                   <span>Task Completion</span>
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 </div>
                 <div className="mt-2 text-2xl font-bold text-white">
                   {data.task_completion_rate}%
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#9CA3AF]">
+                <div className="mt-0.5 text-[11px] text-[#A0A0A0]">
                   {data.completed_tasks} of {data.total_tasks} completed
                 </div>
               </div>
@@ -102,7 +102,7 @@ export default function AnalyticsPage() {
             {/* Two-column Breakdown */}
             <div className="grid gap-5 lg:grid-cols-2">
               {/* Top Speakers */}
-              <section className="rounded-2xl border border-[#22242E] bg-[#15161D] p-5">
+              <section className="rounded-2xl border border-[#252525] bg-[#161616] p-5">
                 <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
                   <Users className="h-4 w-4 text-violet-400" />
                   Top Speakers by Word Volume
@@ -115,12 +115,12 @@ export default function AnalyticsPage() {
                       <div key={sp.speaker_label} className="text-xs">
                         <div className="flex items-center justify-between">
                           <span className="font-medium text-white">{sp.speaker_label}</span>
-                          <span className="text-[#9CA3AF]">
+                          <span className="text-[#A0A0A0]">
                             {sp.total_words} words · {sp.segments_count} segments ·{" "}
                             {sp.meetings_count} calls
                           </span>
                         </div>
-                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#22242E]">
+                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#252525]">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-violet-500 to-pink-500"
                             style={{ width: `${pct}%` }}
@@ -134,13 +134,13 @@ export default function AnalyticsPage() {
 
               {/* Topics & Platforms */}
               <div className="space-y-5">
-                <section className="rounded-2xl border border-[#22242E] bg-[#15161D] p-5">
+                <section className="rounded-2xl border border-[#252525] bg-[#161616] p-5">
                   <h2 className="text-sm font-semibold text-white">Top Meeting Topics</h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {data.top_topics.map((t) => (
                       <span
                         key={t.topic}
-                        className="rounded-lg border border-[#2A2C38] bg-[#1A1C25] px-3 py-1.5 text-xs text-[#E5E7EB]"
+                        className="rounded-lg border border-[#2B2B2B] bg-[#1B1B1B] px-3 py-1.5 text-xs text-[#E5E7EB]"
                       >
                         #{t.topic}{" "}
                         <span className="ml-1 font-semibold text-violet-300">{t.count}</span>
@@ -149,13 +149,13 @@ export default function AnalyticsPage() {
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-[#22242E] bg-[#15161D] p-5">
+                <section className="rounded-2xl border border-[#252525] bg-[#161616] p-5">
                   <h2 className="text-sm font-semibold text-white">Capture Platforms</h2>
                   <div className="mt-3 space-y-2 text-xs">
                     {data.platforms.map((p) => (
                       <div
                         key={p.platform}
-                        className="flex items-center justify-between rounded-lg bg-[#1A1C25] px-3 py-2"
+                        className="flex items-center justify-between rounded-lg bg-[#1B1B1B] px-3 py-2"
                       >
                         <span className="capitalize text-white">
                           {p.platform.replace("_", " ")}

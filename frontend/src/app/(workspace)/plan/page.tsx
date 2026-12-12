@@ -88,25 +88,25 @@ export default function PlanPage() {
   const [infoBanner, setInfoBanner] = useState<string | null>(null);
 
   return (
-    <div className="h-full overflow-y-auto bg-[#111214] px-4 py-8 sm:px-8">
+    <div className="h-full overflow-y-auto bg-[#111111] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-6">
         {/* Header */}
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white sm:text-3xl">
             You are on the <span className="text-violet-400">Free</span> plan
           </h1>
-          <p className="mt-1.5 text-xs text-[#9CA3AF]">
+          <p className="mt-1.5 text-xs text-[#A0A0A0]">
             Informational tier comparison only — all core workspace features are unlocked for free
             with zero payment or card required.
           </p>
 
           {/* Monthly / Annual Toggle */}
-          <div className="mt-5 inline-flex items-center rounded-xl border border-[#262833] bg-[#16171E] p-1 text-xs">
+          <div className="mt-5 inline-flex items-center rounded-xl border border-[#262626] bg-[#161616] p-1 text-xs">
             <button
               type="button"
               onClick={() => setBilling("monthly")}
               className={`rounded-lg px-4 py-1.5 font-semibold transition-colors ${
-                billing === "monthly" ? "bg-[#252836] text-white" : "text-[#9CA3AF] hover:text-white"
+                billing === "monthly" ? "bg-[#252836] text-white" : "text-[#A0A0A0] hover:text-white"
               }`}
             >
               MONTHLY
@@ -115,7 +115,7 @@ export default function PlanPage() {
               type="button"
               onClick={() => setBilling("annual")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 font-semibold transition-colors ${
-                billing === "annual" ? "bg-[#252836] text-white" : "text-[#9CA3AF] hover:text-white"
+                billing === "annual" ? "bg-[#252836] text-white" : "text-[#A0A0A0] hover:text-white"
               }`}
             >
               ANNUAL
@@ -149,7 +149,7 @@ export default function PlanPage() {
               className={`flex flex-col justify-between rounded-2xl border p-5 ${
                 plan.popular
                   ? "border-violet-500/50 bg-[#171724]"
-                  : "border-[#22242E] bg-[#15161D]"
+                  : "border-[#252525] bg-[#161616]"
               }`}
             >
               <div>
@@ -164,7 +164,7 @@ export default function PlanPage() {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-[#9CA3AF]">{plan.tagline}</p>
+                <p className="mt-1 text-xs text-[#A0A0A0]">{plan.tagline}</p>
 
                 <div className="mt-5">
                   <div className="flex items-baseline gap-2">
@@ -172,13 +172,13 @@ export default function PlanPage() {
                       {billing === "annual" ? plan.annual : plan.monthly}
                     </span>
                     {billing === "annual" && plan.monthly !== "$0" && (
-                      <span className="text-sm text-[#6B7280] line-through">{plan.monthly}</span>
+                      <span className="text-sm text-[#707070] line-through">{plan.monthly}</span>
                     )}
                   </div>
-                  <div className="mt-1 text-[11px] text-[#9CA3AF]">{plan.sub}</div>
+                  <div className="mt-1 text-[11px] text-[#A0A0A0]">{plan.sub}</div>
                 </div>
 
-                <ul className="mt-5 space-y-2 border-b border-[#22242E] pb-4 text-xs text-[#D1D5DB]">
+                <ul className="mt-5 space-y-2 border-b border-[#252525] pb-4 text-xs text-[#D4D4D4]">
                   {plan.highlights.map((h) => (
                     <li key={h} className="flex items-center gap-2">
                       <Check className="h-3.5 w-3.5 shrink-0 text-violet-400" />
@@ -187,10 +187,10 @@ export default function PlanPage() {
                   ))}
                 </ul>
 
-                <ul className="mt-4 space-y-2 text-xs text-[#B6BAC7]">
+                <ul className="mt-4 space-y-2 text-xs text-[#B5B5B5]">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6B7280]" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#707070]" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -199,7 +199,7 @@ export default function PlanPage() {
 
               <div className="mt-6">
                 {plan.current ? (
-                  <div className="w-full rounded-lg border border-[#2C2F3D] bg-[#1B1D26] py-2.5 text-center text-xs font-semibold text-[#9CA3AF]">
+                  <div className="w-full rounded-lg border border-[#2E2E2E] bg-[#1D1D1D] py-2.5 text-center text-xs font-semibold text-[#A0A0A0]">
                     Current Plan
                   </div>
                 ) : (
@@ -210,7 +210,7 @@ export default function PlanPage() {
                         `${plan.name} is shown for reference only. Payment collection is disabled — all meeting, search, AI Skill, and export features are already unlocked on your Free Forever workspace.`,
                       )
                     }
-                    className="w-full rounded-lg bg-[#7C4DFF] py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#6B3BF5]"
+                    className="w-full rounded-lg bg-[#7045EA] py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#6237DC]"
                   >
                     Learn About {plan.name}
                   </button>

@@ -34,7 +34,7 @@ export function SmartSearchColumn({
   const openTasksCount = tasks.filter((t) => t.status !== "completed").length;
 
   return (
-    <div className="flex h-full flex-col gap-5 overflow-y-auto bg-[#121318] p-4 text-xs">
+    <div className="flex h-full flex-col gap-5 overflow-y-auto bg-[#121212] p-4 text-xs">
       {/* Smart Search + AskFred Header */}
       <div>
         <div className="flex items-center justify-between gap-2">
@@ -56,13 +56,13 @@ export function SmartSearchColumn({
           value={transcriptSearch}
           onChange={(e) => onTranscriptSearchChange(e.target.value)}
           placeholder="Filter transcript keywords..."
-          className="mt-2.5 w-full rounded-lg border border-[#262834] bg-[#181920] px-3 py-2 text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+          className="mt-2.5 w-full rounded-lg border border-[#262626] bg-[#1A1A1A] px-3 py-2 text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
         />
       </div>
 
       {/* AI Filters (Grounded Counts) */}
       <div>
-        <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#6B7280]">
+        <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#707070]">
           AI Filters
         </div>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -88,10 +88,10 @@ export function SmartSearchColumn({
       {/* Heuristic Sentiment Filters (Explicitly labeled Heuristic (Local)) */}
       <div>
         <div className="flex items-center justify-between">
-          <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#6B7280]">
+          <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#707070]">
             Sentiment
           </span>
-          <span className="rounded bg-white/5 px-1.5 py-0.5 text-[9.5px] font-medium text-[#9CA3AF]">
+          <span className="rounded bg-white/5 px-1.5 py-0.5 text-[9.5px] font-medium text-[#A0A0A0]">
             Heuristic (Local)
           </span>
         </div>
@@ -111,7 +111,7 @@ export function SmartSearchColumn({
       {/* Speakers Talk-Time & WPM */}
       <div>
         <div className="flex items-center justify-between">
-          <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#6B7280]">
+          <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#707070]">
             Speakers
           </span>
           {selectedSpeaker && (
@@ -131,7 +131,7 @@ export function SmartSearchColumn({
           </div>
         ) : (
           <div className="mt-2.5 space-y-2.5">
-            <div className="flex justify-between px-1 text-[10px] font-medium uppercase tracking-wider text-[#6B7280]">
+            <div className="flex justify-between px-1 text-[10px] font-medium uppercase tracking-wider text-[#707070]">
               <span>Speaker</span>
               <span>WPM · Talk Time</span>
             </div>
@@ -145,7 +145,7 @@ export function SmartSearchColumn({
                   className={`w-full rounded-xl border p-2.5 text-left transition-colors ${
                     active
                       ? "border-violet-500 bg-violet-500/15"
-                      : "border-[#22242E] bg-[#16171E] hover:border-[#343747]"
+                      : "border-[#252525] bg-[#161616] hover:border-[#343434]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -159,11 +159,11 @@ export function SmartSearchColumn({
                       </span>
                       <span className="truncate font-medium text-white">{spk.speaker_label}</span>
                     </span>
-                    <span className="shrink-0 text-[11px] text-[#D1D5DB]">
-                      {spk.wpm} <span className="text-[#6B7280]">·</span> {spk.talk_time_percent}%
+                    <span className="shrink-0 text-[11px] text-[#D4D4D4]">
+                      {spk.wpm} <span className="text-[#707070]">·</span> {spk.talk_time_percent}%
                     </span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#242632]">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#262626]">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-violet-500 to-pink-500"
                       style={{ width: `${Math.min(100, spk.talk_time_percent)}%` }}
@@ -179,14 +179,14 @@ export function SmartSearchColumn({
       {/* Topics */}
       {(meeting.topics ?? []).length > 0 && (
         <div>
-          <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#6B7280]">
+          <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#707070]">
             Topics
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {(meeting.topics ?? []).map((t) => (
               <span
                 key={t.id}
-                className="rounded-md border border-[#282B38] bg-[#181922] px-2 py-0.5 text-[11px] text-[#D1D5DB]"
+                className="rounded-md border border-[#282B38] bg-[#1A1A1A] px-2 py-0.5 text-[11px] text-[#D4D4D4]"
               >
                 #{t.name}
               </span>

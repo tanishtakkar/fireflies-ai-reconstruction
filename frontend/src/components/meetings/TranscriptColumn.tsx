@@ -137,17 +137,17 @@ export function TranscriptColumn({
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#0E0F14]">
       {/* Column 3 Header: Transcript Search & Match Navigation */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#1E2028] px-4 py-2.5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#222222] px-4 py-2.5">
         <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <span>Transcript</span>
-          <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10.5px] font-normal text-[#9CA3AF]">
+          <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10.5px] font-normal text-[#A0A0A0]">
             {visibleSegments.length}
           </span>
         </div>
 
         <div className="flex items-center gap-1.5">
-          <div className="flex items-center gap-1.5 rounded-lg border border-[#262834] bg-[#16171E] px-2.5 py-1">
-            <Search className="h-3 w-3 text-[#7F8496]" />
+          <div className="flex items-center gap-1.5 rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-1">
+            <Search className="h-3 w-3 text-[#808080]" />
             <input
               type="text"
               value={searchQuery}
@@ -156,12 +156,12 @@ export function TranscriptColumn({
                 setMatchCursor(0);
               }}
               placeholder="Search in transcript..."
-              className="w-36 bg-transparent text-[11px] text-white placeholder-[#6B7280] focus:outline-none sm:w-44"
+              className="w-36 bg-transparent text-[11px] text-white placeholder-[#707070] focus:outline-none sm:w-44"
             />
           </div>
 
           {matchingIds.length > 0 && (
-            <div className="flex items-center gap-1 text-[10.5px] text-[#9CA3AF]">
+            <div className="flex items-center gap-1 text-[10.5px] text-[#A0A0A0]">
               <span>
                 {(matchCursor % matchingIds.length) + 1}/{matchingIds.length}
               </span>
@@ -197,7 +197,7 @@ export function TranscriptColumn({
         className="flex-1 space-y-2 overflow-y-auto p-4"
       >
         {visibleSegments.length === 0 ? (
-          <div className="py-12 text-center text-xs text-[#6B7280]">
+          <div className="py-12 text-center text-xs text-[#707070]">
             No transcript segments recorded for this meeting yet.
           </div>
         ) : (
@@ -241,7 +241,7 @@ export function TranscriptColumn({
                         {formatMs(seg.start_ms)}
                       </button>
                     ) : (
-                      <span className="text-[10px] text-[#6B7280]">#{seg.sequence_index + 1}</span>
+                      <span className="text-[10px] text-[#707070]">#{seg.sequence_index + 1}</span>
                     )}
 
                     {isOverlapActive && (
@@ -250,7 +250,7 @@ export function TranscriptColumn({
                       </span>
                     )}
                     {seg.is_edited && (
-                      <span className="rounded bg-white/5 px-1.5 py-0.5 text-[9.5px] text-[#9CA3AF]">
+                      <span className="rounded bg-white/5 px-1.5 py-0.5 text-[9.5px] text-[#A0A0A0]">
                         Edited
                       </span>
                     )}
@@ -261,7 +261,7 @@ export function TranscriptColumn({
                       type="button"
                       onClick={() => beginEdit(seg)}
                       aria-label={`Edit segment ${seg.sequence_index + 1}`}
-                      className="rounded p-1 text-[#7F8496] opacity-70 transition-opacity hover:bg-white/10 hover:text-white group-hover:opacity-100"
+                      className="rounded p-1 text-[#808080] opacity-70 transition-opacity hover:bg-white/10 hover:text-white group-hover:opacity-100"
                     >
                       <Pencil className="h-3 w-3" />
                     </button>
@@ -275,7 +275,7 @@ export function TranscriptColumn({
                       value={draftSpeaker}
                       onChange={(e) => setDraftSpeaker(e.target.value)}
                       placeholder="Speaker name"
-                      className="w-full rounded-lg border border-[#2C2F3D] bg-[#0F1016] px-2.5 py-1.5 text-xs text-white focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-lg border border-[#2E2E2E] bg-[#0F1016] px-2.5 py-1.5 text-xs text-white focus:border-violet-500 focus:outline-none"
                     />
                     <textarea
                       rows={3}
@@ -304,7 +304,7 @@ export function TranscriptColumn({
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#2C2F3D] px-2.5 py-1 text-[#D1D5DB]"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#2E2E2E] px-2.5 py-1 text-[#D4D4D4]"
                       >
                         <X className="h-3 w-3" />
                         Cancel
@@ -313,7 +313,7 @@ export function TranscriptColumn({
                         type="button"
                         disabled={patchTranscript.isPending}
                         onClick={() => void saveEdit(seg)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#7C4DFF] px-3 py-1 font-semibold text-white hover:bg-[#6B3BF5]"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#7045EA] px-3 py-1 font-semibold text-white hover:bg-[#6237DC]"
                       >
                         <Check className="h-3 w-3" />
                         {patchTranscript.isPending ? "Saving..." : "Save"}
@@ -325,7 +325,7 @@ export function TranscriptColumn({
                     onClick={() => {
                       if (hasSourceTimestamps) onSeekTo(seg.start_ms);
                     }}
-                    className={`mt-2 pl-8 text-[13px] leading-relaxed text-[#D1D5DB] ${
+                    className={`mt-2 pl-8 text-[13px] leading-relaxed text-[#D4D4D4] ${
                       hasSourceTimestamps ? "cursor-pointer" : ""
                     }`}
                   >

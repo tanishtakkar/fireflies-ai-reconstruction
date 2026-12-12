@@ -44,12 +44,12 @@ export function GetStartedChecklist() {
         <div
           role="dialog"
           aria-label="Workspace onboarding checklist"
-          className="w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#262834] bg-[#14151C] p-4 text-xs shadow-2xl"
+          className="w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#262626] bg-[#141414] p-4 text-xs shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-[#22242E] pb-2.5">
+          <div className="flex items-center justify-between border-b border-[#252525] pb-2.5">
             <div>
               <div className="font-semibold text-white">Get started with Fireflies</div>
-              <div className="text-[11px] text-[#9CA3AF]">
+              <div className="text-[11px] text-[#A0A0A0]">
                 {completedCount} of {totalCount} workspace tasks completed
               </div>
             </div>
@@ -57,16 +57,16 @@ export function GetStartedChecklist() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close checklist"
-              className="rounded-lg p-1 text-[#9CA3AF] hover:bg-white/10 hover:text-white"
+              className="rounded-lg p-1 text-[#A0A0A0] hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Progress Bar */}
-          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#22242E]">
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#252525]">
             <div
-              className="h-full rounded-full bg-[#7C4DFF] transition-all duration-300"
+              className="h-full rounded-full bg-[#7045EA] transition-all duration-300"
               style={{ width: `${Math.round((completedCount / totalCount) * 100)}%` }}
             />
           </div>
@@ -77,7 +77,7 @@ export function GetStartedChecklist() {
               return (
                 <li
                   key={task.id}
-                  className="flex items-start gap-2.5 rounded-xl border border-[#20222C] bg-[#101116] p-2.5"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#222222] bg-[#101116] p-2.5"
                 >
                   <button
                     type="button"
@@ -85,7 +85,7 @@ export function GetStartedChecklist() {
                     aria-label={done ? `Mark "${task.label}" incomplete` : `Mark "${task.label}" complete`}
                     className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
                       done
-                        ? "border-violet-500 bg-[#7C4DFF] text-white"
+                        ? "border-violet-500 bg-[#7045EA] text-white"
                         : "border-[#3B3E4F] bg-transparent hover:border-violet-400"
                     }`}
                   >
@@ -96,12 +96,12 @@ export function GetStartedChecklist() {
                       href={task.href}
                       onClick={() => setOpen(false)}
                       className={`block font-medium transition-colors hover:text-violet-300 ${
-                        done ? "text-[#6B7280] line-through" : "text-[#E5E7EB]"
+                        done ? "text-[#707070] line-through" : "text-[#E5E7EB]"
                       }`}
                     >
                       {task.label}
                     </Link>
-                    <p className="mt-0.5 text-[10.5px] text-[#6B7280]">{task.description}</p>
+                    <p className="mt-0.5 text-[10.5px] text-[#707070]">{task.description}</p>
                   </div>
                 </li>
               );
@@ -115,7 +115,7 @@ export function GetStartedChecklist() {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="inline-flex items-center gap-2 rounded-full border border-[#292B36] bg-[#16171E] px-3.5 py-2 text-xs font-medium text-[#E5E7EB] shadow-lg transition-colors hover:border-[#3A3D4D] hover:bg-[#1C1E27]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#292B36] bg-[#161616] px-3.5 py-2 text-xs font-medium text-[#E5E7EB] shadow-lg transition-colors hover:border-[#3A3D4D] hover:bg-[#1C1E27]"
         >
           <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-violet-400/70">
             {completedCount === totalCount && (
@@ -131,7 +131,7 @@ export function GetStartedChecklist() {
           type="button"
           onClick={() => setHelpModalOpen(true)}
           aria-label="Workspace help and shortcuts"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ECEEF5] text-[#111216] shadow-lg transition-transform hover:scale-105"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ECEEF5] text-[#101010] shadow-lg transition-transform hover:scale-105"
         >
           <HelpCircle className="h-4.5 w-4.5" style={{ width: 18, height: 18 }} />
         </button>

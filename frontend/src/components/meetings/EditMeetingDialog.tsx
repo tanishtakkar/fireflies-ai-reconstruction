@@ -68,7 +68,7 @@ export function EditMeetingDialog({ meeting, onClose, onRefresh }: EditMeetingDi
     >
       <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
         <div>
-          <label htmlFor="edit-meeting-title" className="block font-medium text-[#D1D5DB]">
+          <label htmlFor="edit-meeting-title" className="block font-medium text-[#D4D4D4]">
             Title
           </label>
           <input
@@ -77,12 +77,12 @@ export function EditMeetingDialog({ meeting, onClose, onRefresh }: EditMeetingDi
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="edit-meeting-desc" className="block font-medium text-[#D1D5DB]">
+          <label htmlFor="edit-meeting-desc" className="block font-medium text-[#D4D4D4]">
             Description
           </label>
           <textarea
@@ -90,20 +90,20 @@ export function EditMeetingDialog({ meeting, onClose, onRefresh }: EditMeetingDi
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="edit-meeting-status" className="block font-medium text-[#D1D5DB]">
+            <label htmlFor="edit-meeting-status" className="block font-medium text-[#D4D4D4]">
               Status
             </label>
             <select
               id="edit-meeting-status"
               value={status}
               onChange={(e) => setStatus(e.target.value as MeetingStatus)}
-              className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
             >
               <option value="completed">Completed</option>
               <option value="scheduled">Scheduled</option>
@@ -113,7 +113,7 @@ export function EditMeetingDialog({ meeting, onClose, onRefresh }: EditMeetingDi
           </div>
 
           <div>
-            <label htmlFor="edit-meeting-topics" className="block font-medium text-[#D1D5DB]">
+            <label htmlFor="edit-meeting-topics" className="block font-medium text-[#D4D4D4]">
               Topics
             </label>
             <input
@@ -121,7 +121,7 @@ export function EditMeetingDialog({ meeting, onClose, onRefresh }: EditMeetingDi
               type="text"
               value={topicsText}
               onChange={(e) => setTopicsText(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#2A2C38] bg-[#181920] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#2B2B2B] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
             />
           </div>
         </div>
@@ -148,14 +148,14 @@ export function EditMeetingDialog({ meeting, onClose, onRefresh }: EditMeetingDi
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-[#D1D5DB] hover:bg-white/5"
+            className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-[#D4D4D4] hover:bg-white/5"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={updateMeeting.isPending}
-            className="rounded-lg bg-[#7C4DFF] px-4 py-2 font-semibold text-white hover:bg-[#6B3BF5] disabled:opacity-50"
+            className="rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white hover:bg-[#6237DC] disabled:opacity-50"
           >
             {updateMeeting.isPending ? "Saving..." : "Save Changes"}
           </button>

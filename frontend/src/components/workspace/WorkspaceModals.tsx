@@ -51,21 +51,21 @@ export function WorkspaceModals() {
         className="max-w-xl"
       >
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5 rounded-xl border border-[#2A2C38] bg-[#181922] px-3.5 py-2.5">
-            <Search className="h-4 w-4 text-[#9CA3AF]" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-[#2B2B2B] bg-[#1A1A1A] px-3.5 py-2.5">
+            <Search className="h-4 w-4 text-[#A0A0A0]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search meetings, quotes, speakers, or action items..."
               autoFocus
-              className="w-full bg-transparent text-sm text-white placeholder-[#6B7280] focus:outline-none"
+              className="w-full bg-transparent text-sm text-white placeholder-[#707070] focus:outline-none"
             />
           </div>
 
           {!debouncedQuery ? (
             <div className="space-y-1.5">
-              <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#6B7280]">
+              <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#707070]">
                 Quick Jump
               </div>
               <Link
@@ -74,7 +74,7 @@ export function WorkspaceModals() {
                 className="flex items-center justify-between rounded-lg px-3 py-2 text-xs text-[#E5E7EB] hover:bg-white/5"
               >
                 <span className="font-medium text-white">Meetings Library</span>
-                <span className="text-[#9CA3AF]">Browse all persisted meetings</span>
+                <span className="text-[#A0A0A0]">Browse all persisted meetings</span>
               </Link>
               {quickIntegrations.map((item) => (
                 <Link
@@ -84,23 +84,23 @@ export function WorkspaceModals() {
                   className="flex items-center justify-between rounded-lg px-3 py-2 text-xs text-[#E5E7EB] hover:bg-white/5"
                 >
                   <span className="font-medium text-white">{item.name}</span>
-                  <span className="text-[#9CA3AF]">{item.tagline} · Demo</span>
+                  <span className="text-[#A0A0A0]">{item.tagline} · Demo</span>
                 </Link>
               ))}
             </div>
           ) : searchQuery.isLoading ? (
-            <div className="py-6 text-center text-xs text-[#9CA3AF]">Searching SQLite FTS5...</div>
+            <div className="py-6 text-center text-xs text-[#A0A0A0]">Searching SQLite FTS5...</div>
           ) : searchQuery.isError ? (
             <div className="rounded-lg border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
               Search error: {searchQuery.error.message}
             </div>
           ) : (searchQuery.data?.hits ?? []).length === 0 ? (
-            <div className="py-6 text-center text-xs text-[#9CA3AF]">
+            <div className="py-6 text-center text-xs text-[#A0A0A0]">
               No matches found for &ldquo;{debouncedQuery}&rdquo;.
             </div>
           ) : (
             <div className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
-              <div className="flex items-center justify-between text-[10.5px] text-[#6B7280]">
+              <div className="flex items-center justify-between text-[10.5px] text-[#707070]">
                 <span>
                   {searchQuery.data?.total ?? 0} result
                   {(searchQuery.data?.total ?? 0) === 1 ? "" : "s"}
@@ -118,7 +118,7 @@ export function WorkspaceModals() {
                     key={`${hit.category}-${hit.entity_id}`}
                     href={href}
                     onClick={() => setSearchOpen(false)}
-                    className="block rounded-xl border border-[#22242E] bg-[#16171E] p-3 text-xs transition-colors hover:border-violet-500/50 hover:bg-[#1B1D27]"
+                    className="block rounded-xl border border-[#252525] bg-[#161616] p-3 text-xs transition-colors hover:border-violet-500/50 hover:bg-[#1B1D27]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate font-semibold text-white">{hit.meeting_title}</span>
@@ -129,12 +129,12 @@ export function WorkspaceModals() {
                             {formatMs(hit.timestamp_ms)}
                           </span>
                         )}
-                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] capitalize text-[#D1D5DB]">
+                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] capitalize text-[#D4D4D4]">
                           {hit.category}
                         </span>
                       </div>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-[11px] text-[#9CA3AF]">
+                    <p className="mt-1 line-clamp-2 text-[11px] text-[#A0A0A0]">
                       {hit.speaker_label ? `${hit.speaker_label}: ` : ""}
                       {hit.snippet}
                     </p>
@@ -159,15 +159,15 @@ export function WorkspaceModals() {
               <CheckCircle2 className="h-4 w-4" />
               <span>Free Forever Plan — Active ($0)</span>
             </div>
-            <p className="mt-1.5 leading-relaxed text-[#D1D5DB]">
+            <p className="mt-1.5 leading-relaxed text-[#D4D4D4]">
               Includes Meetings Library, interactive 3-column Meeting Detail, synchronized
               playback, inline transcript editing, summaries, action items, FTS5 search, and
               TXT/VTT/JSON imports with zero usage lockouts.
             </p>
           </div>
-          <div className="rounded-xl border border-[#262834] bg-[#16171E] p-4">
+          <div className="rounded-xl border border-[#262626] bg-[#161616] p-4">
             <div className="font-semibold text-white">Pro / Business (Reference Tier)</div>
-            <p className="mt-1 text-[#9CA3AF]">
+            <p className="mt-1 text-[#A0A0A0]">
               Multi-tenant enterprise SSO, custom storage retention, and live third-party OAuth
               webhooks are documented as future architecture extensions.
             </p>
@@ -176,7 +176,7 @@ export function WorkspaceModals() {
             <button
               type="button"
               onClick={() => setUpgradeModalOpen(false)}
-              className="rounded-lg bg-[#7C4DFF] px-4 py-2 font-semibold text-white hover:bg-[#6B3BF5]"
+              className="rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white hover:bg-[#6237DC]"
             >
               Continue on Free Plan
             </button>
@@ -191,20 +191,20 @@ export function WorkspaceModals() {
         title="Workspace Help & Shortcuts"
         description="Shared demonstration workspace using synthetic data."
       >
-        <div className="space-y-3 text-xs text-[#D1D5DB]">
+        <div className="space-y-3 text-xs text-[#D4D4D4]">
           <div className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2">
             <span>Open global FTS5 search</span>
-            <kbd className="rounded border border-[#343746] bg-[#181922] px-2 py-0.5 text-[11px] text-white">
+            <kbd className="rounded border border-[#343746] bg-[#1A1A1A] px-2 py-0.5 text-[11px] text-white">
               Ctrl / Cmd + K
             </kbd>
           </div>
           <div className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2">
             <span>Close active dialog</span>
-            <kbd className="rounded border border-[#343746] bg-[#181922] px-2 py-0.5 text-[11px] text-white">
+            <kbd className="rounded border border-[#343746] bg-[#1A1A1A] px-2 py-0.5 text-[11px] text-white">
               Esc
             </kbd>
           </div>
-          <p className="pt-1 text-[11px] leading-relaxed text-[#9CA3AF]">
+          <p className="pt-1 text-[11px] leading-relaxed text-[#A0A0A0]">
             Demo OAuth sign-in and Connectors are local simulations. Do not upload real
             confidential or sensitive recordings.
           </p>
@@ -236,7 +236,7 @@ export function WorkspaceModals() {
                   setInviteSent(false);
                   setInviteEmail("");
                 }}
-                className="rounded-lg border border-[#2C2F3D] px-3.5 py-2 text-[#D1D5DB] hover:bg-white/5"
+                className="rounded-lg border border-[#2E2E2E] px-3.5 py-2 text-[#D4D4D4] hover:bg-white/5"
               >
                 View Team Directory
               </Link>
@@ -247,7 +247,7 @@ export function WorkspaceModals() {
                   setInviteSent(false);
                   setInviteEmail("");
                 }}
-                className="rounded-lg bg-[#7C4DFF] px-4 py-2 font-semibold text-white"
+                className="rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white"
               >
                 Done
               </button>
@@ -298,13 +298,13 @@ export function WorkspaceModals() {
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="teammate@company.demo"
-                className="flex-1 rounded-lg border border-[#2C2F3D] bg-[#181920] px-3.5 py-2.5 text-sm text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+                className="flex-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-sm text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
               />
               <select
                 aria-label="Teammate role"
                 value={inviteRole}
                 onChange={(e) => setInviteRole(e.target.value as "member" | "admin" | "viewer")}
-                className="rounded-lg border border-[#2C2F3D] bg-[#181920] px-2.5 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+                className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-2.5 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
               >
                 <option value="member">Member</option>
                 <option value="admin">Admin</option>
@@ -322,14 +322,14 @@ export function WorkspaceModals() {
               <button
                 type="button"
                 onClick={() => setInviteModalOpen(false)}
-                className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-xs text-[#D1D5DB] hover:bg-white/5"
+                className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-xs text-[#D4D4D4] hover:bg-white/5"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={inviteMutation.isPending}
-                className="rounded-lg bg-[#7C4DFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6B3BF5] disabled:opacity-50"
+                className="rounded-lg bg-[#7045EA] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6237DC] disabled:opacity-50"
               >
                 {inviteMutation.isPending ? "Sending..." : "Send Invite"}
               </button>

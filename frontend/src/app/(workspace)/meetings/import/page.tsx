@@ -100,7 +100,7 @@ export default function MeetingImportPage() {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-8">
       <Link
         href="/meetings"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA3AF] hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A0A0A0] hover:text-white"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Meetings Library
@@ -109,7 +109,7 @@ export default function MeetingImportPage() {
       <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white">
         Import Transcript
       </h1>
-      <p className="mt-1 text-sm text-[#9CA3AF]">
+      <p className="mt-1 text-sm text-[#A0A0A0]">
         Upload or paste a TXT, WebVTT, or JSON transcript to create a persisted meeting with FTS5
         search and a local extractive summary.
       </p>
@@ -147,12 +147,12 @@ export default function MeetingImportPage() {
                 className={`rounded-xl border p-3.5 text-left transition-colors ${
                   active
                     ? "border-violet-500/60 bg-violet-500/15 text-white"
-                    : "border-[#232530] bg-[#15161C] text-[#9CA3AF] hover:border-[#343747]"
+                    : "border-[#252525] bg-[#161616] text-[#A0A0A0] hover:border-[#343434]"
                 }`}
               >
                 <Icon className="h-4 w-4 text-violet-400" />
                 <div className="mt-2 text-xs font-semibold text-white">{fmt.label}</div>
-                <div className="text-[11px] text-[#9CA3AF]">{fmt.desc}</div>
+                <div className="text-[11px] text-[#A0A0A0]">{fmt.desc}</div>
               </button>
             );
           })}
@@ -161,7 +161,7 @@ export default function MeetingImportPage() {
         {/* Title & Input Mode Tabs */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="import-title" className="block text-xs font-medium text-[#D1D5DB]">
+            <label htmlFor="import-title" className="block text-xs font-medium text-[#D4D4D4]">
               Meeting Title (optional)
             </label>
             <input
@@ -170,7 +170,7 @@ export default function MeetingImportPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Auto-derived from filename if blank"
-              className="mt-1.5 w-full rounded-lg border border-[#262834] bg-[#15161C] px-3 py-2 text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#262626] bg-[#161616] px-3 py-2 text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -181,7 +181,7 @@ export default function MeetingImportPage() {
               className={`flex-1 rounded-lg border px-3 py-2 text-xs font-medium ${
                 mode === "file"
                   ? "border-violet-500 bg-violet-500/20 text-white"
-                  : "border-[#262834] bg-[#15161C] text-[#9CA3AF]"
+                  : "border-[#262626] bg-[#161616] text-[#A0A0A0]"
               }`}
             >
               Upload File
@@ -192,7 +192,7 @@ export default function MeetingImportPage() {
               className={`flex-1 rounded-lg border px-3 py-2 text-xs font-medium ${
                 mode === "paste"
                   ? "border-violet-500 bg-violet-500/20 text-white"
-                  : "border-[#262834] bg-[#15161C] text-[#9CA3AF]"
+                  : "border-[#262626] bg-[#161616] text-[#A0A0A0]"
               }`}
             >
               Paste Text
@@ -218,7 +218,7 @@ export default function MeetingImportPage() {
             className={`cursor-pointer rounded-2xl border border-dashed p-10 text-center transition-colors ${
               dragging
                 ? "border-violet-400 bg-violet-500/15"
-                : "border-[#2E3140] bg-[#14151B] hover:border-violet-500/50"
+                : "border-[#303030] bg-[#141414] hover:border-violet-500/50"
             }`}
           >
             <input
@@ -237,7 +237,7 @@ export default function MeetingImportPage() {
             <div className="mt-3 text-sm font-semibold text-white">
               {file ? file.name : "Drop a .vtt, .txt, or .json file here, or click to browse"}
             </div>
-            <p className="mt-1 text-xs text-[#9CA3AF]">
+            <p className="mt-1 text-xs text-[#A0A0A0]">
               {file
                 ? `${(file.size / 1024).toFixed(1)} KB · Ready to import`
                 : "Maximum file size: 5 MB · UTF-8 encoded"}
@@ -245,7 +245,7 @@ export default function MeetingImportPage() {
           </div>
         ) : (
           <div>
-            <label htmlFor="paste-transcript" className="block text-xs font-medium text-[#D1D5DB]">
+            <label htmlFor="paste-transcript" className="block text-xs font-medium text-[#D4D4D4]">
               Paste {format.toUpperCase()} Content
             </label>
             <textarea
@@ -263,7 +263,7 @@ export default function MeetingImportPage() {
                     ? '{"segments": [{"speaker": "Alice", "start_ms": 0, "end_ms": 5000, "text": "Welcome!"}]}'
                     : "Alice: Welcome to the sync.\nBob: Let's review our action items."
               }
-              className="mt-1.5 w-full rounded-xl border border-[#262834] bg-[#14151B] p-3.5 font-mono text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#262626] bg-[#141414] p-3.5 font-mono text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
             />
           </div>
         )}
@@ -293,13 +293,13 @@ export default function MeetingImportPage() {
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-[10.5px] text-[#6B7280]">
+          <span className="font-mono text-[10.5px] text-[#707070]">
             Idempotency-Key: {idempotencyKey}
           </span>
           <button
             type="submit"
             disabled={importMutation.isPending}
-            className="rounded-lg bg-[#7C4DFF] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#6B3BF5] disabled:opacity-50"
+            className="rounded-lg bg-[#7045EA] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#6237DC] disabled:opacity-50"
           >
             {importMutation.isPending ? "Importing & Indexing..." : "Import Transcript"}
           </button>

@@ -35,7 +35,7 @@ export function Modal({ open, onClose, title, description, children, className }
     >
       <div
         className={cn(
-          "relative w-full max-w-md rounded-2xl border border-[#262833] bg-[#121318] p-6 text-[#f9fafb] shadow-2xl",
+          "relative w-full max-w-md rounded-2xl border border-[#262626] bg-[#151515] p-6 text-[#F2F2F2] shadow-2xl",
           className,
         )}
         onClick={(e) => e.stopPropagation()}
@@ -44,15 +44,15 @@ export function Modal({ open, onClose, title, description, children, className }
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#9ca3af] transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#A0A0A0] transition-colors hover:bg-white/10 hover:text-[#F2F2F2]"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <h2 id="modal-title" className="pr-8 text-lg font-semibold text-white">
+        <h2 id="modal-title" className="pr-8 text-[17px] font-medium tracking-[-0.015em] text-[#F2F2F2]">
           {title}
         </h2>
-        {description && <p className="mt-1 text-sm text-[#9ca3af]">{description}</p>}
+        {description && <p className="mt-1 text-[13px] text-[#A0A0A0]">{description}</p>}
 
         <div className="mt-5">{children}</div>
       </div>

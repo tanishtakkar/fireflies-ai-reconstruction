@@ -55,16 +55,16 @@ export function WorkspaceSidebar() {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#111216] px-3 py-3 text-[#D1D5DB]">
+    <div className="flex h-full flex-col justify-between bg-[#0E0E0E] px-3 py-3 text-[#C8C8C8]">
       <div className="flex flex-col overflow-hidden">
         {/* + New Chat + Collapse Control */}
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleNewChat}
-            className="flex flex-1 items-center gap-2 rounded-lg border border-[#262833] bg-[#181920] px-3 py-2 text-xs font-medium text-white transition-colors hover:border-[#343747] hover:bg-[#1E2029]"
+            className="flex h-9 flex-1 items-center gap-2 rounded-lg border border-[#242424] bg-[#161616] px-3 text-[13px] font-medium text-[#F2F2F2] transition-colors hover:border-[#323232] hover:bg-[#1C1C1C]"
           >
-            <Plus className="h-3.5 w-3.5 text-[#9CA3AF]" />
+            <Plus className="h-3.5 w-3.5 text-[#8E8E8E]" />
             <span>New Chat</span>
           </button>
 
@@ -78,7 +78,7 @@ export function WorkspaceSidebar() {
             }
             title="Collapse sidebar"
             aria-label="Collapse sidebar"
-            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#7F8496] transition-colors hover:bg-white/5 hover:text-white md:inline-flex"
+            className="hidden h-9 w-8 shrink-0 items-center justify-center rounded-lg text-[#7A7A7A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2] md:inline-flex"
           >
             <PanelLeftClose className="h-4 w-4" />
           </button>
@@ -87,13 +87,13 @@ export function WorkspaceSidebar() {
             type="button"
             onClick={() => setMobileNavOpen(false)}
             aria-label="Close navigation drawer"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#9CA3AF] hover:bg-white/5 hover:text-white md:hidden"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#A0A0A0] hover:bg-white/5 hover:text-white md:hidden"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Primary Workspace Links (exact order from download (8).png) */}
+        {/* Primary Workspace Links */}
         <nav aria-label="Workspace navigation" className="mt-3 space-y-0.5">
           {SIDEBAR_ITEMS.map((item) => {
             const baseHref = item.href.split("?")[0] ?? item.href;
@@ -105,27 +105,27 @@ export function WorkspaceSidebar() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
-                className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors ${
+                className={`flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] transition-colors ${
                   isActive
-                    ? "bg-[#1C1E28] font-medium text-white"
-                    : "text-[#B6BAC7] hover:bg-[#181921] hover:text-white"
+                    ? "bg-[#1C1C1C] font-medium text-[#F2F2F2]"
+                    : "font-normal text-[#A8A8A8] hover:bg-[#161616] hover:text-[#F2F2F2]"
                 }`}
               >
-                <span className="text-[#9CA3AF]">{item.icon}</span>
+                <span className={isActive ? "text-[#F2F2F2]" : "text-[#808080]"}>{item.icon}</span>
                 <span className="truncate">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Chats History Section (download (8).png) */}
+        {/* Chats History Section */}
         <div className="mt-6 flex-1 overflow-y-auto">
-          <div className="px-2.5 text-[11px] font-semibold tracking-wide text-[#7F8496]">
+          <div className="px-2.5 text-[11.5px] font-medium text-[#707070]">
             Chats
           </div>
 
           {state.demoChats.length === 0 ? (
-            <p className="mt-2 px-2.5 text-xs text-[#6B7280]">No chats yet</p>
+            <p className="mt-2 px-2.5 text-[12.5px] text-[#666666]">No chats yet</p>
           ) : (
             <ul className="mt-2 space-y-0.5">
               {state.demoChats.map((chat) => {
@@ -139,13 +139,13 @@ export function WorkspaceSidebar() {
                         setMobileNavOpen(false);
                         router.push("/dashboard");
                       }}
-                      className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors ${
+                      className={`flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[12.5px] transition-colors ${
                         isSelected
-                          ? "bg-[#1E202B] font-medium text-white"
-                          : "text-[#9CA3AF] hover:bg-[#181921] hover:text-white"
+                          ? "bg-[#1C1C1C] font-medium text-[#F2F2F2]"
+                          : "text-[#9A9A9A] hover:bg-[#161616] hover:text-[#F2F2F2]"
                       }`}
                     >
-                      <MessageSquare className="h-3 w-3 shrink-0" />
+                      <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[#707070]" />
                       <span className="truncate">{chat.title}</span>
                     </button>
                   </li>
@@ -156,23 +156,23 @@ export function WorkspaceSidebar() {
         </div>
       </div>
 
-      {/* Bottom Connectors Link (download (8).png) */}
-      <div className="border-t border-[#1D1F27] pt-2.5">
+      {/* Bottom Connectors Link */}
+      <div className="border-t border-[#1D1D1D] pt-2.5">
         <Link
           href="/integrations"
           onClick={() => setMobileNavOpen(false)}
-          className={`flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] transition-colors ${
+          className={`flex h-9 items-center justify-between rounded-lg px-2.5 text-[13.5px] transition-colors ${
             pathname === "/integrations"
-              ? "bg-[#1C1E28] font-medium text-white"
-              : "text-[#B6BAC7] hover:bg-[#181921] hover:text-white"
+              ? "bg-[#1C1C1C] font-medium text-[#F2F2F2]"
+              : "text-[#A8A8A8] hover:bg-[#161616] hover:text-[#F2F2F2]"
           }`}
         >
           <span className="flex items-center gap-2.5">
-            <Layers className="h-3.5 w-3.5 text-[#9CA3AF]" />
+            <Layers className="h-3.5 w-3.5 text-[#808080]" />
             <span>Connectors</span>
           </span>
           {state.connectedIntegrations.length > 0 && (
-            <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
               {state.connectedIntegrations.length}
             </span>
           )}
@@ -183,11 +183,11 @@ export function WorkspaceSidebar() {
 
   return (
     <>
-      {/* Desktop / Tablet Secondary Sidebar (220px) */}
+      {/* Desktop / Tablet Secondary Sidebar (228px) */}
       {!state.sidebarCollapsed && (
         <aside
           aria-label="Secondary workspace sidebar"
-          className="hidden w-[220px] shrink-0 border-r border-[#1E2028] md:block"
+          className="hidden w-[228px] shrink-0 border-r border-[#1F1F1F] md:block"
         >
           {sidebarContent}
         </aside>
@@ -205,7 +205,7 @@ export function WorkspaceSidebar() {
             className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setMobileNavOpen(false)}
           />
-          <div className="relative z-10 h-full w-[260px] border-r border-[#242632] shadow-2xl">
+          <div className="relative z-10 h-full w-[260px] border-r border-[#262626] shadow-2xl">
             {sidebarContent}
           </div>
         </div>

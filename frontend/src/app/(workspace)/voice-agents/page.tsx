@@ -128,18 +128,18 @@ export default function VoiceAgentsPage() {
   };
 
   return (
-    <div className="grid h-full grid-cols-1 overflow-hidden bg-[#111214] lg:grid-cols-[260px_1fr]">
+    <div className="grid h-full grid-cols-1 overflow-hidden bg-[#111111] lg:grid-cols-[260px_1fr]">
       {/* Left Sidebar (screenshot-134059) */}
-      <aside className="flex flex-col border-b border-[#1E2028] bg-[#121318] p-3.5 lg:border-b-0 lg:border-r">
+      <aside className="flex flex-col border-b border-[#222222] bg-[#121212] p-3.5 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between text-xs font-semibold text-white">
           <span>Voice Agents</span>
-          <span className="rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-[#9CA3AF]">
+          <span className="rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-[#A0A0A0]">
             {agentsQuery.data?.total ?? 0}
           </span>
         </div>
 
         {/* My agents | Team agents */}
-        <div className="mt-3 grid grid-cols-2 rounded-lg bg-[#1A1C24] p-0.5 text-xs">
+        <div className="mt-3 grid grid-cols-2 rounded-lg bg-[#1B1B1B] p-0.5 text-xs">
           {(["my", "team"] as const).map((s) => (
             <button
               key={s}
@@ -149,7 +149,7 @@ export default function VoiceAgentsPage() {
                 setSelectedId(null);
               }}
               className={`rounded-md py-1.5 font-medium transition-colors ${
-                scope === s ? "bg-[#262936] text-white" : "text-[#9CA3AF] hover:text-white"
+                scope === s ? "bg-[#262936] text-white" : "text-[#A0A0A0] hover:text-white"
               }`}
             >
               {s === "my" ? "My agents" : "Team agents"}
@@ -164,7 +164,7 @@ export default function VoiceAgentsPage() {
               setSelectedId(null);
               setSimOutput(null);
             }}
-            className="inline-flex flex-1 items-center gap-1.5 rounded-lg border border-[#262833] bg-[#181920] px-2.5 py-1.5 text-xs font-medium text-violet-300 hover:bg-[#1E202B]"
+            className="inline-flex flex-1 items-center gap-1.5 rounded-lg border border-[#262626] bg-[#1A1A1A] px-2.5 py-1.5 text-xs font-medium text-violet-300 hover:bg-[#202020]"
           >
             <Plus className="h-3.5 w-3.5" />
             New agent
@@ -172,13 +172,13 @@ export default function VoiceAgentsPage() {
         </div>
 
         <div className="relative mt-2.5">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#6B7280]" />
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#707070]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter agents..."
-            className="w-full rounded-lg border border-[#242632] bg-[#16171E] py-1.5 pl-8 pr-2.5 text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+            className="w-full rounded-lg border border-[#262626] bg-[#161616] py-1.5 pl-8 pr-2.5 text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
           />
         </div>
 
@@ -194,12 +194,12 @@ export default function VoiceAgentsPage() {
               className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition-colors ${
                 selectedId === agent.id
                   ? "border-violet-500/50 bg-[#1B1C28] text-white"
-                  : "border-transparent bg-[#16171E] text-[#D1D5DB] hover:border-[#2A2C38]"
+                  : "border-transparent bg-[#161616] text-[#D4D4D4] hover:border-[#2B2B2B]"
               }`}
             >
               <div className="min-w-0">
                 <div className="truncate font-medium">{agent.name}</div>
-                <div className="mt-0.5 text-[10px] text-[#9CA3AF]">
+                <div className="mt-0.5 text-[10px] text-[#A0A0A0]">
                   {agent.voice_profile} · {agent.demo_runs_count} demo runs
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function VoiceAgentsPage() {
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
                     selectedAgent.is_active
                       ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                      : "border border-[#2C2F3D] bg-[#181920] text-[#9CA3AF]"
+                      : "border border-[#2E2E2E] bg-[#1A1A1A] text-[#A0A0A0]"
                   }`}
                 >
                   {selectedAgent.is_active ? "Active" : "Paused"}
@@ -244,7 +244,7 @@ export default function VoiceAgentsPage() {
                 <button
                   type="button"
                   onClick={() => void handleSimulate(selectedAgent)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#6B3BF5]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#7045EA] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#6237DC]"
                 >
                   <Play className="h-3.5 w-3.5" />
                   Try Demo Script
@@ -263,10 +263,10 @@ export default function VoiceAgentsPage() {
               </div>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-[#22242E] bg-[#15161D] p-5 text-xs">
+            <div className="space-y-4 rounded-2xl border border-[#252525] bg-[#161616] p-5 text-xs">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-[#9CA3AF]">Voice Profile</label>
+                  <label className="mb-1 block text-[#A0A0A0]">Voice Profile</label>
                   <select
                     value={selectedAgent.voice_profile}
                     onChange={(e) =>
@@ -275,7 +275,7 @@ export default function VoiceAgentsPage() {
                         payload: { voice_profile: e.target.value },
                       })
                     }
-                    className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-white"
+                    className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-white"
                   >
                     <option value="Nova (Neutral)">Nova (Neutral)</option>
                     <option value="Aria (Warm)">Aria (Warm)</option>
@@ -283,7 +283,7 @@ export default function VoiceAgentsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-[#9CA3AF]">Language</label>
+                  <label className="mb-1 block text-[#A0A0A0]">Language</label>
                   <select
                     value={selectedAgent.language}
                     onChange={(e) =>
@@ -292,7 +292,7 @@ export default function VoiceAgentsPage() {
                         payload: { language: e.target.value },
                       })
                     }
-                    className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-white"
+                    className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-white"
                   >
                     <option value="English (US)">English (US)</option>
                     <option value="English (UK)">English (UK)</option>
@@ -303,7 +303,7 @@ export default function VoiceAgentsPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-[#9CA3AF]">Opening Greeting</label>
+                <label className="mb-1 block text-[#A0A0A0]">Opening Greeting</label>
                 <textarea
                   rows={2}
                   defaultValue={selectedAgent.greeting}
@@ -313,12 +313,12 @@ export default function VoiceAgentsPage() {
                       payload: { greeting: e.target.value },
                     })
                   }
-                  className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] p-3 text-white"
+                  className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-3 text-white"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[#9CA3AF]">Agent Instructions</label>
+                <label className="mb-1 block text-[#A0A0A0]">Agent Instructions</label>
                 <textarea
                   rows={4}
                   defaultValue={selectedAgent.instructions}
@@ -328,7 +328,7 @@ export default function VoiceAgentsPage() {
                       payload: { instructions: e.target.value },
                     })
                   }
-                  className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] p-3 text-white"
+                  className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-3 text-white"
                 />
               </div>
             </div>
@@ -342,20 +342,20 @@ export default function VoiceAgentsPage() {
         ) : (
           /* Prompt Builder & 6 Template Cards (screenshot-134059) */
           <div className="mx-auto flex max-w-2xl flex-col items-center pt-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2A2C38] bg-[#191B24] text-violet-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2B2B2B] bg-[#191B24] text-violet-400">
               <Bot className="h-5 w-5" />
             </div>
             <h1 className="mt-4 text-center text-2xl font-bold text-white">
               What should your voice agent do?
             </h1>
 
-            <div className="mt-6 w-full overflow-hidden rounded-2xl border border-violet-500/35 bg-[#16171F] shadow-xl">
-              <div className="flex items-center justify-between border-b border-[#242632] bg-[#1B1B29] px-4 py-2 text-[11px] text-[#B6BAC7]">
+            <div className="mt-6 w-full overflow-hidden rounded-2xl border border-violet-500/35 bg-[#161616] shadow-xl">
+              <div className="flex items-center justify-between border-b border-[#262626] bg-[#1B1B29] px-4 py-2 text-[11px] text-[#B5B5B5]">
                 <span className="flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-violet-400" />
                   Create a local demo voice agent script (no live telephony call placed)
                 </span>
-                <span className="rounded bg-white/5 px-2 py-0.5 text-[10px] text-[#9CA3AF]">
+                <span className="rounded bg-white/5 px-2 py-0.5 text-[10px] text-[#A0A0A0]">
                   Demo Mode
                 </span>
               </div>
@@ -371,10 +371,10 @@ export default function VoiceAgentsPage() {
                   value={promptInput}
                   onChange={(e) => setPromptInput(e.target.value)}
                   placeholder="Screen candidates for a remote sales role and score each one..."
-                  className="w-full resize-none bg-transparent text-sm text-white placeholder-[#6B7280] focus:outline-none"
+                  className="w-full resize-none bg-transparent text-sm text-white placeholder-[#707070] focus:outline-none"
                 />
                 <div className="mt-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-[#6B7280]">
+                  <div className="flex items-center gap-2 text-[#707070]">
                     <Mic className="h-4 w-4" />
                     <span className="text-[11px]">Persists to SQLite</span>
                   </div>
@@ -382,7 +382,7 @@ export default function VoiceAgentsPage() {
                     type="submit"
                     disabled={!promptInput.trim() || createAgent.isPending}
                     aria-label="Create voice agent"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#7C4DFF] text-white hover:bg-[#6B3BF5] disabled:opacity-40"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#7045EA] text-white hover:bg-[#6237DC] disabled:opacity-40"
                   >
                     <ArrowUp className="h-4 w-4" />
                   </button>
@@ -399,14 +399,14 @@ export default function VoiceAgentsPage() {
                     key={tpl.type}
                     type="button"
                     onClick={() => void handleQuickCreate(tpl.prompt, tpl.type, tpl.title)}
-                    className="flex items-center gap-3 rounded-xl border border-[#22242E] bg-[#15161D] p-3 text-left transition-colors hover:border-violet-500/45 hover:bg-[#191B25]"
+                    className="flex items-center gap-3 rounded-xl border border-[#252525] bg-[#161616] p-3 text-left transition-colors hover:border-violet-500/45 hover:bg-[#191B25]"
                   >
                     <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tpl.color}`}>
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <div className="truncate text-xs font-semibold text-white">{tpl.title}</div>
-                      <div className="truncate text-[11px] text-[#9CA3AF]">{tpl.subtitle}</div>
+                      <div className="truncate text-[11px] text-[#A0A0A0]">{tpl.subtitle}</div>
                     </div>
                   </button>
                 );

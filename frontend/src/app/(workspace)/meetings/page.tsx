@@ -108,7 +108,7 @@ export default function MeetingsLibraryPage() {
   return (
     <div className="flex min-h-full flex-col lg:flex-row">
       {/* Left Channel & Topic Filter Rail (h_SCB... dark-themed) */}
-      <aside className="w-full shrink-0 border-b border-[#1E2028] bg-[#131419] p-4 lg:w-[215px] lg:border-b-0 lg:border-r">
+      <aside className="w-full shrink-0 border-b border-[#222222] bg-[#121212] p-4 lg:w-[215px] lg:border-b-0 lg:border-r">
         <div className="text-xs font-semibold tracking-wide text-white">Notebook</div>
 
         <div className="mt-3 space-y-0.5 text-xs">
@@ -131,8 +131,8 @@ export default function MeetingsLibraryPage() {
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
                   active
-                    ? "bg-[#7C4DFF] font-semibold text-white"
-                    : "text-[#B6BAC7] hover:bg-white/5 hover:text-white"
+                    ? "bg-[#7045EA] font-semibold text-white"
+                    : "text-[#B5B5B5] hover:bg-white/5 hover:text-white"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2">
@@ -156,7 +156,7 @@ export default function MeetingsLibraryPage() {
         </div>
 
         {/* Quick Ask Fred / Voice Agents shortcuts (screenshots 133855 / 133907) */}
-        <div className="mt-4 space-y-1.5 border-t border-[#1E2028] pt-3 text-[11px]">
+        <div className="mt-4 space-y-1.5 border-t border-[#222222] pt-3 text-[11px]">
           <Link
             href="/dashboard"
             className="flex items-center gap-2 rounded-lg border border-violet-500/25 bg-violet-500/10 px-2.5 py-2 font-medium text-violet-200 hover:bg-violet-500/20"
@@ -166,7 +166,7 @@ export default function MeetingsLibraryPage() {
           </Link>
           <Link
             href="/voice-agents"
-            className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#9CA3AF] hover:bg-white/5 hover:text-white"
+            className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#A0A0A0] hover:bg-white/5 hover:text-white"
           >
             <Bot className="h-3.5 w-3.5" />
             Configure Voice Agents
@@ -175,7 +175,7 @@ export default function MeetingsLibraryPage() {
 
         {/* Dynamic Topic Channels from SQLite */}
         <div className="mt-6">
-          <div className="flex items-center justify-between px-2.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#6B7280]">
+          <div className="flex items-center justify-between px-2.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#707070]">
             <span>Channels</span>
             {selectedTopic && (
               <button
@@ -205,10 +205,10 @@ export default function MeetingsLibraryPage() {
                   className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
                     active
                       ? "bg-violet-500/20 font-semibold text-violet-200"
-                      : "text-[#9CA3AF] hover:bg-white/5 hover:text-white"
+                      : "text-[#A0A0A0] hover:bg-white/5 hover:text-white"
                   }`}
                 >
-                  <Hash className="h-3 w-3 shrink-0 text-[#6B7280]" />
+                  <Hash className="h-3 w-3 shrink-0 text-[#707070]" />
                   <span className="truncate">{topic.name}</span>
                 </button>
               );
@@ -231,7 +231,7 @@ export default function MeetingsLibraryPage() {
                     ? "My Meetings"
                     : "All Meetings"}
             </h1>
-            <p className="text-xs text-[#7F8496]">
+            <p className="text-xs text-[#808080]">
               {total} persisted meeting{total === 1 ? "" : "s"} in SQLite
             </p>
           </div>
@@ -239,7 +239,7 @@ export default function MeetingsLibraryPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/meetings/import"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A2C38] bg-[#16171E] px-3 py-2 text-xs font-medium text-[#E5E7EB] hover:bg-white/5"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B2B2B] bg-[#161616] px-3 py-2 text-xs font-medium text-[#E5E7EB] hover:bg-white/5"
             >
               <Upload className="h-3.5 w-3.5 text-violet-400" />
               Import Transcript
@@ -247,7 +247,7 @@ export default function MeetingsLibraryPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#6B3BF5]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#7045EA] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#6237DC]"
             >
               <Plus className="h-3.5 w-3.5" />
               New Meeting
@@ -257,8 +257,8 @@ export default function MeetingsLibraryPage() {
 
         {/* Search & Filter Toolbar */}
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
-          <div className="flex min-w-[220px] flex-1 items-center gap-2 rounded-lg border border-[#262834] bg-[#15161C] px-3 py-2">
-            <Search className="h-3.5 w-3.5 text-[#7F8496]" />
+          <div className="flex min-w-[220px] flex-1 items-center gap-2 rounded-lg border border-[#262626] bg-[#161616] px-3 py-2">
+            <Search className="h-3.5 w-3.5 text-[#808080]" />
             <input
               type="text"
               value={searchQuery}
@@ -267,7 +267,7 @@ export default function MeetingsLibraryPage() {
                 setPage(1);
               }}
               placeholder="Search meetings or conversations..."
-              className="w-full bg-transparent text-xs text-white placeholder-[#6B7280] focus:outline-none"
+              className="w-full bg-transparent text-xs text-white placeholder-[#707070] focus:outline-none"
             />
           </div>
 
@@ -278,7 +278,7 @@ export default function MeetingsLibraryPage() {
               setSelectedParticipantId(e.target.value);
               setPage(1);
             }}
-            className="rounded-lg border border-[#262834] bg-[#15161C] px-2.5 py-2 text-xs text-[#D1D5DB] focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-2 text-xs text-[#D4D4D4] focus:border-violet-500 focus:outline-none"
           >
             <option value="">All Participants</option>
             {participantOptions.map((p) => (
@@ -295,7 +295,7 @@ export default function MeetingsLibraryPage() {
               setSelectedStatus(e.target.value);
               setPage(1);
             }}
-            className="rounded-lg border border-[#262834] bg-[#15161C] px-2.5 py-2 text-xs text-[#D1D5DB] focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-2 text-xs text-[#D4D4D4] focus:border-violet-500 focus:outline-none"
           >
             <option value="">All Statuses</option>
             <option value="completed">Completed</option>
@@ -307,7 +307,7 @@ export default function MeetingsLibraryPage() {
             aria-label="Sort meetings"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="rounded-lg border border-[#262834] bg-[#15161C] px-2.5 py-2 text-xs text-[#D1D5DB] focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-2 text-xs text-[#D4D4D4] focus:border-violet-500 focus:outline-none"
           >
             <option value="started_at_desc">Newest First</option>
             <option value="started_at_asc">Oldest First</option>
@@ -318,12 +318,12 @@ export default function MeetingsLibraryPage() {
 
         {/* Shared With Me Explicit Non-Collaborative Placeholder */}
         {channelView === "shared" ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-[#2A2C38] bg-[#14151B] p-10 text-center">
-            <Users className="mx-auto h-8 w-8 text-[#6B7280]" />
+          <div className="mt-8 rounded-2xl border border-dashed border-[#2B2B2B] bg-[#141414] p-10 text-center">
+            <Users className="mx-auto h-8 w-8 text-[#707070]" />
             <h2 className="mt-3 text-sm font-semibold text-white">
               Shared With Me (Single-Workspace Demo)
             </h2>
-            <p className="mx-auto mt-1.5 max-w-md text-xs text-[#9CA3AF]">
+            <p className="mx-auto mt-1.5 max-w-md text-xs text-[#A0A0A0]">
               This demonstration runs a single shared workspace without multi-user sharing ACLs.
               Switch to <strong className="text-white">All Meetings</strong> to view every persisted
               meeting.
@@ -335,7 +335,7 @@ export default function MeetingsLibraryPage() {
             {Array.from({ length: 5 }).map((_, i) => (
               <div
                 key={i}
-                className="h-16 animate-pulse rounded-xl border border-[#1E2029] bg-[#15161C]"
+                className="h-16 animate-pulse rounded-xl border border-[#1E2029] bg-[#161616]"
               />
             ))}
           </div>
@@ -354,22 +354,22 @@ export default function MeetingsLibraryPage() {
           </div>
         ) : items.length === 0 ? (
           /* Empty / No Results State */
-          <div className="mt-8 rounded-2xl border border-dashed border-[#2A2C38] bg-[#14151B] p-10 text-center">
+          <div className="mt-8 rounded-2xl border border-dashed border-[#2B2B2B] bg-[#141414] p-10 text-center">
             <Video className="mx-auto h-8 w-8 text-violet-400" />
             <h2 className="mt-3 text-sm font-semibold text-white">
               {searchQuery || selectedTopic || selectedParticipantId || selectedStatus
                 ? "No meetings match your filters"
                 : "No meetings yet"}
             </h2>
-            <p className="mt-1 text-xs text-[#9CA3AF]">
+            <p className="mt-1 text-xs text-[#A0A0A0]">
               Create a new meeting or import a TXT, VTT, or JSON transcript to get started.
             </p>
           </div>
         ) : (
           /* Compact Fireflies Meetings Table */
-          <div className="mt-4 overflow-x-auto rounded-xl border border-[#20222C] bg-[#14151B]">
+          <div className="mt-4 overflow-x-auto rounded-xl border border-[#222222] bg-[#141414]">
             <table className="w-full min-w-[680px] text-left text-xs">
-              <thead className="border-b border-[#20222C] text-[11px] font-medium text-[#7F8496]">
+              <thead className="border-b border-[#222222] text-[11px] font-medium text-[#808080]">
                 <tr>
                   <th className="px-4 py-3">Meeting</th>
                   <th className="px-4 py-3">Date</th>
@@ -384,7 +384,7 @@ export default function MeetingsLibraryPage() {
                   return (
                     <tr
                       key={m.id}
-                      className="group transition-colors hover:bg-[#191B23]"
+                      className="group transition-colors hover:bg-[#1B1B1B]"
                     >
                       <td className="px-4 py-3">
                         <Link href={`/meetings/${m.id}`} className="flex items-center gap-3">
@@ -399,7 +399,7 @@ export default function MeetingsLibraryPage() {
                             <div className="truncate font-semibold text-white group-hover:text-violet-300">
                               {m.title}
                             </div>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[#7F8496]">
+                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[#808080]">
                               <span>{host?.display_name ?? "Workspace Host"}</span>
                               {m.participant_count > 1 && (
                                 <span>+{m.participant_count - 1}</span>
@@ -416,16 +416,16 @@ export default function MeetingsLibraryPage() {
                         </Link>
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-[#D1D5DB]">
+                      <td className="whitespace-nowrap px-4 py-3 text-[#D4D4D4]">
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-[#6B7280]" />
+                          <Calendar className="h-3.5 w-3.5 text-[#707070]" />
                           {formatMeetingDate(m.started_at)}
                         </span>
                       </td>
 
                       <td className="whitespace-nowrap px-4 py-3">
-                        <div className="flex items-center gap-2 text-[#D1D5DB]">
-                          <Clock className="h-3.5 w-3.5 text-[#6B7280]" />
+                        <div className="flex items-center gap-2 text-[#D4D4D4]">
+                          <Clock className="h-3.5 w-3.5 text-[#707070]" />
                           <span>{formatMeetingTime(m.started_at)}</span>
                           <span className="rounded-md bg-violet-500/15 px-2 py-0.5 text-[10.5px] font-medium text-violet-300">
                             {formatDurationBadge(m.duration_ms)}
@@ -434,7 +434,7 @@ export default function MeetingsLibraryPage() {
                       </td>
 
                       <td className="whitespace-nowrap px-4 py-3">
-                        <span className="rounded-md border border-[#272936] bg-[#1A1B23] px-2 py-0.5 text-[10.5px] capitalize text-[#9CA3AF]">
+                        <span className="rounded-md border border-[#272936] bg-[#1A1B23] px-2 py-0.5 text-[10.5px] capitalize text-[#A0A0A0]">
                           {m.platform.replace("_", " ")}
                         </span>
                       </td>
@@ -446,7 +446,7 @@ export default function MeetingsLibraryPage() {
                             onClick={() => setEditingMeeting(m)}
                             title="Edit meeting metadata"
                             aria-label={`Edit ${m.title}`}
-                            className="rounded-lg p-1.5 text-[#9CA3AF] hover:bg-white/10 hover:text-white"
+                            className="rounded-lg p-1.5 text-[#A0A0A0] hover:bg-white/10 hover:text-white"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
@@ -455,7 +455,7 @@ export default function MeetingsLibraryPage() {
                             onClick={() => setDeletingMeeting(m)}
                             title="Delete meeting"
                             aria-label={`Delete ${m.title}`}
-                            className="rounded-lg p-1.5 text-[#9CA3AF] hover:bg-rose-500/15 hover:text-rose-300"
+                            className="rounded-lg p-1.5 text-[#A0A0A0] hover:bg-rose-500/15 hover:text-rose-300"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -471,7 +471,7 @@ export default function MeetingsLibraryPage() {
 
         {/* Pagination */}
         {channelView !== "shared" && totalPages > 1 && (
-          <div className="mt-4 flex items-center justify-between text-xs text-[#9CA3AF]">
+          <div className="mt-4 flex items-center justify-between text-xs text-[#A0A0A0]">
             <span>
               Page {page} of {totalPages} ({total} total)
             </span>
@@ -480,7 +480,7 @@ export default function MeetingsLibraryPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#262834] px-2.5 py-1.5 hover:bg-white/5 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#262626] px-2.5 py-1.5 hover:bg-white/5 disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Prev
@@ -489,7 +489,7 @@ export default function MeetingsLibraryPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#262834] px-2.5 py-1.5 hover:bg-white/5 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#262626] px-2.5 py-1.5 hover:bg-white/5 disabled:opacity-40"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -514,14 +514,14 @@ export default function MeetingsLibraryPage() {
         title="Delete Meeting?"
         description="This permanently removes the meeting, its transcript segments, summary, action items, and search index entries."
       >
-        <p className="text-xs text-[#D1D5DB]">
+        <p className="text-xs text-[#D4D4D4]">
           Delete <strong className="text-white">{deletingMeeting?.title}</strong>?
         </p>
         <div className="mt-5 flex justify-end gap-2 text-xs">
           <button
             type="button"
             onClick={() => setDeletingMeeting(null)}
-            className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-[#D1D5DB] hover:bg-white/5"
+            className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-[#D4D4D4] hover:bg-white/5"
           >
             Cancel
           </button>

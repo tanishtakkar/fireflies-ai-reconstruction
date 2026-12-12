@@ -113,16 +113,16 @@ export function SummaryAndTasksColumn({
   const openCount = tasks.filter((t) => t.status !== "completed").length;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-[#111216]">
+    <div className="flex h-full flex-col overflow-hidden bg-[#101010]">
       {/* Column 2 Sub-tabs */}
-      <div className="flex shrink-0 items-center gap-4 border-b border-[#1E2028] px-4 pt-2.5 text-xs">
+      <div className="flex shrink-0 items-center gap-4 border-b border-[#222222] px-4 pt-2.5 text-xs">
         <button
           type="button"
           onClick={() => setTab("summary")}
           className={`border-b-2 pb-2.5 font-semibold transition-colors ${
             tab === "summary"
-              ? "border-[#7C4DFF] text-white"
-              : "border-transparent text-[#9CA3AF] hover:text-white"
+              ? "border-[#7045EA] text-white"
+              : "border-transparent text-[#A0A0A0] hover:text-white"
           }`}
         >
           AI Summary
@@ -132,8 +132,8 @@ export function SummaryAndTasksColumn({
           onClick={() => setTab("tasks")}
           className={`border-b-2 pb-2.5 font-semibold transition-colors ${
             tab === "tasks"
-              ? "border-[#7C4DFF] text-white"
-              : "border-transparent text-[#9CA3AF] hover:text-white"
+              ? "border-[#7045EA] text-white"
+              : "border-transparent text-[#A0A0A0] hover:text-white"
           }`}
         >
           Action Items ({openCount}/{tasks.length})
@@ -154,7 +154,7 @@ export function SummaryAndTasksColumn({
                 <button
                   type="button"
                   onClick={startEditSummary}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#262834] bg-[#181920] px-2.5 py-1 text-[11px] text-[#D1D5DB] hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#262626] bg-[#1A1A1A] px-2.5 py-1 text-[11px] text-[#D4D4D4] hover:text-white"
                 >
                   <Pencil className="h-3 w-3" />
                   Edit
@@ -174,14 +174,14 @@ export function SummaryAndTasksColumn({
             {/* Keywords */}
             {(summary?.keywords ?? []).length > 0 && (
               <div>
-                <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#707070]">
                   Keywords
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {(summary?.keywords ?? []).map((kw) => (
                     <span
                       key={kw}
-                      className="rounded-md bg-[#1B1D26] px-2 py-0.5 text-[11px] text-[#D1D5DB]"
+                      className="rounded-md bg-[#1D1D1D] px-2 py-0.5 text-[11px] text-[#D4D4D4]"
                     >
                       {kw}
                     </span>
@@ -220,7 +220,7 @@ export function SummaryAndTasksColumn({
                     <button
                       type="button"
                       onClick={() => setEditingSummary(false)}
-                      className="rounded-lg border border-[#2C2F3D] px-3 py-1.5 text-[#D1D5DB]"
+                      className="rounded-lg border border-[#2E2E2E] px-3 py-1.5 text-[#D4D4D4]"
                     >
                       Cancel
                     </button>
@@ -228,14 +228,14 @@ export function SummaryAndTasksColumn({
                       type="button"
                       disabled={updateSummary.isPending}
                       onClick={() => void saveSummary()}
-                      className="rounded-lg bg-[#7C4DFF] px-3 py-1.5 font-semibold text-white hover:bg-[#6B3BF5]"
+                      className="rounded-lg bg-[#7045EA] px-3 py-1.5 font-semibold text-white hover:bg-[#6237DC]"
                     >
                       {updateSummary.isPending ? "Saving..." : "Save Summary"}
                     </button>
                   </div>
                 </div>
               ) : (
-                <p className="mt-2 rounded-xl border border-[#20222C] bg-[#15161D] p-3.5 leading-relaxed text-[#D1D5DB]">
+                <p className="mt-2 rounded-xl border border-[#222222] bg-[#161616] p-3.5 leading-relaxed text-[#D4D4D4]">
                   {summary?.overview || "No overview yet. Click Regenerate to build a local draft summary."}
                 </p>
               )}
@@ -247,7 +247,7 @@ export function SummaryAndTasksColumn({
               return (
                 <div
                   key={sec.id}
-                  className="rounded-xl border border-[#20222C] bg-[#15161D] p-3.5"
+                  className="rounded-xl border border-[#222222] bg-[#161616] p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-semibold text-white">{sec.title}</h3>
@@ -262,7 +262,7 @@ export function SummaryAndTasksColumn({
                       </button>
                     )}
                   </div>
-                  <div className="mt-2 whitespace-pre-line leading-relaxed text-[#B6BAC7]">
+                  <div className="mt-2 whitespace-pre-line leading-relaxed text-[#B5B5B5]">
                     {sec.content}
                   </div>
                   {isChapter && sec.start_ms !== null && sec.start_ms !== undefined && hasSourceTimestamps && (
@@ -283,14 +283,14 @@ export function SummaryAndTasksColumn({
           <div className="space-y-4">
             <form
               onSubmit={handleAddTask}
-              className="space-y-2.5 rounded-xl border border-[#232530] bg-[#15161D] p-3.5"
+              className="space-y-2.5 rounded-xl border border-[#252525] bg-[#161616] p-3.5"
             >
               <input
                 type="text"
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
                 placeholder="Add an action item..."
-                className="w-full rounded-lg border border-[#2A2C38] bg-[#101116] px-3 py-2 text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#2B2B2B] bg-[#101116] px-3 py-2 text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
               />
               <div className="flex flex-wrap items-center gap-2">
                 <input
@@ -298,13 +298,13 @@ export function SummaryAndTasksColumn({
                   value={newTaskAssignee}
                   onChange={(e) => setNewTaskAssignee(e.target.value)}
                   placeholder="Assignee (optional)"
-                  className="min-w-[120px] flex-1 rounded-lg border border-[#2A2C38] bg-[#101116] px-2.5 py-1.5 text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+                  className="min-w-[120px] flex-1 rounded-lg border border-[#2B2B2B] bg-[#101116] px-2.5 py-1.5 text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
                 />
                 <select
                   aria-label="Task priority"
                   value={newTaskPriority}
                   onChange={(e) => setNewTaskPriority(e.target.value as TaskPriority)}
-                  className="rounded-lg border border-[#2A2C38] bg-[#101116] px-2 py-1.5 text-xs text-white"
+                  className="rounded-lg border border-[#2B2B2B] bg-[#101116] px-2 py-1.5 text-xs text-white"
                 >
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
@@ -313,7 +313,7 @@ export function SummaryAndTasksColumn({
                 <button
                   type="submit"
                   disabled={!newTaskTitle.trim() || createTask.isPending}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#7C4DFF] px-3 py-1.5 font-semibold text-white hover:bg-[#6B3BF5] disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#7045EA] px-3 py-1.5 font-semibold text-white hover:bg-[#6237DC] disabled:opacity-45"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add
@@ -328,7 +328,7 @@ export function SummaryAndTasksColumn({
             )}
 
             {tasks.length === 0 ? (
-              <p className="py-6 text-center text-[#6B7280]">No action items for this meeting yet.</p>
+              <p className="py-6 text-center text-[#707070]">No action items for this meeting yet.</p>
             ) : (
               <ul className="space-y-2">
                 {tasks.map((task) => {
@@ -336,7 +336,7 @@ export function SummaryAndTasksColumn({
                   return (
                     <li
                       key={task.id}
-                      className="flex items-start gap-2.5 rounded-xl border border-[#22242E] bg-[#15161D] p-3"
+                      className="flex items-start gap-2.5 rounded-xl border border-[#252525] bg-[#161616] p-3"
                     >
                       <button
                         type="button"
@@ -352,10 +352,10 @@ export function SummaryAndTasksColumn({
                       </button>
 
                       <div className="min-w-0 flex-1">
-                        <div className={done ? "text-[#6B7280] line-through" : "text-[#F3F4F6]"}>
+                        <div className={done ? "text-[#707070] line-through" : "text-[#F3F4F6]"}>
                           {task.title}
                         </div>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10.5px] text-[#9CA3AF]">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10.5px] text-[#A0A0A0]">
                           {task.assignee_name && <span>{task.assignee_name}</span>}
                           <span
                             className={`rounded px-1.5 py-0.2 capitalize ${
@@ -363,7 +363,7 @@ export function SummaryAndTasksColumn({
                                 ? "bg-rose-500/15 text-rose-300"
                                 : task.priority === "medium"
                                   ? "bg-amber-500/15 text-amber-300"
-                                  : "bg-white/10 text-[#9CA3AF]"
+                                  : "bg-white/10 text-[#A0A0A0]"
                             }`}
                           >
                             {task.priority}
@@ -386,7 +386,7 @@ export function SummaryAndTasksColumn({
                         type="button"
                         onClick={() => void deleteTask.mutateAsync(task.id)}
                         aria-label={`Delete task ${task.title}`}
-                        className="rounded p-1 text-[#6B7280] hover:bg-rose-500/15 hover:text-rose-300"
+                        className="rounded p-1 text-[#707070] hover:bg-rose-500/15 hover:text-rose-300"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

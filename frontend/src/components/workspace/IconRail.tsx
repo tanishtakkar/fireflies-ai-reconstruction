@@ -62,7 +62,7 @@ export function IconRail() {
   return (
     <aside
       aria-label="Primary icon rail"
-      className="relative z-30 hidden w-[46px] shrink-0 flex-col items-center justify-between border-r border-[#1E2028] bg-[#0D0E12] py-2.5 md:flex"
+      className="relative z-30 hidden w-[48px] shrink-0 flex-col items-center justify-between border-r border-[#1F1F1F] bg-[#0B0B0B] py-3 md:flex"
     >
       {/* Top: Avatar + Primary Icons */}
       <div className="flex flex-col items-center gap-1.5">
@@ -84,24 +84,24 @@ export function IconRail() {
                 className="fixed inset-0 z-40"
                 onClick={() => setProfileOpen(false)}
               />
-              <div className="absolute left-11 top-0 z-50 grid w-[460px] grid-cols-[200px_1fr] overflow-hidden rounded-2xl border border-[#262833] bg-[#14151B] text-xs shadow-2xl">
+              <div className="absolute left-12 top-0 z-50 grid w-[460px] grid-cols-[200px_1fr] overflow-hidden rounded-2xl border border-[#262626] bg-[#141414] text-xs shadow-2xl">
                 {/* Left Column: Account & Links (screenshot-133353) */}
-                <div className="flex flex-col justify-between border-r border-[#22242E] p-3.5">
+                <div className="flex flex-col justify-between border-r border-[#252525] p-3.5">
                   <div>
                     <div className="font-semibold text-white">
                       Hi {state.session?.userName ?? "Alex Morgan"}
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-[#9CA3AF]">
+                    <div className="mt-0.5 truncate text-[11px] text-[#A0A0A0]">
                       {state.session?.userEmail ?? "alex.morgan@demo.fireflies.local"}
                     </div>
 
                     {/* Plan Meter */}
-                    <div className="mt-3 rounded-lg border border-[#22242E] bg-[#181922] p-2.5">
+                    <div className="mt-3 rounded-lg border border-[#252525] bg-[#1A1A1A] p-2.5">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="font-medium text-white">Free</span>
                         <span className="text-emerald-400">Unlimited demo</span>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#262833]">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#262626]">
                         <div className="h-full w-full rounded-full bg-emerald-500" />
                       </div>
                       <Link
@@ -119,17 +119,17 @@ export function IconRail() {
                       <Link
                         href="/settings"
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#D1D5DB] hover:bg-white/5 hover:text-white"
+                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#D4D4D4] hover:bg-white/5 hover:text-white"
                       >
-                        <Settings className="h-3.5 w-3.5 text-[#9CA3AF]" />
+                        <Settings className="h-3.5 w-3.5 text-[#A0A0A0]" />
                         Settings
                       </Link>
                       <Link
                         href="/settings?scope=team&section=teammates"
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#D1D5DB] hover:bg-white/5 hover:text-white"
+                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#D4D4D4] hover:bg-white/5 hover:text-white"
                       >
-                        <Users className="h-3.5 w-3.5 text-[#9CA3AF]" />
+                        <Users className="h-3.5 w-3.5 text-[#A0A0A0]" />
                         My team
                       </Link>
                       <button
@@ -143,12 +143,12 @@ export function IconRail() {
                           }));
                           router.push("/onboarding");
                         }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[#D1D5DB] hover:bg-white/5 hover:text-white"
+                        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[#D4D4D4] hover:bg-white/5 hover:text-white"
                       >
-                        <RotateCcw className="h-3.5 w-3.5 text-[#9CA3AF]" />
+                        <RotateCcw className="h-3.5 w-3.5 text-[#A0A0A0]" />
                         Re-run Onboarding
                       </button>
-                      <div className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[#9CA3AF]">
+                      <div className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[#A0A0A0]">
                         <span>Theme</span>
                         <span className="rounded bg-violet-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">
                           Dark
@@ -164,7 +164,7 @@ export function IconRail() {
                       signOutDemo();
                       router.push("/auth/login");
                     }}
-                    className="mt-3 flex w-full items-center gap-2 rounded-lg border-t border-[#22242E] px-2 pt-2.5 text-rose-300 hover:text-rose-200"
+                    className="mt-3 flex w-full items-center gap-2 rounded-lg border-t border-[#252525] px-2 pt-2.5 text-rose-300 hover:text-rose-200"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     Logout (Demo)
@@ -182,27 +182,27 @@ export function IconRail() {
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-[#22242E] bg-[#181922] p-2.5">
+                  <div className="rounded-xl border border-[#252525] bg-[#1A1A1A] p-2.5">
                     <div className="flex items-center gap-2 font-medium text-white">
                       <Monitor className="h-3.5 w-3.5 text-sky-400" />
                       Desktop App (Reference)
                     </div>
-                    <p className="mt-1 text-[11px] text-[#9CA3AF]">
+                    <p className="mt-1 text-[11px] text-[#A0A0A0]">
                       Botless recording &amp; dictation reference card (web demo active).
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#22242E] bg-[#181922] p-2.5">
+                  <div className="rounded-xl border border-[#252525] bg-[#1A1A1A] p-2.5">
                     <div className="flex items-center gap-2 font-medium text-white">
                       <Smartphone className="h-3.5 w-3.5 text-pink-400" />
                       Mobile Companion (Reference)
                     </div>
-                    <p className="mt-1 text-[11px] text-[#9CA3AF]">
+                    <p className="mt-1 text-[11px] text-[#A0A0A0]">
                       Responsive mobile web layout available at 390px viewport.
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#22242E] bg-[#181922] p-2.5">
+                  <div className="rounded-xl border border-[#252525] bg-[#1A1A1A] p-2.5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 font-medium text-white">
                         <Chrome className="h-3.5 w-3.5 text-amber-400" />
@@ -211,7 +211,7 @@ export function IconRail() {
                       <Link
                         href="/integrations/google-meet"
                         onClick={() => setProfileOpen(false)}
-                        className="rounded border border-[#2E3140] px-2 py-0.5 text-[10px] font-medium text-[#D1D5DB] hover:bg-white/5"
+                        className="rounded border border-[#303030] px-2 py-0.5 text-[10px] font-medium text-[#D4D4D4] hover:bg-white/5"
                       >
                         Configure
                       </Link>
@@ -255,15 +255,15 @@ export function IconRail() {
               aria-label={item.label}
               className={`group relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                 isActive
-                  ? "bg-[#1E202B] text-white"
-                  : "text-[#7F8496] hover:bg-[#171820] hover:text-white"
+                  ? "bg-[#1C1C1C] text-[#F2F2F2]"
+                  : "text-[#7A7A7A] hover:bg-[#161616] hover:text-[#F2F2F2]"
               }`}
             >
               <Icon className="h-4 w-4" />
               {item.showDot && (
                 <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400" />
               )}
-              <span className="pointer-events-none absolute left-11 z-40 hidden whitespace-nowrap rounded-md border border-[#2A2C38] bg-[#181922] px-2 py-1 text-[11px] font-medium text-white shadow-lg group-hover:block">
+              <span className="pointer-events-none absolute left-12 z-40 hidden whitespace-nowrap rounded-md border border-[#2A2A2A] bg-[#181818] px-2 py-1 text-[11px] font-medium text-[#F2F2F2] shadow-lg group-hover:block">
                 {item.label}
               </span>
             </Link>
@@ -278,7 +278,7 @@ export function IconRail() {
           onClick={() => setInviteModalOpen(true)}
           title="Invite teammates"
           aria-label="Invite teammates"
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#7F8496] transition-colors hover:bg-[#171820] hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#808080] transition-colors hover:bg-[#171820] hover:text-white"
         >
           <UserPlus className="h-4 w-4" />
         </button>
@@ -289,8 +289,8 @@ export function IconRail() {
           aria-label="Upload or import transcript"
           className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
             pathname === "/meetings/import"
-              ? "bg-[#1E202B] text-white"
-              : "text-[#7F8496] hover:bg-[#171820] hover:text-white"
+              ? "bg-[#202020] text-white"
+              : "text-[#808080] hover:bg-[#171820] hover:text-white"
           }`}
         >
           <Download className="h-4 w-4" />
@@ -302,8 +302,8 @@ export function IconRail() {
           aria-label="Integrations and Connectors"
           className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
             pathname.startsWith("/integrations")
-              ? "bg-[#1E202B] text-white"
-              : "text-[#7F8496] hover:bg-[#171820] hover:text-white"
+              ? "bg-[#202020] text-white"
+              : "text-[#808080] hover:bg-[#171820] hover:text-white"
           }`}
         >
           <Layers className="h-4 w-4" />
@@ -315,8 +315,8 @@ export function IconRail() {
           aria-label="Workspace Settings"
           className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
             pathname.startsWith("/settings")
-              ? "bg-[#1E202B] text-white"
-              : "text-[#7F8496] hover:bg-[#171820] hover:text-white"
+              ? "bg-[#202020] text-white"
+              : "text-[#808080] hover:bg-[#171820] hover:text-white"
           }`}
         >
           <Settings className="h-4 w-4" />
@@ -327,7 +327,7 @@ export function IconRail() {
           onClick={() => setHelpModalOpen(true)}
           title="Help & Keyboard Shortcuts"
           aria-label="Help and keyboard shortcuts"
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#7F8496] transition-colors hover:bg-[#171820] hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#808080] transition-colors hover:bg-[#171820] hover:text-white"
         >
           <HelpCircle className="h-4 w-4" />
         </button>

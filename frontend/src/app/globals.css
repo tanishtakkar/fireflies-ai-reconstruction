@@ -3,35 +3,39 @@
 @tailwind utilities;
 
 :root {
-  /* Core Fireflies 2026 Dark Surfaces */
+  /* Core Neutral Charcoal Dark Surfaces (Fireflies-Inspired) */
   --ff-bg-black: #000000;
-  --ff-bg-canvas: #0b0c0e;
-  --ff-bg-stage: #111216;
-  --ff-bg-surface: #15171c;
-  --ff-bg-elevated: #1b1d24;
-  --ff-border-subtle: #24262f;
-  --ff-border-strong: #323544;
+  --ff-bg-rail: #0b0b0b;
+  --ff-bg-sidebar: #0e0e0e;
+  --ff-bg-canvas: #111111;
+  --ff-bg-stage: #111111;
+  --ff-bg-surface: #161616;
+  --ff-bg-elevated: #1b1b1b;
+  --ff-bg-hover: #212121;
+  --ff-border-subtle: #242424;
+  --ff-border-strong: #323232;
 
-  /* Brand Accents */
-  --ff-violet: #7c3aed;
-  --ff-violet-bright: #7c4dff;
-  --ff-violet-hover: #6d28d9;
+  /* Selective Brand Accents */
+  --ff-violet: #7045ea;
+  --ff-violet-bright: #7c54f0;
+  --ff-violet-hover: #6237dc;
+  --ff-violet-surface: #1d1734;
   --ff-magenta: #e11d8f;
   --ff-pink: #ec4899;
 
-  /* Text Hierarchy */
-  --ff-text-primary: #f9fafb;
-  --ff-text-secondary: #d1d5db;
-  --ff-text-muted: #9ca3af;
-  --ff-text-subtle: #6b7280;
+  /* Neutral Text Hierarchy */
+  --ff-text-primary: #f2f2f2;
+  --ff-text-secondary: #a0a0a0;
+  --ff-text-muted: #707070;
+  --ff-text-subtle: #5a5a5a;
 
   /* Marketing Light Nav */
   --ff-mkt-nav-bg: #ffffff;
   --ff-mkt-nav-text: #1f2937;
   --ff-mkt-nav-border: #e5e7eb;
-  --ff-mkt-announce: #7c5cff;
+  --ff-mkt-announce: #7045ea;
 
-  /* Emerald Security Glow */
+  /* Emerald Security Glow (Marketing) */
   --ff-security-glow: radial-gradient(
     ellipse 85% 65% at 50% 25%,
     rgba(24, 119, 86, 0.55) 0%,
@@ -48,8 +52,10 @@ html,
 body {
   background-color: var(--ff-bg-canvas);
   color: var(--ff-text-primary);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .ff-security-bg {
@@ -58,14 +64,14 @@ body {
 
 .ff-hero-bg {
   background:
-    radial-gradient(ellipse 70% 50% at 50% 10%, rgba(124, 58, 237, 0.22) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 35% at 80% 40%, rgba(236, 72, 153, 0.12) 0%, transparent 70%),
-    #070713;
+    radial-gradient(ellipse 70% 50% at 50% 10%, rgba(112, 69, 234, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 35% at 80% 40%, rgba(236, 72, 153, 0.1) 0%, transparent 70%),
+    #08080c;
 }
 
 .ff-auth-stage-bg {
   background:
-    radial-gradient(circle at 50% 36%, rgba(124, 77, 255, 0.14) 0%, rgba(17, 18, 22, 0.4) 55%, #0d0e12 100%);
+    radial-gradient(circle at 50% 36%, rgba(112, 69, 234, 0.12) 0%, rgba(17, 17, 17, 0.45) 55%, #0c0c0c 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

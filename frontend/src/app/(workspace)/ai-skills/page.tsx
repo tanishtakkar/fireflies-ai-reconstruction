@@ -108,7 +108,7 @@ export default function AISkillsPage() {
         category: formCategory,
         description: formDesc.trim(),
         prompt_template: formPrompt.trim(),
-        icon_color: "#7C4DFF",
+        icon_color: "#7045EA",
         is_enabled: true,
       });
       setSelectedId(created.id);
@@ -135,10 +135,10 @@ export default function AISkillsPage() {
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-[#111214]">
+    <div className="flex h-full flex-col overflow-hidden bg-[#111111]">
       {/* Top Info Banner (screenshot-134017) */}
       {bannerOpen && (
-        <div className="flex items-center justify-between border-b border-[#22242E] bg-[#181723] px-4 py-2 text-xs text-[#D1D5DB]">
+        <div className="flex items-center justify-between border-b border-[#252525] bg-[#181723] px-4 py-2 text-xs text-[#D4D4D4]">
           <div className="mx-auto flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 text-pink-400" />
             <span>
@@ -150,7 +150,7 @@ export default function AISkillsPage() {
             type="button"
             onClick={() => setBannerOpen(false)}
             aria-label="Dismiss AI Skills banner"
-            className="text-[#6B7280] hover:text-white"
+            className="text-[#707070] hover:text-white"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -158,7 +158,7 @@ export default function AISkillsPage() {
       )}
 
       {/* Tabs + Create Skill CTA */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E2028] px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#222222] px-5 py-3">
         <div className="flex items-center gap-5 text-xs font-medium">
           {(
             [
@@ -174,7 +174,7 @@ export default function AISkillsPage() {
               className={`border-b-2 pb-2 pt-1 transition-colors ${
                 tab === t.id
                   ? "border-violet-500 text-white"
-                  : "border-transparent text-[#9CA3AF] hover:text-white"
+                  : "border-transparent text-[#A0A0A0] hover:text-white"
               }`}
             >
               {t.label}
@@ -185,7 +185,7 @@ export default function AISkillsPage() {
         <button
           type="button"
           onClick={() => openCreateModal()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#6B3BF5]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#7045EA] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#6237DC]"
         >
           <Plus className="h-3.5 w-3.5" />
           Create Skill
@@ -198,7 +198,7 @@ export default function AISkillsPage() {
           <div className="mx-auto max-w-3xl space-y-4">
             <h2 className="text-sm font-semibold text-white">Recent AI Skill Runs</h2>
             {runResult ? (
-              <div className="rounded-2xl border border-violet-500/30 bg-[#16171F] p-5 text-xs">
+              <div className="rounded-2xl border border-violet-500/30 bg-[#161616] p-5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-white">
                     {runResult.skill_name} · {runResult.meeting_title}
@@ -207,7 +207,7 @@ export default function AISkillsPage() {
                     {runResult.generator}
                   </span>
                 </div>
-                <ul className="mt-3 space-y-2 text-[#D1D5DB]">
+                <ul className="mt-3 space-y-2 text-[#D4D4D4]">
                   {runResult.highlights.map((h, i) => (
                     <li key={i} className="rounded-lg bg-white/[0.03] px-3 py-2">
                       {h}
@@ -216,7 +216,7 @@ export default function AISkillsPage() {
                 </ul>
               </div>
             ) : (
-              <div className="rounded-2xl border border-[#22242E] bg-[#15161D] p-8 text-center text-xs text-[#9CA3AF]">
+              <div className="rounded-2xl border border-[#252525] bg-[#161616] p-8 text-center text-xs text-[#A0A0A0]">
                 Select any skill in Discover and click &ldquo;Try Skill&rdquo; to run it against a
                 persisted meeting transcript.
               </div>
@@ -226,13 +226,13 @@ export default function AISkillsPage() {
       ) : (
         <div className="grid flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[340px_1fr]">
           {/* Left Column: Category + Search + Skill List (screenshot-134017) */}
-          <div className="flex flex-col overflow-hidden border-b border-[#1E2028] p-4 lg:border-b-0 lg:border-r">
+          <div className="flex flex-col overflow-hidden border-b border-[#222222] p-4 lg:border-b-0 lg:border-r">
             <div className="flex items-center gap-2">
               <select
                 aria-label="Filter AI skills by category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="flex-1 rounded-lg border border-[#2A2C38] bg-[#16171E] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+                className="flex-1 rounded-lg border border-[#2B2B2B] bg-[#161616] px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -241,20 +241,20 @@ export default function AISkillsPage() {
                 ))}
               </select>
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#6B7280]" />
+                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#707070]" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search..."
-                  className="w-full rounded-lg border border-[#2A2C38] bg-[#16171E] py-2 pl-8 pr-2.5 text-xs text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#2B2B2B] bg-[#161616] py-2 pl-8 pr-2.5 text-xs text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="mt-3 flex-1 space-y-2 overflow-y-auto pr-1">
               {items.length === 0 ? (
-                <div className="py-10 text-center text-xs text-[#6B7280]">
+                <div className="py-10 text-center text-xs text-[#707070]">
                   No AI Skills match this filter.
                 </div>
               ) : (
@@ -270,7 +270,7 @@ export default function AISkillsPage() {
                       className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border p-3 transition-colors ${
                         isSelected
                           ? "border-violet-500/60 bg-[#1B1C28]"
-                          : "border-[#22242E] bg-[#15161D] hover:border-[#323546]"
+                          : "border-[#252525] bg-[#161616] hover:border-[#333333]"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
@@ -284,14 +284,14 @@ export default function AISkillsPage() {
                           <div className="truncate text-xs font-semibold text-white">
                             {skill.name}
                           </div>
-                          <div className="truncate text-[11px] text-[#9CA3AF]">
+                          <div className="truncate text-[11px] text-[#A0A0A0]">
                             {skill.author} · {skill.category}
                           </div>
                         </div>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="inline-flex items-center gap-0.5 text-[11px] text-[#9CA3AF]">
+                        <span className="inline-flex items-center gap-0.5 text-[11px] text-[#A0A0A0]">
                           <Zap className="h-3 w-3" />
                           {skill.usage_count >= 1000
                             ? `${(skill.usage_count / 1000).toFixed(1)}k`
@@ -307,7 +307,7 @@ export default function AISkillsPage() {
                             void handleToggle(skill);
                           }}
                           className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                            skill.is_enabled ? "bg-[#7C4DFF]" : "bg-[#2C2F3E]"
+                            skill.is_enabled ? "bg-[#7045EA]" : "bg-[#2C2F3E]"
                           }`}
                         >
                           <span
@@ -328,7 +328,7 @@ export default function AISkillsPage() {
           <div className="overflow-y-auto p-6">
             {activeSkill ? (
               <div className="mx-auto max-w-2xl space-y-5">
-                <div className="rounded-2xl border border-[#242634] bg-gradient-to-br from-[#191A2B] to-[#15161D] p-6">
+                <div className="rounded-2xl border border-[#242634] bg-gradient-to-br from-[#191A2B] to-[#161616] p-6">
                   <div className="flex items-start justify-between gap-3">
                     <span
                       className="flex h-10 w-10 items-center justify-center rounded-xl"
@@ -350,7 +350,7 @@ export default function AISkillsPage() {
                         setCopiedId(activeSkill.id);
                         window.setTimeout(() => setCopiedId(null), 1600);
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs text-[#9CA3AF] hover:bg-white/5 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs text-[#A0A0A0] hover:bg-white/5 hover:text-white"
                     >
                       {copiedId === activeSkill.id ? (
                         <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -362,11 +362,11 @@ export default function AISkillsPage() {
                   </div>
 
                   <h1 className="mt-4 text-xl font-bold text-white">{activeSkill.name}</h1>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B6BAC7]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#B5B5B5]">
                     {activeSkill.description}
                   </p>
 
-                  <div className="mt-3 flex items-center gap-3 text-xs text-[#9CA3AF]">
+                  <div className="mt-3 flex items-center gap-3 text-xs text-[#A0A0A0]">
                     <span>By {activeSkill.author}</span>
                     <span>·</span>
                     <span>{activeSkill.category}</span>
@@ -382,7 +382,7 @@ export default function AISkillsPage() {
                         className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
                           activeSkill.is_enabled
                             ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
-                            : "bg-[#7C4DFF] text-white hover:bg-[#6B3BF5]"
+                            : "bg-[#7045EA] text-white hover:bg-[#6237DC]"
                         }`}
                       >
                         {activeSkill.is_enabled ? "Enabled ✓" : "Enable"}
@@ -403,7 +403,7 @@ export default function AISkillsPage() {
                       <button
                         type="button"
                         onClick={() => openCreateModal(activeSkill)}
-                        className="rounded-lg border border-[#2C2F3D] px-3 py-1.5 text-xs text-[#D1D5DB] hover:bg-white/5"
+                        className="rounded-lg border border-[#2E2E2E] px-3 py-1.5 text-xs text-[#D4D4D4] hover:bg-white/5"
                       >
                         Edit
                       </button>
@@ -426,13 +426,13 @@ export default function AISkillsPage() {
 
                   {/* Target Meeting Picker for Try Skill */}
                   {meetings.length > 0 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#262834] pt-4 text-xs">
-                      <span className="text-[#9CA3AF]">Run against meeting:</span>
+                    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#262626] pt-4 text-xs">
+                      <span className="text-[#A0A0A0]">Run against meeting:</span>
                       <select
                         aria-label="Select meeting to test AI skill"
                         value={runMeetingId || meetings[0]?.id || ""}
                         onChange={(e) => setRunMeetingId(e.target.value)}
-                        className="rounded-lg border border-[#2C2F3D] bg-[#14151C] px-2.5 py-1.5 text-xs text-white"
+                        className="rounded-lg border border-[#2E2E2E] bg-[#141414] px-2.5 py-1.5 text-xs text-white"
                       >
                         {meetings.map((m) => (
                           <option key={m.id} value={m.id}>
@@ -467,14 +467,14 @@ export default function AISkillsPage() {
 
                 {/* Other Categories (screenshot-134031) */}
                 <div>
-                  <div className="text-xs font-semibold text-[#9CA3AF]">Other Categories</div>
+                  <div className="text-xs font-semibold text-[#A0A0A0]">Other Categories</div>
                   <div className="mt-2.5 grid grid-cols-3 gap-3">
                     {["Healthcare", "Education", "Sales"].map((cat) => (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => setCategory(cat)}
-                        className="rounded-xl border border-[#22242E] bg-[#15161D] p-4 text-left text-xs font-medium text-white transition-colors hover:border-violet-500/50"
+                        className="rounded-xl border border-[#252525] bg-[#161616] p-4 text-left text-xs font-medium text-white transition-colors hover:border-violet-500/50"
                       >
                         {cat}
                       </button>
@@ -483,10 +483,10 @@ export default function AISkillsPage() {
                 </div>
 
                 {/* Slack CTA Banner (screenshot-134017) */}
-                <div className="flex items-center justify-between rounded-xl border border-[#22242E] bg-[#15161D] px-4 py-3 text-xs">
+                <div className="flex items-center justify-between rounded-xl border border-[#252525] bg-[#161616] px-4 py-3 text-xs">
                   <div className="flex items-center gap-2.5">
                     <SlackIcon className="h-4 w-4" />
-                    <span className="text-[#D1D5DB]">
+                    <span className="text-[#D4D4D4]">
                       <strong className="text-white">Get insights on Slack</strong> — Receive
                       skills output in your Slack channel (Demo).
                     </span>
@@ -500,7 +500,7 @@ export default function AISkillsPage() {
                 </div>
               </div>
             ) : (
-              <div className="py-16 text-center text-xs text-[#6B7280]">
+              <div className="py-16 text-center text-xs text-[#707070]">
                 Select an AI Skill on the left to view details.
               </div>
             )}
@@ -509,7 +509,7 @@ export default function AISkillsPage() {
       )}
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-[#2E3142] bg-[#181922] px-4 py-2 text-xs text-white shadow-2xl">
+        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-[#2E3142] bg-[#1A1A1A] px-4 py-2 text-xs text-white shadow-2xl">
           {toast}
         </div>
       )}
@@ -523,22 +523,22 @@ export default function AISkillsPage() {
       >
         <form onSubmit={handleSaveSkill} className="space-y-3.5 text-xs">
           <div>
-            <label className="mb-1 block font-medium text-[#D1D5DB]">Skill Name</label>
+            <label className="mb-1 block font-medium text-[#D4D4D4]">Skill Name</label>
             <input
               type="text"
               required
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
               placeholder="e.g., Security Compliance Checker"
-              className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="mb-1 block font-medium text-[#D1D5DB]">Category</label>
+            <label className="mb-1 block font-medium text-[#D4D4D4]">Category</label>
             <select
               value={formCategory}
               onChange={(e) => setFormCategory(e.target.value)}
-              className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
             >
               {CATEGORIES.filter((c) => c !== "All").map((c) => (
                 <option key={c} value={c}>
@@ -548,17 +548,17 @@ export default function AISkillsPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block font-medium text-[#D1D5DB]">Description</label>
+            <label className="mb-1 block font-medium text-[#D4D4D4]">Description</label>
             <textarea
               rows={2}
               value={formDesc}
               onChange={(e) => setFormDesc(e.target.value)}
               placeholder="What insights does this skill extract?"
-              className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="mb-1 block font-medium text-[#D1D5DB]">
+            <label className="mb-1 block font-medium text-[#D4D4D4]">
               Extraction Instructions / Keywords
             </label>
             <textarea
@@ -566,21 +566,21 @@ export default function AISkillsPage() {
               value={formPrompt}
               onChange={(e) => setFormPrompt(e.target.value)}
               placeholder="Extract risks, security requirements, owners, and deadlines..."
-              className="w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-[#D1D5DB] hover:bg-white/5"
+              className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-[#D4D4D4] hover:bg-white/5"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createSkill.isPending || updateSkill.isPending}
-              className="rounded-lg bg-[#7C4DFF] px-4 py-2 font-semibold text-white hover:bg-[#6B3BF5]"
+              className="rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white hover:bg-[#6237DC]"
             >
               {editingSkill ? "Save Changes" : "Create Skill"}
             </button>

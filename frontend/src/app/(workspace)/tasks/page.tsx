@@ -74,7 +74,7 @@ export default function GlobalTaskManagerPage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
       {/* Centered Pill (screenshot-133415) */}
       <div className="mb-5 flex justify-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#262833] bg-[#181920] px-3.5 py-1 text-xs font-medium text-white">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#262626] bg-[#1A1A1A] px-3.5 py-1 text-xs font-medium text-white">
           <ListTodo className="h-3.5 w-3.5 text-violet-400" />
           Task Manager
         </span>
@@ -82,12 +82,12 @@ export default function GlobalTaskManagerPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="inline-flex rounded-lg border border-[#262834] bg-[#15161C] p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-[#262626] bg-[#161616] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setTaskScope("my")}
               className={`rounded-md px-3 py-1 font-medium transition-colors ${
-                taskScope === "my" ? "bg-[#262936] text-white" : "text-[#9CA3AF] hover:text-white"
+                taskScope === "my" ? "bg-[#262936] text-white" : "text-[#A0A0A0] hover:text-white"
               }`}
             >
               Open Tasks
@@ -96,7 +96,7 @@ export default function GlobalTaskManagerPage() {
               type="button"
               onClick={() => setTaskScope("all")}
               className={`rounded-md px-3 py-1 font-medium transition-colors ${
-                taskScope === "all" ? "bg-[#262936] text-white" : "text-[#9CA3AF] hover:text-white"
+                taskScope === "all" ? "bg-[#262936] text-white" : "text-[#A0A0A0] hover:text-white"
               }`}
             >
               All Tasks ({rawTasks.length})
@@ -106,14 +106,14 @@ export default function GlobalTaskManagerPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 rounded-lg border border-[#262834] bg-[#15161C] px-3 py-1.5">
-            <Search className="h-3.5 w-3.5 text-[#7F8496]" />
+          <div className="flex items-center gap-2 rounded-lg border border-[#262626] bg-[#161616] px-3 py-1.5">
+            <Search className="h-3.5 w-3.5 text-[#808080]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search tasks or assignees..."
-              className="w-44 bg-transparent text-xs text-white placeholder-[#6B7280] focus:outline-none"
+              className="w-44 bg-transparent text-xs text-white placeholder-[#707070] focus:outline-none"
             />
           </div>
 
@@ -121,7 +121,7 @@ export default function GlobalTaskManagerPage() {
             aria-label="Filter tasks by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-[#262834] bg-[#15161C] px-2.5 py-1.5 text-xs text-[#D1D5DB]"
+            className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-1.5 text-xs text-[#D4D4D4]"
           >
             <option value="">All Statuses</option>
             <option value="open">Open</option>
@@ -133,7 +133,7 @@ export default function GlobalTaskManagerPage() {
             aria-label="Filter tasks by priority"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="rounded-lg border border-[#262834] bg-[#15161C] px-2.5 py-1.5 text-xs text-[#D1D5DB]"
+            className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-1.5 text-xs text-[#D4D4D4]"
           >
             <option value="">All Priorities</option>
             <option value="high">High</option>
@@ -152,7 +152,7 @@ export default function GlobalTaskManagerPage() {
       {/* Inline + New Task Composer (screenshot-133415) */}
       <form
         onSubmit={handleQuickCreate}
-        className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-[#242632] bg-[#15161C] p-2.5 text-xs"
+        className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-[#262626] bg-[#161616] p-2.5 text-xs"
       >
         <Plus className="ml-1 h-4 w-4 text-violet-400" />
         <input
@@ -160,13 +160,13 @@ export default function GlobalTaskManagerPage() {
           value={quickTitle}
           onChange={(e) => setQuickTitle(e.target.value)}
           placeholder="Add a new action item..."
-          className="min-w-[180px] flex-1 bg-transparent px-1 py-1 text-white placeholder-[#6B7280] focus:outline-none"
+          className="min-w-[180px] flex-1 bg-transparent px-1 py-1 text-white placeholder-[#707070] focus:outline-none"
         />
         <select
           aria-label="Target meeting for new task"
           value={quickMeetingId || meetingsQuery.data?.items[0]?.id || ""}
           onChange={(e) => setQuickMeetingId(e.target.value)}
-          className="rounded-lg border border-[#2A2C38] bg-[#111216] px-2.5 py-1.5 text-xs text-[#D1D5DB]"
+          className="rounded-lg border border-[#2B2B2B] bg-[#101010] px-2.5 py-1.5 text-xs text-[#D4D4D4]"
         >
           {(meetingsQuery.data?.items ?? []).map((m) => (
             <option key={m.id} value={m.id}>
@@ -177,7 +177,7 @@ export default function GlobalTaskManagerPage() {
         <button
           type="submit"
           disabled={!quickTitle.trim() || createTask.isPending}
-          className="rounded-lg bg-[#7C4DFF] px-3.5 py-1.5 font-semibold text-white hover:bg-[#6B3BF5] disabled:opacity-40"
+          className="rounded-lg bg-[#7045EA] px-3.5 py-1.5 font-semibold text-white hover:bg-[#6237DC] disabled:opacity-40"
         >
           + New Task
         </button>
@@ -186,7 +186,7 @@ export default function GlobalTaskManagerPage() {
       {tasksQuery.isLoading ? (
         <div className="mt-6 space-y-2.5">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-14 animate-pulse rounded-xl bg-[#15161C]" />
+            <div key={i} className="h-14 animate-pulse rounded-xl bg-[#161616]" />
           ))}
         </div>
       ) : tasksQuery.isError ? (
@@ -194,7 +194,7 @@ export default function GlobalTaskManagerPage() {
           Failed to load tasks: {tasksQuery.error.message}
         </div>
       ) : tasks.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-[#2A2C38] bg-[#14151B] p-10 text-center text-xs text-[#9CA3AF]">
+        <div className="mt-8 rounded-2xl border border-dashed border-[#2B2B2B] bg-[#141414] p-10 text-center text-xs text-[#A0A0A0]">
           No action items match your filters.
         </div>
       ) : (
@@ -209,7 +209,7 @@ export default function GlobalTaskManagerPage() {
             return (
               <div
                 key={task.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#20222C] bg-[#15161C] px-4 py-3 text-xs transition-colors hover:border-[#2E3140]"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#222222] bg-[#161616] px-4 py-3 text-xs transition-colors hover:border-[#303030]"
               >
                 <div className="flex min-w-0 flex-1 items-start gap-3">
                   <button
@@ -226,10 +226,10 @@ export default function GlobalTaskManagerPage() {
                   </button>
 
                   <div className="min-w-0">
-                    <div className={done ? "text-[#6B7280] line-through" : "font-medium text-white"}>
+                    <div className={done ? "text-[#707070] line-through" : "font-medium text-white"}>
                       {task.title}
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#9CA3AF]">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#A0A0A0]">
                       {task.assignee_name && <span>{task.assignee_name}</span>}
                       <span
                         className={`rounded px-1.5 py-0.2 text-[10px] capitalize ${
@@ -237,12 +237,12 @@ export default function GlobalTaskManagerPage() {
                             ? "bg-rose-500/15 text-rose-300"
                             : task.priority === "medium"
                               ? "bg-amber-500/15 text-amber-300"
-                              : "bg-white/10 text-[#9CA3AF]"
+                              : "bg-white/10 text-[#A0A0A0]"
                         }`}
                       >
                         {task.priority}
                       </span>
-                      <span className="rounded bg-white/5 px-1.5 py-0.2 text-[10px] capitalize text-[#D1D5DB]">
+                      <span className="rounded bg-white/5 px-1.5 py-0.2 text-[10px] capitalize text-[#D4D4D4]">
                         {task.status.replace("_", " ")}
                       </span>
                       {task.due_date && <span>Due {task.due_date}</span>}
@@ -253,7 +253,7 @@ export default function GlobalTaskManagerPage() {
                 <div className="flex items-center gap-2">
                   <Link
                     href={meetingHref}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#2A2C38] bg-[#1A1B23] px-2.5 py-1.5 text-[11px] font-medium text-violet-300 hover:border-violet-500/50 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#2B2B2B] bg-[#1A1B23] px-2.5 py-1.5 text-[11px] font-medium text-violet-300 hover:border-violet-500/50 hover:text-white"
                   >
                     <span>
                       Open Meeting
@@ -268,7 +268,7 @@ export default function GlobalTaskManagerPage() {
                     type="button"
                     onClick={() => void deleteTask.mutateAsync(task.id)}
                     aria-label={`Delete task ${task.title}`}
-                    className="rounded-lg p-1.5 text-[#6B7280] hover:bg-rose-500/15 hover:text-rose-300"
+                    className="rounded-lg p-1.5 text-[#707070] hover:bg-rose-500/15 hover:text-rose-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

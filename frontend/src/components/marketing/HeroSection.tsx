@@ -1,145 +1,270 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Lock, Search, Share2, Sparkles, Star, Video } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { GmailIcon, ZoomIcon } from "@/components/ui/BrandIcons";
+import { FredMascot } from "./FredMascot";
 
 interface HeroSectionProps {
   onRequestDemo: () => void;
 }
 
-export function HeroSection({ onRequestDemo }: HeroSectionProps) {
-  return (
-    <section id="hero" className="ff-hero-bg relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pt-24">
-      <div className="mx-auto max-w-5xl text-center">
-        <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[58px] lg:leading-[1.08]">
-          The #1 AI Notetaker For Your Meetings
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-base text-[#C4C7D4] sm:text-lg">
-          Transcribe, summarize, search, and analyze all your team conversations.
-        </p>
+const ROTATING_CATEGORIES = ["Tasks", "Emails", "Meetings"] as const;
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+/** Deterministic subtle star positions across the upper sky (no hydration mismatch). */
+const SKY_STARS = [
+  { x: 6, y: 8, s: 1.5, o: 0.7 },
+  { x: 14, y: 18, s: 2, o: 0.55 },
+  { x: 22, y: 11, s: 1.5, o: 0.65 },
+  { x: 31, y: 24, s: 1.5, o: 0.45 },
+  { x: 38, y: 9, s: 2, o: 0.75 },
+  { x: 47, y: 16, s: 1.5, o: 0.5 },
+  { x: 56, y: 7, s: 2, o: 0.65 },
+  { x: 64, y: 21, s: 1.5, o: 0.5 },
+  { x: 73, y: 12, s: 2, o: 0.75 },
+  { x: 81, y: 26, s: 1.5, o: 0.55 },
+  { x: 89, y: 14, s: 2, o: 0.7 },
+  { x: 94, y: 29, s: 1.5, o: 0.5 },
+  { x: 11, y: 34, s: 1.5, o: 0.45 },
+  { x: 26, y: 31, s: 1.5, o: 0.4 },
+  { x: 69, y: 33, s: 1.5, o: 0.45 },
+  { x: 85, y: 38, s: 1.5, o: 0.4 },
+  { x: 4, y: 25, s: 1.5, o: 0.6 },
+  { x: 96, y: 10, s: 1.5, o: 0.65 },
+];
+
+function AsanaTileIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+      <circle cx="12" cy="7.5" r="3.4" fill="#F06A6A" />
+      <circle cx="7.2" cy="15.8" r="3.4" fill="#F06A6A" />
+      <circle cx="16.8" cy="15.8" r="3.4" fill="#F06A6A" />
+    </svg>
+  );
+}
+
+function SalesforceTileIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+      <path
+        d="M9.5 7.5a4.5 4.5 0 0 1 8.3 1.9A3.3 3.3 0 0 1 18.2 16H7.4a3.4 3.4 0 0 1-.8-6.7A4.2 4.2 0 0 1 9.5 7.5Z"
+        fill="#00A1E0"
+      />
+    </svg>
+  );
+}
+
+function SheetsTileIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+      <rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="#0F9D58" />
+      <path d="M8.5 10.5h7M8.5 13.5h7M11.5 10.5v6" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function JiraTileIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+      <path d="M12.6 4.5 19 10.9a1 1 0 0 1 0 1.4l-6.4 6.4-2.8-2.8 4.2-4.2-4.2-4.2 2.8-3Z" fill="#2684FF" />
+      <path d="M9.2 8.7 13 12.5l-3.8 3.8-3.8-3.8 3.8-3.8Z" fill="#4C9AFF" />
+    </svg>
+  );
+}
+
+/**
+ * Full-bleed scenic Fireflies-inspired Hero section matching the uploaded reference:
+ * Starry night sky -> sunset horizon -> layered dark mountain silhouettes -> deep purple foreground,
+ * dynamic two-line "Meet Fred [Mascot] / Your AI Teammate For [Category]" headline,
+ * dual CTAs, and large illuminated dark-purple showcase panel with Fred & floating integration tiles.
+ */
+export function HeroSection({ onRequestDemo }: HeroSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const [catIndex, setCatIndex] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setCatIndex((prev) => (prev + 1) % ROTATING_CATEGORIES.length);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
+  const activeCategory = ROTATING_CATEGORIES[catIndex];
+
+  return (
+    <section
+      id="hero"
+      className="relative overflow-hidden pt-[112px] pb-16 sm:pt-[124px] sm:pb-20 lg:pt-[134px] lg:pb-24"
+      style={{
+        background:
+          "linear-gradient(180deg, #091B52 0%, #15286B 22%, #392A73 41%, #7F4274 51%, #B96370 56%, #241046 61%, #16072D 80%, #0D031B 100%)",
+      }}
+    >
+      {/* Subtle Starry Sky Layer */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[55%] overflow-hidden" aria-hidden="true">
+        {SKY_STARS.map((star, idx) => (
+          <span
+            key={idx}
+            className="absolute rounded-full bg-white"
+            style={{
+              left: `${star.x}%`,
+              top: `${star.y}%`,
+              width: `${star.s}px`,
+              height: `${star.s}px`,
+              opacity: star.o,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Layered Mountain Silhouette Horizon SVG */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[46%] h-[220px] w-full sm:top-[48%] lg:top-[47%]"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+          fill="none"
+        >
+          {/* Far mountain range */}
+          <path
+            d="M0 118 L120 92 L245 108 L390 78 L540 104 L690 86 L860 110 L1020 82 L1185 98 L1320 74 L1440 94 L1440 220 L0 220 Z"
+            fill="#28164D"
+            fillOpacity="0.88"
+          />
+          {/* Mid mountain ridge */}
+          <path
+            d="M0 144 L165 118 L310 134 L485 112 L645 138 L815 118 L990 140 L1155 116 L1335 132 L1440 120 L1440 220 L0 220 Z"
+            fill="#1D0C3B"
+            fillOpacity="0.94"
+          />
+          {/* Foreground ridge */}
+          <path
+            d="M0 172 L210 152 L420 168 L670 150 L920 170 L1180 152 L1440 166 L1440 220 L0 220 Z"
+            fill="#14062A"
+          />
+        </svg>
+      </div>
+
+      {/* Foreground Content */}
+      <div className="relative z-10 mx-auto max-w-[1120px] px-4 text-center sm:px-6 lg:px-8">
+        {/* Two-Line Dynamic Headline */}
+        <h1 className="mx-auto max-w-4xl font-semibold tracking-[-0.025em] text-white">
+          <span className="flex flex-wrap items-center justify-center gap-3 text-[36px] leading-[1.14] sm:gap-3.5 sm:text-[48px] lg:text-[58px]">
+            <span>Meet Fred</span>
+            <FredMascot variant="badge" />
+          </span>
+
+          <span className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2.5 text-[32px] leading-[1.16] sm:text-[46px] lg:text-[56px]">
+            <span>Your AI Teammate For</span>
+            <span className="relative inline-flex h-[1.18em] min-w-[4.6ch] items-center justify-start overflow-hidden align-bottom text-left">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={activeCategory}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -14 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block bg-gradient-to-r from-[#C8B5FF] via-[#B294FF] to-[#9E7CFF] bg-clip-text text-transparent"
+                >
+                  {activeCategory}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </span>
+        </h1>
+
+        {/* Dual Horizontally Aligned CTA Buttons */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
           <Link
             href="/auth/signup"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#7C5CFF] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition-colors hover:bg-[#6B46FF]"
+            className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-gradient-to-b from-[#8A61FF] to-[#6B3DF0] px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_8px_28px_rgba(122,77,245,0.45)] transition-all hover:brightness-110 sm:px-6 sm:py-3 sm:text-[14px]"
           >
-            Get Started
+            <span>Get Started For Free</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
+
           <button
             type="button"
             onClick={onRequestDemo}
-            className="inline-flex items-center rounded-lg border border-white/15 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+            className="inline-flex items-center justify-center rounded-[10px] border border-white/25 bg-white/[0.12] px-5 py-2.5 text-[13.5px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/[0.2] sm:px-6 sm:py-3 sm:text-[14px]"
           >
             Request Demo
           </button>
         </div>
 
-        {/* Rating + Compliance Pill (Reference _89npk...) */}
-        <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-white/10 bg-[#15162B]/90 px-4 py-1.5 text-xs text-[#D1D5DB]">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#FF492C] text-[10px] font-bold text-white">
-              G
-            </span>
-            Rated 4.8 / 5
-            <span className="inline-flex items-center text-amber-400" aria-label="5 stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-3 w-3 fill-amber-400" />
-              ))}
-            </span>
-          </span>
-          <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-          <span className="inline-flex items-center gap-1.5 text-[#9CA3AF]">
-            <Lock className="h-3 w-3 text-violet-300" />
-            GDPR, SOC2, More
-          </span>
-          <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-          <span className="text-[10px] uppercase tracking-wider text-violet-300/80">
-            Demo Reference
-          </span>
-        </div>
-      </div>
+        {/* Large Rounded Dark-Purple Showcase Panel */}
+        <div className="mx-auto mt-10 max-w-[920px] sm:mt-12">
+          <div
+            className="relative overflow-hidden rounded-[22px] border border-white/15 px-4 pb-8 pt-12 shadow-[0_28px_90px_rgba(74,18,136,0.55)] sm:px-10 sm:pb-10 sm:pt-16"
+            style={{
+              background:
+                "radial-gradient(ellipse 85% 65% at 50% 8%, rgba(132, 34, 212, 0.85) 0%, rgba(74, 15, 138, 0.72) 40%, rgba(25, 6, 52, 0.96) 82%, rgba(16, 4, 34, 1) 100%)",
+            }}
+          >
+            {/* Subtle top illuminated edge highlight */}
+            <div
+              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+              aria-hidden="true"
+            />
 
-      {/* Product Preview Frame (_89npk...) */}
-      <div className="mx-auto mt-10 max-w-5xl">
-        <div className="overflow-hidden rounded-2xl border border-white/15 bg-white text-[#111827] shadow-[0_24px_80px_rgba(124,58,237,0.22)]">
-          {/* Mock App Topbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-3 text-xs">
-            <div className="flex items-center gap-2 text-gray-600">
-              <span className="font-medium text-gray-400"># Sales</span>
-              <span>/</span>
-              <span className="font-semibold text-gray-900">Kickoff Call – Fireflies.ai x Acme</span>
-              <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
-                REC
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#7C5CFF] px-3 py-1 text-[11px] font-semibold text-white">
-                <Share2 className="h-3 w-3" />
-                Share
-              </span>
-            </div>
-          </div>
-
-          {/* 2-Pane Preview Body */}
-          <div className="grid grid-cols-1 divide-y divide-gray-200 md:grid-cols-12 md:divide-x md:divide-y-0">
-            <div className="p-5 md:col-span-7">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-semibold text-gray-900">
-                    Kickoff Call – Fireflies.ai x Acme
-                  </h2>
-                  <p className="mt-1 text-xs text-gray-500">Sarah Watts, +3 · Mar 15 · 11:30 AM</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-2.5 py-1 text-xs font-medium text-gray-700">
-                  <Video className="h-3.5 w-3.5 text-violet-600" />
-                  Video
-                </span>
+            {/* Floating Integration Tiles Arc + Centered Fred Mascot */}
+            <div className="relative mx-auto flex min-h-[250px] max-w-[720px] items-end justify-center sm:min-h-[320px] lg:min-h-[360px]">
+              {/* Left 3 floating tiles (Asana, Salesforce, Zoom) */}
+              <div
+                className="absolute bottom-[18%] left-[4%] flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/15 bg-[#1B1132]/85 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:bottom-[22%] sm:left-[7%] sm:h-12 sm:w-12"
+                title="Asana"
+              >
+                <AsanaTileIcon />
               </div>
 
-              <div className="mt-5 rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-700">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Sales Notes · AI Summary
-                </div>
-                <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-gray-700">
-                  <li>• Confirmed Q2 rollout timeline across 45 sales &amp; customer success seats.</li>
-                  <li>• Automated CRM recap sync to HubSpot and Slack #deals prioritized for week 1.</li>
-                  <li>• Follow-up security questionnaire scheduled with IT lead by Thursday.</li>
-                </ul>
+              <div
+                className="absolute bottom-[36%] left-[13%] flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/15 bg-[#1B1132]/85 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:bottom-[38%] sm:left-[16%] sm:h-12 sm:w-12"
+                title="Salesforce"
+              >
+                <SalesforceTileIcon />
               </div>
-            </div>
 
-            <div className="bg-gray-50/70 p-5 md:col-span-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-800">Transcript</span>
-                <span className="text-[11px] text-gray-400">Preview</span>
+              <div
+                className="absolute bottom-[51%] left-[24%] hidden h-12 w-12 items-center justify-center rounded-[12px] border border-white/15 bg-[#1B1132]/85 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:flex"
+                title="Zoom"
+              >
+                <ZoomIcon className="h-5 w-5" />
               </div>
-              <div className="mt-3 flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs text-gray-400">
-                <Search className="h-3.5 w-3.5" />
-                Search across transcript...
+
+              {/* Center Standing Fred Mascot */}
+              <div className="relative z-10 flex flex-col items-center">
+                <FredMascot
+                  variant="full"
+                  className="h-[175px] w-[150px] drop-shadow-[0_18px_36px_rgba(124,82,246,0.4)] sm:h-[215px] sm:w-[185px] lg:h-[240px] lg:w-[205px]"
+                />
               </div>
-              <div className="mt-4 space-y-3 text-xs">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-gray-900">Sarah</span>
-                    <span className="text-[11px] font-medium text-violet-600">00:53</span>
-                  </div>
-                  <p className="mt-0.5 text-gray-600">
-                    We&apos;re aiming for a seamless onboarding experience, especially around the
-                    integrations and action item tracking.
-                  </p>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-gray-900">Marcus</span>
-                    <span className="text-[11px] font-medium text-violet-600">01:18</span>
-                  </div>
-                  <p className="mt-0.5 text-gray-600">
-                    Great—let&apos;s connect Slack and Calendar first so every weekly sync is captured
-                    automatically.
-                  </p>
-                </div>
+
+              {/* Right 3 floating tiles (Gmail, Google Sheets, Jira) */}
+              <div
+                className="absolute bottom-[51%] right-[24%] hidden h-12 w-12 items-center justify-center rounded-[12px] border border-white/15 bg-[#1B1132]/85 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:flex"
+                title="Gmail"
+              >
+                <GmailIcon className="h-5 w-5" />
+              </div>
+
+              <div
+                className="absolute bottom-[36%] right-[13%] flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/15 bg-[#1B1132]/85 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:bottom-[38%] sm:right-[16%] sm:h-12 sm:w-12"
+                title="Google Sheets"
+              >
+                <SheetsTileIcon />
+              </div>
+
+              <div
+                className="absolute bottom-[18%] right-[4%] flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/15 bg-[#1B1132]/85 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:bottom-[22%] sm:right-[7%] sm:h-12 sm:w-12"
+                title="Jira"
+              >
+                <JiraTileIcon />
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
@@ -33,183 +33,210 @@ const NAV_DROPDOWNS: Record<string, { label: string; desc: string; href: string 
   ],
 };
 
+/**
+ * Transparent desktop/mobile navigation header positioned cleanly over the scenic hero,
+ * matching the Fireflies reference hierarchy:
+ * Brand | Product ▾ | Solutions ▾ | Integration ▾ | Resources ▾ | Enterprise | Pricing | Request Demo | Open App
+ */
 export function MarketingHeader({ onRequestDemo }: MarketingHeaderProps) {
-  const [bannerVisible, setBannerVisible] = useState(true);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full">
-      {/* Announcement Bar (download (9).png) */}
-      {bannerVisible && (
-        <div className="relative flex items-center justify-center bg-[#7C5CFF] px-10 py-2 text-center text-xs font-medium text-white sm:text-[13px]">
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="rounded bg-[#22C55E] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#052E16]">
-              NEW
-            </span>
-            <span>
-              Meet Fireflies Scheduler: free booking links, set up by Fred.{" "}
-              <Link
-                href="/auth/signup"
-                className="underline decoration-white/80 underline-offset-2 transition-opacity hover:opacity-85"
-              >
-                Get your link →
-              </Link>
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setBannerVisible(false)}
-            aria-label="Dismiss announcement"
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 w-full transition-colors duration-200 ${
+        scrolled || mobileOpen
+          ? "border-b border-white/10 bg-[#0B1233]/85 backdrop-blur-md"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-10">
+        {/* Left: Brand + Full Desktop Navigation */}
+        <div className="flex items-center gap-6 xl:gap-8">
+          <Link href="/" className="shrink-0" aria-label="fireflies.ai home">
+            <FirefliesLogo size={24} wordmarkClassName="text-[15.5px] font-semibold text-white" />
+          </Link>
+
+          <nav
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+            aria-label="Primary navigation"
           >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      )}
-
-      {/* White Sticky Navigation Header (download (9).png) */}
-      <div className="border-b border-[#E5E7EB] bg-white text-[#1F2937]">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-7">
-            <Link href="/" className="shrink-0">
-              <FirefliesLogo size={24} wordmarkClassName="text-[#111827] text-[16px]" />
-            </Link>
-
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
-              {Object.entries(NAV_DROPDOWNS).map(([key, items]) => {
-                const isOpen = openMenu === key;
-                return (
-                  <div
-                    key={key}
-                    className="relative"
-                    onMouseEnter={() => setOpenMenu(key)}
-                    onMouseLeave={() => setOpenMenu(null)}
+            {Object.entries(NAV_DROPDOWNS).map(([key, items]) => {
+              const isOpen = openMenu === key;
+              return (
+                <div
+                  key={key}
+                  className="relative"
+                  onMouseEnter={() => setOpenMenu(key)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenMenu(isOpen ? null : key)}
+                    aria-expanded={isOpen}
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenMenu(isOpen ? null : key)}
-                      aria-expanded={isOpen}
-                      className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[14px] font-medium text-[#374151] transition-colors hover:bg-gray-100 hover:text-[#111827]"
-                    >
-                      {key}
-                      <ChevronDown className="h-3.5 w-3.5 text-[#6B7280]" />
-                    </button>
+                    <span>{key}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 text-white/70 transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
 
-                    {isOpen && (
-                      <div className="absolute left-0 top-full w-64 pt-1">
-                        <div className="rounded-xl border border-gray-200 bg-white p-2 shadow-xl">
-                          {items.map((item) => (
-                            <Link
-                              key={item.label}
-                              href={item.href}
-                              onClick={() => setOpenMenu(null)}
-                              className="block rounded-lg px-3 py-2 transition-colors hover:bg-violet-50"
-                            >
-                              <div className="text-sm font-medium text-[#111827]">{item.label}</div>
-                              <div className="text-xs text-[#6B7280]">{item.desc}</div>
-                            </Link>
-                          ))}
-                        </div>
+                  {isOpen && (
+                    <div className="absolute left-0 top-full w-64 pt-1.5">
+                      <div className="rounded-xl border border-white/15 bg-[#121026]/95 p-2 shadow-2xl backdrop-blur-xl">
+                        {items.map((item) => (
+                          <Link
+                            key={item.label}
+                            href={item.href}
+                            onClick={() => setOpenMenu(null)}
+                            className="block rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.08]"
+                          >
+                            <div className="text-[13px] font-medium text-white">{item.label}</div>
+                            <div className="text-[11.5px] text-white/65">{item.desc}</div>
+                          </Link>
+                        ))}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
 
-              <Link
-                href="#security"
-                className="rounded-lg px-3 py-2 text-[14px] font-medium text-[#374151] transition-colors hover:bg-gray-100 hover:text-[#111827]"
-              >
-                Enterprise
-              </Link>
-              <Link
-                href="#faq"
-                className="rounded-lg px-3 py-2 text-[14px] font-medium text-[#374151] transition-colors hover:bg-gray-100 hover:text-[#111827]"
-              >
-                Pricing
-              </Link>
-            </nav>
-          </div>
-
-          <div className="hidden items-center gap-3 lg:flex">
             <Link
-              href="/auth/login"
-              className="px-3 py-2 text-[14px] font-semibold text-[#6D28D9] transition-colors hover:text-[#5B21B6]"
+              href="#security"
+              className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"
             >
-              Login
+              Enterprise
             </Link>
-            <button
-              type="button"
-              onClick={onRequestDemo}
-              className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-[14px] font-medium text-[#1F2937] shadow-sm transition-colors hover:bg-gray-50"
-            >
-              Request Demo
-            </button>
             <Link
-              href="/auth/signup"
-              className="rounded-lg bg-[#7C5CFF] px-4 py-2 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[#6B46FF]"
+              href="#faq"
+              className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"
             >
-              Get Started
+              Pricing
             </Link>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            className="rounded-lg p-2 text-[#374151] hover:bg-gray-100 lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </nav>
         </div>
 
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <div className="border-t border-gray-200 bg-white px-4 py-4 lg:hidden">
-            <div className="flex flex-col gap-2">
-              <Link href="#hero" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100">
-                Product
+        {/* Right: Request Demo + Open App (Desktop) */}
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <button
+            type="button"
+            onClick={onRequestDemo}
+            className="whitespace-nowrap rounded-[8px] bg-white px-4 py-2 text-[13px] font-medium text-[#14141A] shadow-sm transition-colors hover:bg-white/90"
+          >
+            Request Demo
+          </button>
+          <Link
+            href="/dashboard"
+            className="whitespace-nowrap rounded-[8px] bg-[#7C52F6] px-4 py-2 text-[13px] font-medium text-white shadow-sm shadow-[#7C52F6]/30 transition-colors hover:bg-[#6B42E6]"
+          >
+            Open App
+          </Link>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {/* Responsive Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-white/10 bg-[#0D1029]/95 px-4 pb-5 pt-3 backdrop-blur-xl lg:hidden">
+          <div className="flex flex-col gap-1">
+            <Link
+              href="#hero"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-[14px] font-medium text-white/90 hover:bg-white/[0.08] hover:text-white"
+            >
+              Product
+            </Link>
+            <Link
+              href="#testimonials"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-[14px] font-medium text-white/90 hover:bg-white/[0.08] hover:text-white"
+            >
+              Solutions
+            </Link>
+            <Link
+              href="#integrations"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-[14px] font-medium text-white/90 hover:bg-white/[0.08] hover:text-white"
+            >
+              Integration
+            </Link>
+            <Link
+              href="#faq"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-[14px] font-medium text-white/90 hover:bg-white/[0.08] hover:text-white"
+            >
+              Resources
+            </Link>
+            <Link
+              href="#security"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-[14px] font-medium text-white/90 hover:bg-white/[0.08] hover:text-white"
+            >
+              Enterprise
+            </Link>
+            <Link
+              href="#faq"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-[14px] font-medium text-white/90 hover:bg-white/[0.08] hover:text-white"
+            >
+              Pricing
+            </Link>
+
+            <div className="mt-3 flex flex-col gap-2 border-t border-white/10 pt-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onRequestDemo();
+                }}
+                className="w-full rounded-[9px] bg-white px-4 py-2.5 text-center text-[13.5px] font-medium text-[#14141A]"
+              >
+                Request Demo
+              </button>
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="w-full rounded-[9px] bg-[#7C52F6] px-4 py-2.5 text-center text-[13.5px] font-medium text-white"
+              >
+                Open App
               </Link>
-              <Link href="#integrations" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100">
-                Integrations
-              </Link>
-              <Link href="#security" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100">
-                Enterprise & Security
-              </Link>
-              <Link href="#faq" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100">
-                FAQ
-              </Link>
-              <div className="mt-2 flex flex-col gap-2 border-t border-gray-100 pt-3">
-                <Link
-                  href="/auth/login"
-                  className="rounded-lg border border-gray-200 px-4 py-2 text-center text-sm font-semibold text-[#6D28D9]"
-                >
-                  Login
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onRequestDemo();
-                  }}
-                  className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-800"
-                >
-                  Request Demo
-                </button>
-                <Link
-                  href="/auth/signup"
-                  className="rounded-lg bg-[#7C5CFF] px-4 py-2 text-center text-sm font-semibold text-white"
-                >
-                  Get Started Free
-                </Link>
-              </div>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 }

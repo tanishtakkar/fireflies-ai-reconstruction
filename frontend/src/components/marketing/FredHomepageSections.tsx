@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { ZoomIcon } from "@/components/ui/BrandIcons";
 import { CapabilityTrustStrip } from "@/components/marketing/primitives/MarketingPrimitives";
+import { FredFindsAnswersSection } from "@/components/marketing/FredFindsAnswersSection";
 
 interface RememberItem {
   id: string;
@@ -254,54 +255,87 @@ export function FredHomepageSections() {
         </div>
       </section>
 
-      {/* 4. FRED WORKS WHILE YOU FOCUS. (Reversed 2-Column Automation Showcase) */}
-      <section className="bg-[#050507] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
+      {/* 3B. FRED FINDS ANSWERS (Matched to Reference 1) */}
+      <FredFindsAnswersSection />
+
+      {/* 4. FRED WORKS WHILE YOU FOCUS. (Open 2-Column Layout Matching Reference 2) */}
+      <section
+        id="fred-works-while-you-focus"
+        className="bg-[#050507] px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1160px]">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-[28px] font-medium leading-[1.18] tracking-[-0.025em] text-[#F3F3F5] sm:text-[34px] lg:text-[38px]">
               Fred Works While You Focus.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/65 sm:text-base">
+            <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.55] text-[#9A9AA6]">
               Automate morning digests, meeting prep, task extraction, and follow-up drafts across
               your workspace.
             </p>
-            <div className="mt-5">
+            <div className="mt-6">
               <Link
                 href="/auth/signup"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#7045EA] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5E35D4]"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-b from-[#8A61FF] to-[#6B3DF0] px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_8px_24px_rgba(112,69,234,0.35)] transition-all hover:brightness-110"
               >
-                Get Started For Free
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>Get Started For Free</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Left Blue-Purple Automation Activity Card */}
+          <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Blue-Purple Automation Queue Frame */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-white/15 bg-gradient-to-b from-[#233796] via-[#271F6A] to-[#120E24] p-6 shadow-2xl">
-                <div className="space-y-3 rounded-xl border border-white/10 bg-[#0E0E14]/90 p-5">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <span className="text-xs font-semibold text-white">Fred Automation Queue</span>
-                    <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+              <div
+                data-testid="fred-automation-queue"
+                className="rounded-[22px] border border-white/15 p-6 shadow-2xl sm:p-7"
+                style={{
+                  background:
+                    "linear-gradient(180deg, #21379A 0%, #27226C 52%, #141028 100%)",
+                }}
+              >
+                <div className="space-y-3 rounded-[16px] border border-white/10 bg-[#0E0E14]/92 p-5">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                    <span className="text-[13px] font-semibold text-white">
+                      Fred Automation Queue
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
                       Active
                     </span>
                   </div>
                   {[
-                    { icon: <Calendar className="h-3.5 w-3.5 text-sky-300" />, title: "Daily Brief Ready", sub: "3 meetings summarized · 8 open tasks" },
-                    { icon: <Mail className="h-3.5 w-3.5 text-rose-300" />, title: "Follow-Up Email Drafted", sub: "Kickoff Call — Fireflies.ai x Acme" },
-                    { icon: <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />, title: "Action Items Synced", sub: "Assigned to Sarah, Marcus & Elena" },
+                    {
+                      icon: <Calendar className="h-4 w-4 text-sky-300" />,
+                      title: "Daily Brief Ready",
+                      sub: "3 meetings summarized · 8 open tasks",
+                      delay: "0ms",
+                    },
+                    {
+                      icon: <Mail className="h-4 w-4 text-rose-300" />,
+                      title: "Follow-Up Email Drafted",
+                      sub: "Kickoff Call — Fireflies.ai x Acme",
+                      delay: "90ms",
+                    },
+                    {
+                      icon: <CheckCircle2 className="h-4 w-4 text-emerald-300" />,
+                      title: "Action Items Synced",
+                      sub: "Assigned to Sarah, Marcus & Elena",
+                      delay: "180ms",
+                    },
                   ].map((row) => (
                     <div
                       key={row.title}
-                      className="flex items-center gap-3 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3"
+                      data-testid="automation-queue-row"
+                      style={{ animationDelay: row.delay }}
+                      className="ff-message-enter flex items-center gap-3.5 rounded-[12px] border border-white/[0.07] bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/15 hover:bg-white/[0.05]"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/50">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-white/[0.06] bg-black/55">
                         {row.icon}
                       </span>
-                      <div>
-                        <p className="text-xs font-semibold text-white">{row.title}</p>
-                        <p className="text-[11px] text-white/55">{row.sub}</p>
+                      <div className="min-w-0">
+                        <p className="text-[13px] font-semibold text-white">{row.title}</p>
+                        <p className="mt-0.5 truncate text-[12px] text-white/55">{row.sub}</p>
                       </div>
                     </div>
                   ))}
@@ -309,8 +343,8 @@ export function FredHomepageSections() {
               </div>
             </div>
 
-            {/* Right 4-Item Stacked Capabilities */}
-            <div className="space-y-5 lg:col-span-6">
+            {/* Right: 4 Vertically Divided Feature Descriptions */}
+            <div data-testid="fred-works-features" className="space-y-6 lg:col-span-6">
               {[
                 {
                   title: "Daily Briefs Every Morning",
@@ -331,10 +365,10 @@ export function FredHomepageSections() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="border-l-2 border-white/10 pl-4 transition-colors hover:border-[#7045EA]"
+                  className="border-l-2 border-white/15 pl-5 transition-colors hover:border-[#7045EA]"
                 >
-                  <h3 className="text-sm font-semibold text-white">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-white/60">{item.body}</p>
+                  <h3 className="text-[14.5px] font-semibold text-white">{item.title}</h3>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#8E8E9A]">{item.body}</p>
                 </div>
               ))}
             </div>

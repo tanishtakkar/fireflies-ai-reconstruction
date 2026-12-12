@@ -3,7 +3,17 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ArrowUp, Lock, Plus, Rocket } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUp,
+  CheckCircle2,
+  FileText,
+  Lock,
+  Plus,
+  Rocket,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import {
   AppleIcon,
@@ -19,13 +29,24 @@ interface AuthScreenProps {
   mode: "login" | "signup";
 }
 
+const CAPABILITY_HIGHLIGHTS = [
+  { label: "Meeting summaries", icon: <Sparkles className="h-3.5 w-3.5 text-[#A88BFF]" /> },
+  { label: "Interactive transcripts", icon: <FileText className="h-3.5 w-3.5 text-[#A88BFF]" /> },
+  { label: "Search across meetings", icon: <Search className="h-3.5 w-3.5 text-[#A88BFF]" /> },
+  { label: "AI-powered follow-ups", icon: <CheckCircle2 className="h-3.5 w-3.5 text-[#A88BFF]" /> },
+] as const;
+
+/**
+ * Full-viewport 55/45 split-screen Authentication experience matching the Fireflies reference
+ * while preserving honest local demo session semantics (no fake OAuth or certifications).
+ */
 export function AuthScreen({ mode }: AuthScreenProps) {
   const router = useRouter();
-  const { state, signInDemo, updateState } = useWorkspaceState();
+  const { signInDemo, updateState } = useWorkspaceState();
 
   const [ssoOpen, setSsoOpen] = useState(false);
   const [legalModal, setLegalModal] = useState<"terms" | "privacy" | null>(null);
-  const [ssoEmail, setSsoEmail] = useState("alex.morgan@demo.fireflies.local");
+  const [ssoEmail, setSsoEmail] = useState("");
   const [ssoError, setSsoError] = useState<string | null>(null);
   const [signingInProvider, setSigningInProvider] = useState<DemoAuthProvider | null>(null);
 
@@ -46,10 +67,10 @@ export function AuthScreen({ mode }: AuthScreenProps) {
     router.push(destination);
   };
 
-  const handleSsoSubmit = (event: FormEvent) => {
+  const handleSsoDemoContinue = (event: FormEvent) => {
     event.preventDefault();
     const trimmed = ssoEmail.trim();
-    if (!trimmed || !trimmed.includes("@")) {
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
       setSsoError("Please enter a valid work email address.");
       return;
     }
@@ -59,253 +80,300 @@ export function AuthScreen({ mode }: AuthScreenProps) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#09090B] p-4 sm:p-6 lg:p-10">
-      <div className="grid w-full max-w-[1160px] grid-cols-1 overflow-hidden rounded-2xl border border-[#20222B] bg-[#111216] shadow-2xl lg:min-h-[680px] lg:grid-cols-2">
-        {/* Left Pane — Authentication Controls (download (1).png) */}
-        <div className="flex flex-col justify-between border-b border-[#1D1F27] px-7 py-10 sm:px-14 sm:py-12 lg:border-b-0 lg:border-r">
-          <div className="mx-auto w-full max-w-[380px]">
+    <div className="flex min-h-screen w-full items-stretch justify-center bg-[#070709] p-2.5 sm:p-4">
+      <div className="grid min-h-[calc(100vh-20px)] w-full max-w-[1460px] grid-cols-1 overflow-hidden rounded-[20px] border border-[#222228] bg-[#111114] shadow-2xl sm:min-h-[calc(100vh-32px)] lg:grid-cols-[55fr_45fr]">
+        {/* =============================================================== */}
+        {/* LEFT PANEL (~55%) — Official Brand, Heading, Consent, Sign-In   */}
+        {/* =============================================================== */}
+        <div className="flex flex-col justify-between border-b border-[#1E1E24] bg-[#111114] px-6 py-8 sm:px-14 sm:py-12 lg:border-b-0 lg:border-r lg:px-20 lg:py-14">
+          {/* Top Brand Mark */}
+          <div>
             <Link
               href="/"
               aria-label="Back to Fireflies homepage"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#262832] bg-[#17181E] transition-colors hover:border-violet-500/40"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#26262E] bg-[#18181D] transition-colors hover:border-[#7045EA]/50"
             >
-              <FirefliesLogo showWordmark={false} size={22} />
+              <FirefliesLogo showWordmark={false} size={24} />
             </Link>
+          </div>
 
-            <h1 className="mt-7 text-[30px] font-semibold leading-[1.18] tracking-tight text-white sm:text-[34px]">
+          {/* Main Centered Auth Block */}
+          <div className="my-auto w-full max-w-[460px] py-10">
+            <h1 className="text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F4F4F6] sm:text-[38px] lg:text-[40px]">
               Get the #1 AI Assistant for Your Meetings
             </h1>
 
-            <p className="mt-5 text-[13px] leading-relaxed text-[#9CA3AF]">
+            <p className="mt-5 text-[13.5px] leading-relaxed text-[#9A9AA6]">
               By clicking &ldquo;Continue&rdquo;, you agree to our{" "}
               <button
                 type="button"
                 onClick={() => setLegalModal("terms")}
-                className="text-violet-400 underline underline-offset-2 hover:text-violet-300"
+                className="text-[#A88BFF] underline underline-offset-2 transition-colors hover:text-white"
               >
                 Terms of Service
-              </button>
-              , acknowledge{" "}
+              </button>{" "}
+              and acknowledge our{" "}
               <button
                 type="button"
                 onClick={() => setLegalModal("privacy")}
-                className="text-violet-400 underline underline-offset-2 hover:text-violet-300"
+                className="text-[#A88BFF] underline underline-offset-2 transition-colors hover:text-white"
               >
                 Privacy Policy
               </button>{" "}
-              &amp; consent to Fireflies recording and using your voice data to provide Fireflies&apos;
-              services.
+              for this local meeting-assistant demonstration workspace.
             </p>
 
-            {/* Demo Auth Notice */}
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-3 py-1 text-[11px] font-medium text-violet-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-              Local Demo Sign-In (Simulated OAuth Session)
-            </div>
-
-            {/* 3 OAuth Demo Buttons */}
-            <div className="mt-6 space-y-3">
-              {[
-                { id: "google" as const, label: "Continue with Google", icon: <GoogleIcon /> },
-                { id: "microsoft" as const, label: "Continue with Microsoft", icon: <MicrosoftIcon /> },
-                { id: "apple" as const, label: "Continue with Apple", icon: <AppleIcon className="h-4 w-4 text-white" /> },
-              ].map((btn) => (
+            {/* Three Spacious Full-Width Provider Sign-In Buttons */}
+            <div className="mt-8 space-y-3.5">
+              {(
+                [
+                  { id: "google" as const, label: "Continue with Google", icon: <GoogleIcon /> },
+                  { id: "microsoft" as const, label: "Continue with Microsoft", icon: <MicrosoftIcon /> },
+                  {
+                    id: "apple" as const,
+                    label: "Continue with Apple",
+                    icon: <AppleIcon className="h-[18px] w-[18px] text-white" />,
+                  },
+                ] as const
+              ).map((btn) => (
                 <button
                   key={btn.id}
                   type="button"
                   disabled={signingInProvider !== null}
                   onClick={() => completeSignIn(btn.id)}
-                  className="group relative flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#2A2C35] bg-[#1A1B20] px-4 py-3 text-sm font-medium text-white transition-all hover:border-[#3D404F] hover:bg-[#22242C] disabled:opacity-60"
+                  className="group relative flex h-12 w-full items-center justify-center gap-3 rounded-[10px] border border-[#2B2B33] bg-[#1B1B20] px-5 text-[14px] font-medium text-[#F2F2F5] transition-all hover:border-[#3E3E4A] hover:bg-[#23232A] disabled:opacity-60"
                 >
                   {btn.icon}
                   <span>
-                    {signingInProvider === btn.id ? "Signing in (Demo)..." : btn.label}
+                    {signingInProvider === btn.id ? "Starting demo session..." : btn.label}
                   </span>
-                  <ArrowRight className="absolute right-4 h-4 w-4 text-[#9CA3AF] transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
+                  <ArrowRight className="absolute right-4 h-4 w-4 text-[#8A8A96] transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
                 </button>
               ))}
             </div>
 
+            {/* Single Sign-On Link */}
             <div className="mt-5 text-center">
               <button
                 type="button"
-                onClick={() => setSsoOpen(true)}
-                className="text-[13px] text-[#D1D5DB] underline underline-offset-4 transition-colors hover:text-white"
+                onClick={() => {
+                  setSsoError(null);
+                  setSsoOpen(true);
+                }}
+                className="text-[13.5px] font-medium text-[#C8C8D2] underline decoration-[#585866] underline-offset-4 transition-colors hover:text-white"
               >
                 Use Single Sign-On
               </button>
             </div>
 
-            {state.session?.authenticated && (
-              <div className="mt-5 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-3 text-center text-xs text-emerald-300">
-                Active demo session: <span className="font-semibold">{state.session.userEmail}</span>{" "}
-                —{" "}
-                <Link href="/onboarding" className="underline hover:text-emerald-200">
-                  Resume Onboarding
-                </Link>
-              </div>
-            )}
+            {/* Discreet Honest Local Demo Notice */}
+            <p className="mt-5 text-center text-[11.5px] text-[#7A7A86]">
+              Local demonstration sign-in (simulated OAuth session — no external identity provider is contacted).
+            </p>
           </div>
 
-          {/* Bottom Trust Indicator Footer (download (1).png) */}
-          <div className="mt-12 text-center">
-            <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium tracking-wider text-emerald-400/90">
-              <Lock className="h-3.5 w-3.5" />
-              <span>SOC 2 TYPE II · GDPR · HIPAA · 256-BIT ENCRYPTION</span>
-            </div>
-            <p className="mt-1 text-[10px] text-[#6B7280]">
-              Visual reference layout · Local demonstration workspace only
-            </p>
+          {/* Bottom Honest Privacy / Workspace Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-4 text-[11.5px] text-[#7F8C86] lg:justify-start">
+            <Lock className="h-3.5 w-3.5 text-emerald-400/80" />
+            <span>Local SQLite workspace · Free-plan demo · Synthetic sample data</span>
           </div>
         </div>
 
-        {/* Right Pane — Meeting Showcase + Testimonial (download (1).png) */}
-        <div className="ff-auth-stage-bg flex flex-col items-center justify-between px-7 py-12 sm:px-12">
-          <div className="my-auto w-full max-w-[390px]">
-            {/* Marketing Sync Summary Card */}
-            <div className="rounded-2xl border border-[#262834] bg-[#17181E]/95 p-6 shadow-2xl">
-              <div className="text-[16px] font-semibold text-white">Marketing Sync</div>
-              <div className="mt-0.5 text-xs text-[#6B7280]">Jan 15, 11:30 AM</div>
+        {/* =============================================================== */}
+        {/* RIGHT PANEL (~45%) — Spacious Product Preview & Capabilities    */}
+        {/* =============================================================== */}
+        <div
+          className="relative flex flex-col justify-between overflow-hidden px-6 py-10 sm:px-12 sm:py-14 lg:px-14 lg:py-16"
+          style={{
+            background:
+              "radial-gradient(ellipse 90% 55% at 75% 32%, rgba(112, 69, 234, 0.22) 0%, rgba(28, 16, 56, 0.25) 45%, #09090D 85%)",
+          }}
+        >
+          <div className="hidden lg:block" />
 
-              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#D1D5DB]">
-                <Rocket className="h-3.5 w-3.5 text-pink-400" />
-                <span>Priorities:</span>
-                <span className="text-indigo-400">00:00 - 10:12</span>
-              </div>
-
-              <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-[#D1D5DB]">
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6B7280]" />
-                  <span>Ensure clarity on messaging, target audience, and primary channels</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4B5563]" />
-                  <span className="h-2.5 w-4/5 rounded-full bg-[#2C2F3A]" />
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4B5563]" />
-                  <span className="h-2.5 w-3/5 rounded-full bg-[#2C2F3A]" />
-                </li>
-              </ul>
-            </div>
-
-            {/* Overlapping AskFred Prompt Card */}
-            <div className="relative -mt-6 mx-auto w-[96%] rounded-xl border border-[#323544] bg-[#1C1E26]/95 p-3.5 shadow-2xl backdrop-blur-md">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#262834]">
-                  <SlackIcon className="h-3.5 w-3.5" />
-                </span>
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#262834]">
-                  <GmailIcon className="h-3.5 w-3.5" />
-                </span>
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#262834]">
-                  <FirefliesLogo showWordmark={false} size={13} />
-                </span>
-              </div>
-
-              <div className="mt-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs text-[#E5E7EB]">
-                  <Plus className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                  <span>List out all the tasks for the new website.</span>
+          {/* Large Readable Meeting Summary / Task Preview Card */}
+          <div className="mx-auto my-auto w-full max-w-[490px] py-4">
+            <div className="relative">
+              {/* Main Meeting Summary Card */}
+              <div className="rounded-[18px] border border-white/[0.1] bg-[#17171C]/95 p-6 pb-16 shadow-[0_24px_70px_rgba(0,0,0,0.6)] sm:p-7 sm:pb-20">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-[17px] font-medium text-[#F4F4F6]">Marketing Sync</div>
+                    <div className="mt-1 text-[12.5px] text-[#8E8E9A]">Jan 15, 11:30 AM</div>
+                  </div>
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-[#9A9AA6]">
+                    Workspace Preview
+                  </span>
                 </div>
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#7C5CFF] text-white">
-                  <ArrowUp className="h-3.5 w-3.5" />
-                </span>
+
+                <div className="mt-6 flex items-center gap-2 text-[13.5px] font-medium">
+                  <Rocket className="h-4 w-4 text-rose-400" />
+                  <span className="text-[#E5E5EC]">Priorities:</span>
+                  <span className="font-mono text-[13px] text-[#8FA8FF]">00:00 - 10:12</span>
+                </div>
+
+                <ul className="mt-3.5 space-y-3 text-[13.5px] leading-relaxed text-[#C4C4CE]">
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7A7A88]" />
+                    <span>Ensure clarity on messaging, target audience, and primary channels</span>
+                  </li>
+                  {/* Subtle supporting progress bars matching reference */}
+                  <li className="flex items-center gap-2.5 pt-1">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#52525E]" />
+                    <span className="h-2.5 w-[76%] rounded-full bg-white/[0.08]" />
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#52525E]" />
+                    <span className="h-2.5 w-[56%] rounded-full bg-white/[0.08]" />
+                  </li>
+                </ul>
               </div>
-              <div className="mt-2 h-[1.5px] w-24 rounded-full bg-gradient-to-r from-emerald-400 via-violet-400 to-pink-400" />
+
+              {/* Overlapping Floating Assistant Composer Preview */}
+              <div className="relative z-10 -mt-10 mx-2 rounded-[16px] border border-white/[0.14] bg-[#1C1B24]/95 p-4 shadow-[0_18px_48px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:mx-3 sm:p-4.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] border border-white/10 bg-[#252430]">
+                      <SlackIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] border border-white/10 bg-[#252430]">
+                      <GmailIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] border border-white/10 bg-[#252430]">
+                      <FirefliesLogo showWordmark={false} size={15} />
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-[#7E7E8C]">Illustrative preview</span>
+                </div>
+
+                <div className="mt-3.5 flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-2 text-[13.5px] text-[#D8D8E2]">
+                    <Plus className="h-4 w-4 shrink-0 text-[#8E8E9A]" />
+                    <span className="truncate">List out all the tasks for the new website.</span>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#7C52F6] text-white shadow-md shadow-[#7C52F6]/35"
+                  >
+                    <ArrowUp className="h-4 w-4" />
+                  </span>
+                </div>
+                <div className="mt-3 h-0.5 w-1/2 rounded-full bg-gradient-to-r from-[#7C52F6]/70 via-pink-500/50 to-transparent" />
+              </div>
             </div>
           </div>
 
-          {/* Testimonial & G2 Review Area (download (1).png) */}
-          <div className="mt-10 w-full max-w-[390px] border-t border-[#1D1F28] pt-6">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold tracking-tight text-white">▲ Vercel</span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#E5E7EB]">
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#FF492C] text-[9px] font-bold text-white">
-                  G
-                </span>
-                4.8 / 5
-              </span>
+          {/* Bottom Truthful Capability Showcase (replaces fake Vercel/4.8 claims) */}
+          <div className="mx-auto mt-8 w-full max-w-[490px] border-t border-white/[0.08] pt-6">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E9A]">
+              Included in this workspace
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-[#D1D5DB]">
-              &ldquo;Fireflies keeps me 100% present in meetings without losing any of the
-              details.&rdquo;
-            </p>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#262834] text-xs font-semibold text-white">
-                SB
-              </div>
-              <div>
-                <div className="text-xs font-semibold text-white">Sarup Banskota</div>
-                <div className="text-[11px] text-[#6B7280]">Head of Growth</div>
-              </div>
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {CAPABILITY_HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-2 rounded-[10px] border border-white/[0.07] bg-white/[0.025] px-3 py-2 text-[12.5px] text-[#D4D4DE]"
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </div>
+              ))}
             </div>
-            <p className="mt-3 text-[10px] text-[#6B7280]">
-              Illustrative reference showcase layout for demonstration purposes.
-            </p>
           </div>
         </div>
       </div>
 
-      {/* Single Sign-On Demo Modal */}
+      {/* Honest Single Sign-On Dialog */}
       <Modal
         open={ssoOpen}
         onClose={() => setSsoOpen(false)}
         title="Single Sign-On (Local Demo)"
-        description="Enter any email address to create a local persisted demonstration session."
+        description="Enterprise SAML / OIDC SSO is not connected in this local demonstration workspace."
       >
-        <form onSubmit={handleSsoSubmit} className="space-y-4">
+        <form onSubmit={handleSsoDemoContinue} className="space-y-4 text-[13px]">
+          <div className="rounded-[10px] border border-amber-500/25 bg-amber-500/10 px-3.5 py-2.5 text-[12px] text-amber-200">
+            Live enterprise identity providers (Okta, Azure AD, OneLogin) are unavailable here. You
+            can optionally enter a demo email below to start a local simulated workspace session.
+          </div>
           <div>
-            <label htmlFor="sso-email" className="block text-xs font-medium text-[#D1D5DB]">
-              Work Email
+            <label htmlFor="sso-email-input" className="block text-[12px] font-medium text-[#D4D4DC]">
+              Work Email (Demo)
             </label>
             <input
-              id="sso-email"
+              id="sso-email-input"
               type="email"
               value={ssoEmail}
-              onChange={(e) => setSsoEmail(e.target.value)}
-              placeholder="name@company.com"
-              className="mt-1.5 w-full rounded-lg border border-[#2C2F3D] bg-[#181920] px-3.5 py-2.5 text-sm text-white placeholder-[#6B7280] focus:border-violet-500 focus:outline-none"
+              onChange={(e) => {
+                setSsoEmail(e.target.value);
+                if (ssoError) setSsoError(null);
+              }}
+              placeholder="alex.morgan@demo.fireflies.local"
+              className="mt-1.5 w-full rounded-[9px] border border-[#2A2A32] bg-[#0E0E11] px-3.5 py-2 text-white placeholder-[#6B6B76] focus:border-[#7045EA] focus:outline-none"
             />
-            {ssoError && <p className="mt-1.5 text-xs text-rose-400">{ssoError}</p>}
           </div>
+          {ssoError && (
+            <div role="alert" className="text-[12px] text-rose-300">
+              {ssoError}
+            </div>
+          )}
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setSsoOpen(false)}
-              className="rounded-lg border border-[#2C2F3D] px-4 py-2 text-xs font-medium text-[#D1D5DB] hover:bg-white/5"
+              className="rounded-[9px] border border-[#2A2A32] px-4 py-2 text-[12.5px] text-[#D4D4DC] hover:bg-white/[0.05]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#7C5CFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6B46FF]"
+              className="rounded-[9px] bg-[#7045EA] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#5F35D8]"
             >
-              Continue with Demo SSO →
+              Continue with Local Demo
             </button>
           </div>
         </form>
       </Modal>
 
-      {/* Terms / Privacy Info Modal */}
+      {/* Working Terms of Service / Privacy Policy Modals */}
       <Modal
         open={legalModal !== null}
         onClose={() => setLegalModal(null)}
-        title={legalModal === "terms" ? "Terms of Service (Demo Notice)" : "Privacy Policy (Demo Notice)"}
+        title={legalModal === "terms" ? "Terms of Service (Demo Workspace)" : "Privacy Policy (Demo Workspace)"}
       >
-        <p className="text-xs leading-relaxed text-[#9CA3AF]">
-          This application is a local full-stack demonstration reconstruction of Fireflies.ai using
-          synthetic data. No real third-party OAuth tokens or external voice recordings are
-          collected. Do not upload real confidential or sensitive recordings.
-        </p>
-        <div className="mt-5 flex justify-end">
-          <button
-            type="button"
-            onClick={() => setLegalModal(null)}
-            className="rounded-lg bg-[#7C5CFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6B46FF]"
-          >
-            Got it
-          </button>
+        <div className="space-y-3 text-[13px] leading-relaxed text-[#B8B8C4]">
+          {legalModal === "terms" ? (
+            <>
+              <p>
+                This application is an independent, full-stack Fireflies-inspired demonstration
+                workspace powered by FastAPI and local SQLite storage.
+              </p>
+              <p>
+                Authentication controls create a local demonstration session only. Do not upload
+                confidential or production recordings.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                Workspace transcripts, summaries, tasks, and preferences are stored locally in the
+                application&apos;s SQLite database. No external OAuth provider or third-party CRM is
+                accessed without explicit backend configuration.
+              </p>
+              <p>
+                AskFred conversational requests use the backend-configured AI provider solely to
+                answer your workspace queries.
+              </p>
+            </>
+          )}
+          <div className="flex justify-end pt-2">
+            <button
+              type="button"
+              onClick={() => setLegalModal(null)}
+              className="rounded-[9px] bg-[#7045EA] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#5F35D8]"
+            >
+              Close
+            </button>
+          </div>
         </div>
       </Modal>
     </div>

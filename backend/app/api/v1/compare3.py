@@ -12,6 +12,8 @@ from app.schemas.compare3 import (
     ChannelListOut,
     ChannelOut,
     ChannelUpdate,
+    DemoRequestCreate,
+    DemoRequestOut,
     EmailAssistantChatRequest,
     EmailAssistantChatResponse,
     VoiceAgentChatRequest,
@@ -23,12 +25,13 @@ from app.services.ai.provider import (
     AIProviderError,
     AIRateLimitError,
 )
-from app.services.compare3_service import ChannelService, Compare3AIService
+from app.services.compare3_service import ChannelService, Compare3AIService, DemoRequestService
 
 router = APIRouter(tags=["COMPARE3"])
 
 _channels = ChannelService()
 _ai = Compare3AIService()
+_demo_requests = DemoRequestService()
 
 
 def _get_provider(request: Request) -> AIProvider:
@@ -129,3 +132,9 @@ async def email_assistant_chat(
         raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=exc.message) from exc
     except AIProviderError as exc:
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=exc.message) from exc
+
+
+# --- Local Demo Requests ---
+@router.post("/demo-requests", response_model=DemoRequestOut, status_code=status.HTTP_201_CREATED)
+def submit_demo_request(payload: DemoRequestCreate, db: Session = Depends(get_db)) -> DemoRequestOut:
+    return _demo_requests.create_or_get(db, payload)

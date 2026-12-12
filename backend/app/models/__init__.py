@@ -3,6 +3,7 @@ from app.models.chat import ChatConversation, ChatMessage
 from app.models.dashboard_ext import (
     AISkill,
     Channel,
+    DemoRequest,
     MeetingChannel,
     Notification,
     SchedulerLink,
@@ -22,6 +23,7 @@ __all__ = [
     "Channel",
     "ChatConversation",
     "ChatMessage",
+    "DemoRequest",
     "ImportRecord",
     "Meeting",
     "MeetingChannel",

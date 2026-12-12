@@ -105,3 +105,18 @@ class EmailAssistantChatResponse(BaseModel):
     provider: str
     model: str
     source_meeting_title: str | None = None
+
+
+# --- Local Demo Requests ---
+class DemoRequestCreate(BaseModel):
+    email: str = Field(min_length=5, max_length=255)
+    source: str = Field(default="landing_modal", max_length=64)
+
+
+class DemoRequestOut(BaseModel):
+    id: str
+    email: str
+    source: str
+    already_recorded: bool
+    message: str
+    created_at: datetime

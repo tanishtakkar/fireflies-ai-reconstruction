@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import ConflictError, NotFoundError, ValidationDomainError
-from app.models.dashboard_ext import Channel, MeetingChannel, VoiceAgent
+from app.models.dashboard_ext import Channel, DemoRequest, MeetingChannel, VoiceAgent
 from app.models.meeting import Meeting, utc_now
 from app.models.summary import Summary
 from app.models.transcript import TranscriptSegment
@@ -20,6 +20,8 @@ from app.schemas.compare3 import (
     ChannelListOut,
     ChannelOut,
     ChannelUpdate,
+    DemoRequestCreate,
+    DemoRequestOut,
     EmailAssistantChatRequest,
     EmailAssistantChatResponse,
     VoiceAgentChatRequest,
@@ -35,6 +37,7 @@ from app.services.ai.provider import (
 )
 
 CHANNEL_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _\-]{0,79}$")
+WORK_EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 
 
 def _slugify_channel(name: str) -> str:
@@ -460,4 +463,43 @@ class Compare3AIService:
             provider=getattr(provider, "provider_name", "groq_responses"),
             model=provider.model_name,
             source_meeting_title=source_meeting_title,
+        )
+
+
+class DemoRequestService:
+    """Privacy-aware local SQLite persistence for Request Demo form submissions."""
+
+    def create_or_get(self, db: Session, payload: DemoRequestCreate) -> DemoRequestOut:
+        normalized = payload.email.strip().lower()
+        if not WORK_EMAIL_RE.match(normalized):
+            raise ValidationDomainError("Please enter a valid work email address.")
+
+        existing = db.scalar(select(DemoRequest).where(DemoRequest.email == normalized))
+        if existing is not None:
+            return DemoRequestOut(
+                id=existing.id,
+                email=existing.email,
+                source=existing.source,
+                already_recorded=True,
+                message=(
+                    "This email was already recorded in the local demonstration database. "
+                    "No external sales email or calendar booking was sent."
+                ),
+                created_at=existing.created_at,
+            )
+
+        row = DemoRequest(email=normalized, source=(payload.source or "landing_modal")[:64])
+        db.add(row)
+        db.commit()
+        db.refresh(row)
+        return DemoRequestOut(
+            id=row.id,
+            email=row.email,
+            source=row.source,
+            already_recorded=False,
+            message=(
+                "Demo request recorded in the local demonstration SQLite database. "
+                "No external sales email or calendar booking was sent."
+            ),
+            created_at=row.created_at,
         )

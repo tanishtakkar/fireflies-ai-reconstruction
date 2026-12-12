@@ -19,6 +19,9 @@ export type VoiceAgentDraftOut = components["schemas"]["VoiceAgentDraftOut"];
 export type EmailAssistantChatRequest = components["schemas"]["EmailAssistantChatRequest"];
 export type EmailAssistantChatResponse = components["schemas"]["EmailAssistantChatResponse"];
 
+export type DemoRequestCreate = components["schemas"]["DemoRequestCreate"];
+export type DemoRequestOut = components["schemas"]["DemoRequestOut"];
+
 export const compare3Keys = {
   channels: (q?: string) => ["channels", q ?? ""] as const,
 };
@@ -108,6 +111,17 @@ export function useEmailAssistantChat() {
   return useMutation({
     mutationFn: (payload: EmailAssistantChatRequest) =>
       apiRequest<EmailAssistantChatResponse>("/api/v1/email-assistant/chat", {
+        method: "POST",
+        body: payload,
+      }),
+  });
+}
+
+// --- Local Demo Requests ---
+export function useSubmitDemoRequest() {
+  return useMutation({
+    mutationFn: (payload: DemoRequestCreate) =>
+      apiRequest<DemoRequestOut>("/api/v1/demo-requests", {
         method: "POST",
         body: payload,
       }),

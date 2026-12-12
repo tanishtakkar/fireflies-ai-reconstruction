@@ -144,3 +144,13 @@ class MeetingChannel(Base):
         String(36), ForeignKey("channels.id", ondelete="CASCADE"), primary_key=True
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+
+class DemoRequest(Base):
+    __tablename__ = "demo_requests"
+    __table_args__ = (Index("ix_demo_requests_created_at", "created_at"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    email: Mapped[str] = mapped_column(String(255), nullable=False, unique=True, index=True)
+    source: Mapped[str] = mapped_column(String(64), nullable=False, default="landing_modal")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)

@@ -77,3 +77,22 @@ def test_ai_skills_preview_from_real_persisted_meetings(test_client: TestClient)
     assert body["results"][0]["meeting_id"] == m1
     assert body["results"][1]["meeting_id"] == m2
     assert body["generator"] in ("local-extractive-demo", "groq_responses", "openai_responses")
+
+
+def test_demo_request_validation_persistence_and_deduplication(test_client: TestClient) -> None:
+    client = test_client
+    bad = client.post("/api/v1/demo-requests", json={"email": "not-an-email"})
+    assert bad.status_code == 422
+
+    first = client.post("/api/v1/demo-requests", json={"email": "Alex.Lead@Acme.Demo"})
+    assert first.status_code == 201
+    b1 = first.json()
+    assert b1["email"] == "alex.lead@acme.demo"
+    assert b1["already_recorded"] is False
+    assert "local demonstration" in b1["message"].lower()
+
+    second = client.post("/api/v1/demo-requests", json={"email": "alex.lead@acme.demo"})
+    assert second.status_code == 201
+    b2 = second.json()
+    assert b2["already_recorded"] is True
+    assert b2["id"] == b1["id"]

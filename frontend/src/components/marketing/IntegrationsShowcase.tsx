@@ -1,226 +1,369 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useEffect, useState, type CSSProperties, type ComponentType } from "react";
 import Link from "next/link";
-import { Briefcase, FolderKanban, Users, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
+import {
+  AirtableIcon,
+  AsanaIcon,
+  AshbyIcon,
+  ClaudeIcon,
+  ClickUpIcon,
+  DiscordIcon,
+  DropboxIcon,
+  GmailIcon,
+  GoogleDocsIcon,
+  GoogleDriveIcon,
+  GoogleMeetIcon,
+  GreenhouseIcon,
+  HubSpotIcon,
+  JiraIcon,
+  LinearIcon,
+  MicrosoftTeamsIcon,
+  MicrosoftWordIcon,
+  MondayIcon,
+  NotionIcon,
+  OutlookIcon,
+  SalesforceIcon,
+  SkypeIcon,
+  SlackIcon,
+  TelegramIcon,
+  TodoistIcon,
+  VercelIcon,
+  WhatsAppIcon,
+  ZapierIcon,
+  ZoomIcon,
+} from "@/components/ui/BrandIcons";
 
-interface EcoIcon {
+interface IconComponentProps {
+  className?: string;
+}
+
+interface IntegrationCategory {
+  id: string;
+  title: string;
+  description: string;
+  logos: Array<{
+    name: string;
+    Icon: ComponentType<IconComponentProps>;
+  }>;
+}
+
+interface EcoTile {
+  id: string;
   name: string;
-  abbr: string;
-  accent: string;
+  Icon: ComponentType<IconComponentProps>;
   wide?: boolean;
 }
 
-const MARQUEE_ROW_1: EcoIcon[] = [
-  { name: "Monday", abbr: "Mo", accent: "bg-rose-500" },
-  { name: "MS Teams", abbr: "T", accent: "bg-indigo-500" },
-  { name: "Claude", abbr: "✦", accent: "bg-amber-500" },
-  { name: "Asana", abbr: "•••", accent: "bg-pink-500", wide: true },
-  { name: "Aircall", abbr: "Ac", accent: "bg-rose-400", wide: true },
-  { name: "Ashby", abbr: "A", accent: "bg-violet-600" },
-  { name: "Salesforce", abbr: "SF", accent: "bg-sky-500" },
-  { name: "Greenhouse", abbr: "g", accent: "bg-emerald-500" },
+const INTEGRATION_CATEGORIES: IntegrationCategory[] = [
+  {
+    id: "meetings",
+    title: "Meetings",
+    description:
+      "Notes from every call on Zoom, Google Meet, Microsoft Teams, and more.",
+    logos: [
+      { name: "Google Meet", Icon: GoogleMeetIcon },
+      { name: "Zoom", Icon: ZoomIcon },
+    ],
+  },
+  {
+    id: "email",
+    title: "Email",
+    description:
+      "Connect Gmail or Outlook. Fred sorts your inbox and drafts replies and follow-ups.",
+    logos: [
+      { name: "Gmail", Icon: GmailIcon },
+      { name: "Outlook", Icon: OutlookIcon },
+    ],
+  },
+  {
+    id: "collaboration",
+    title: "Collaboration",
+    description:
+      "Bring Fireflies context into the tools your team already uses, like Slack and Notion.",
+    logos: [
+      { name: "Slack", Icon: SlackIcon },
+      { name: "Notion", Icon: NotionIcon },
+    ],
+  },
+  {
+    id: "crm",
+    title: "CRM",
+    description:
+      "Sync sales calls and deal updates to HubSpot, Salesforce, and 25+ CRMs.",
+    logos: [
+      { name: "HubSpot", Icon: HubSpotIcon },
+      { name: "Salesforce", Icon: SalesforceIcon },
+    ],
+  },
+  {
+    id: "project-management",
+    title: "Project Management",
+    description:
+      "Turn action items into tasks in 15+ tools, including Jira, Asana, and Trello.",
+    logos: [
+      { name: "Jira", Icon: JiraIcon },
+      { name: "Asana", Icon: AsanaIcon },
+    ],
+  },
+  {
+    id: "ats",
+    title: "ATS",
+    description:
+      "Send interview notes and scorecards to Ashby, Greenhouse, and Gem, and more.",
+    logos: [
+      { name: "Greenhouse", Icon: GreenhouseIcon },
+      { name: "Ashby", Icon: AshbyIcon },
+    ],
+  },
 ];
 
-const MARQUEE_ROW_2: EcoIcon[] = [
-  { name: "Zapier", abbr: "Z", accent: "bg-orange-500" },
-  { name: "Notion", abbr: "N", accent: "bg-zinc-900" },
-  { name: "Linear", abbr: "Ln", accent: "bg-indigo-600" },
-  { name: "HubSpot", abbr: "HS", accent: "bg-orange-500", wide: true },
-  { name: "Vercel", abbr: "▲", accent: "bg-black" },
-  { name: "Jira", abbr: "Jr", accent: "bg-blue-500" },
-  { name: "Airtable", abbr: "At", accent: "bg-cyan-500" },
-  { name: "Todoist", abbr: "Td", accent: "bg-red-500" },
+const MARQUEE_ROW_1: EcoTile[] = [
+  { id: "asana", name: "Asana", Icon: AsanaIcon, wide: true },
+  { id: "clickup", name: "ClickUp", Icon: ClickUpIcon },
+  { id: "salesforce", name: "Salesforce", Icon: SalesforceIcon },
+  { id: "airtable", name: "Airtable", Icon: AirtableIcon },
+  { id: "greenhouse", name: "Greenhouse", Icon: GreenhouseIcon },
+  { id: "monday", name: "Monday", Icon: MondayIcon },
+  { id: "teams", name: "Microsoft Teams", Icon: MicrosoftTeamsIcon },
+  { id: "claude", name: "Claude", Icon: ClaudeIcon },
+  { id: "zoom", name: "Zoom", Icon: ZoomIcon, wide: true },
+  { id: "gmeet", name: "Google Meet", Icon: GoogleMeetIcon },
+  { id: "dropbox", name: "Dropbox", Icon: DropboxIcon },
+  { id: "ashby", name: "Ashby", Icon: AshbyIcon },
+  { id: "gdrive", name: "Google Drive", Icon: GoogleDriveIcon },
+  { id: "gmail", name: "Gmail", Icon: GmailIcon },
 ];
 
-const MARQUEE_ROW_3: EcoIcon[] = [
-  { name: "WhatsApp", abbr: "W", accent: "bg-emerald-500" },
-  { name: "Slack", abbr: "#", accent: "bg-fuchsia-600" },
-  { name: "ClickUp", abbr: "Cu", accent: "bg-violet-500" },
-  { name: "Skype", abbr: "S", accent: "bg-sky-500" },
-  { name: "Outlook", abbr: "O", accent: "bg-blue-600" },
-  { name: "Gmail", abbr: "M", accent: "bg-rose-500" },
-  { name: "OpenAI", abbr: "◎", accent: "bg-zinc-800" },
-  { name: "Google Docs", abbr: "≡", accent: "bg-blue-500" },
+const MARQUEE_ROW_2: EcoTile[] = [
+  { id: "jira", name: "Jira", Icon: JiraIcon },
+  { id: "hubspot", name: "HubSpot", Icon: HubSpotIcon },
+  { id: "todoist", name: "Todoist", Icon: TodoistIcon },
+  { id: "zapier", name: "Zapier", Icon: ZapierIcon, wide: true },
+  { id: "notion", name: "Notion", Icon: NotionIcon },
+  { id: "discord", name: "Discord", Icon: DiscordIcon },
+  { id: "linear", name: "Linear", Icon: LinearIcon, wide: true },
+  { id: "vercel", name: "Vercel", Icon: VercelIcon },
+  { id: "slack", name: "Slack", Icon: SlackIcon },
+  { id: "outlook", name: "Outlook", Icon: OutlookIcon },
+  { id: "asana2", name: "Asana", Icon: AsanaIcon },
+  { id: "gdrive2", name: "Google Drive", Icon: GoogleDriveIcon },
+  { id: "salesforce2", name: "Salesforce", Icon: SalesforceIcon },
+  { id: "airtable2", name: "Airtable", Icon: AirtableIcon },
 ];
+
+const MARQUEE_ROW_3: EcoTile[] = [
+  { id: "skype", name: "Skype", Icon: SkypeIcon },
+  { id: "word", name: "Microsoft Word", Icon: MicrosoftWordIcon, wide: true },
+  { id: "telegram", name: "Telegram", Icon: TelegramIcon },
+  { id: "slack3", name: "Slack", Icon: SlackIcon },
+  { id: "gdocs", name: "Google Docs", Icon: GoogleDocsIcon },
+  { id: "whatsapp", name: "WhatsApp", Icon: WhatsAppIcon },
+  { id: "notion3", name: "Notion", Icon: NotionIcon },
+  { id: "dropbox3", name: "Dropbox", Icon: DropboxIcon },
+  { id: "skype3", name: "Skype", Icon: SkypeIcon },
+  { id: "gmail3", name: "Gmail", Icon: GmailIcon, wide: true },
+  { id: "jira3", name: "Jira", Icon: JiraIcon },
+  { id: "teams3", name: "Microsoft Teams", Icon: MicrosoftTeamsIcon },
+  { id: "hubspot3", name: "HubSpot", Icon: HubSpotIcon },
+  { id: "zoom3", name: "Zoom", Icon: ZoomIcon },
+];
+
+function MarqueeTileList({ items, copyKey }: { items: EcoTile[]; copyKey: string }) {
+  return (
+    <div className="flex shrink-0 items-center gap-3 pr-3 sm:gap-3.5 sm:pr-3.5">
+      {items.map((item) => {
+        const Icon = item.Icon;
+        return (
+          <div
+            key={`${copyKey}-${item.id}`}
+            title={item.name}
+            data-provider={item.name}
+            className={`flex h-14 items-center justify-center rounded-[14px] border border-white/[0.14] bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-sm sm:h-[62px] ${
+              item.wide ? "w-[100px] sm:w-[116px]" : "w-14 sm:w-[64px]"
+            }`}
+          >
+            <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function MarqueeRow({
   items,
   direction,
   durationSec,
+  rowIndex,
 }: {
-  items: EcoIcon[];
-  direction: "left" | "right";
+  items: EcoTile[];
+  direction: "ltr" | "rtl";
   durationSec: number;
+  rowIndex: number;
 }) {
-  const doubled = [...items, ...items];
+  const trackStyle = {
+    "--marquee-duration": `${durationSec}s`,
+  } as CSSProperties;
+
   return (
-    <div className="overflow-hidden py-2">
+    <div className="overflow-hidden">
       <div
-        className={`flex w-max items-center gap-4 ${
-          direction === "left" ? "ff-marquee-left" : "ff-marquee-right"
+        data-testid={`marquee-track-${rowIndex}`}
+        data-direction={direction}
+        className={`flex w-max items-center ${
+          direction === "ltr" ? "ff-marquee-right" : "ff-marquee-left"
         }`}
-        style={{ animationDuration: `${durationSec}s` }}
+        style={trackStyle}
       >
-        {doubled.map((item, idx) => (
-          <div
-            key={`${item.name}-${idx}`}
-            title={item.name}
-            className={`flex h-16 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.08] px-4 shadow-sm backdrop-blur-md ${
-              item.wide ? "w-28 sm:w-32" : "w-16 sm:w-20"
-            }`}
-          >
-            <span
-              className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold text-white shadow ${item.accent}`}
-            >
-              {item.abbr}
-            </span>
-          </div>
-        ))}
+        <MarqueeTileList items={items} copyKey="a" />
+        <MarqueeTileList items={items} copyKey="b" />
       </div>
     </div>
   );
 }
 
 export function IntegrationsShowcase() {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [pageHidden, setPageHidden] = useState(false);
 
-  const handlePointerMove = (e: MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rx: Number((-y * 6).toFixed(2)),
-      ry: Number((x * 6).toFixed(2)),
-    });
-  };
+  useEffect(() => {
+    const handleVisibility = () => {
+      setPageHidden(document.hidden);
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, []);
 
   return (
     <>
       {/* 7. WORKS WITH THE TOOLS YOU ALREADY USE + ANIMATED INTEGRATION ECOSYSTEM */}
-      <section id="integrations" className="bg-black px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Works With The Tools You Already Use.
+      <section id="integrations" className="bg-[#050507] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1160px]">
+          {/* Centred Heading & Subtitle */}
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="text-[28px] font-medium leading-[1.18] tracking-[-0.025em] text-[#F3F3F5] sm:text-[34px] lg:text-[38px]">
+              Works With The Tools You Already Use
             </h2>
-            <p className="mt-3 text-sm text-white/60 sm:text-base">
-              Keep your CRM, project trackers, and hiring workflows updated automatically after
-              every conversation.
+            <p className="mt-3.5 text-[14.5px] leading-[1.55] text-[#9A9AA6]">
+              Fred connects with 240+ apps your team works in every day.
             </p>
           </div>
 
-          {/* 3-Column Tool Category Intro (matches reference above ecosystem panel) */}
-          <div className="mt-10 grid grid-cols-1 gap-6 text-left sm:grid-cols-3">
-            <div className="rounded-xl border border-white/[0.07] bg-[#0B0B0E] p-5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#C4B5FD]">
-                <Briefcase className="h-4 w-4" />
-                CRM Workflows
+          {/* 6 Unboxed Integration Categories — 3 Columns x 2 Rows */}
+          <div
+            data-testid="integration-category-grid"
+            className="mt-14 grid grid-cols-1 gap-x-12 gap-y-10 text-left sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {INTEGRATION_CATEGORIES.map((category) => (
+              <div key={category.id} data-testid="integration-category-item">
+                <div className="flex items-center gap-2.5">
+                  {category.logos.map((logo) => {
+                    const LogoIcon = logo.Icon;
+                    return (
+                      <span
+                        key={logo.name}
+                        title={logo.name}
+                        aria-label={logo.name}
+                        className="inline-flex h-5 w-5 items-center justify-center"
+                      >
+                        <LogoIcon className="h-5 w-5" />
+                      </span>
+                    );
+                  })}
+                </div>
+                <h3 className="mt-3 text-[14px] font-semibold tracking-[-0.01em] text-[#F3F3F5]">
+                  {category.title}
+                </h3>
+                <p className="mt-2 max-w-[310px] text-[13.5px] leading-[1.55] text-[#9A9AA6]">
+                  {category.description}
+                </p>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-white/75">
-                Sync sales calls and deal updates to HubSpot, Salesforce, and modern CRMs.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/[0.07] bg-[#0B0B0E] p-5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-sky-300">
-                <FolderKanban className="h-4 w-4" />
-                Project Management
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-white/75">
-                Turn action items into tasks across Jira, Asana, Linear, and Trello.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/[0.07] bg-[#0B0B0E] p-5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
-                <Users className="h-4 w-4" />
-                Recruiting &amp; ATS
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-white/75">
-                Send interview notes and structured scorecards to Ashby, Greenhouse, and more.
-              </p>
-            </div>
+            ))}
           </div>
 
-          {/* Wide Deep-Blue -> Purple -> Magenta Animated Integration Ecosystem Panel */}
+          {/* Wide Blue -> Indigo -> Purple Animated Integration Ecosystem Panel */}
           <div
-            onMouseMove={handlePointerMove}
-            onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-            className="relative mt-10 overflow-hidden rounded-[28px] border border-white/10 py-14 shadow-2xl sm:py-20"
+            data-testid="integration-ecosystem-panel"
+            data-marquee-paused={pageHidden ? "true" : "false"}
+            className="relative mt-14 flex min-h-[410px] items-center justify-center overflow-hidden rounded-[24px] px-4 py-12 sm:min-h-[465px] sm:py-16"
             style={{
               background:
-                "linear-gradient(180deg, #0E358F 0%, #1C2D7B 38%, #2E1B5E 72%, #1B0D2B 100%)",
+                "linear-gradient(180deg, #1743A8 0%, #243898 34%, #2F2068 70%, #220E36 100%)",
             }}
           >
-            {/* Atmospheric Ambient Glow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(50% 45% at 50% 50%, rgba(124, 92, 255, 0.25) 0%, rgba(14, 53, 143, 0) 75%)",
-              }}
-            />
-
-            {/* Continuous 3-Row Horizontal Marquee Icon Ecosystem */}
+            {/* Layer 2: Three Independently Moving Horizontal Icon Tracks */}
             <div
               aria-hidden="true"
               data-testid="integration-marquee-rows"
-              className="pointer-events-none relative select-none space-y-2 opacity-90"
+              className="pointer-events-none absolute inset-0 z-[1] flex flex-col justify-center gap-3.5 select-none sm:gap-4"
             >
-              <MarqueeRow items={MARQUEE_ROW_1} direction="left" durationSec={36} />
-              <MarqueeRow items={MARQUEE_ROW_2} direction="right" durationSec={44} />
-              <MarqueeRow items={MARQUEE_ROW_3} direction="left" durationSec={40} />
+              <MarqueeRow items={MARQUEE_ROW_1} direction="ltr" durationSec={28} rowIndex={1} />
+              <MarqueeRow items={MARQUEE_ROW_2} direction="rtl" durationSec={34} rowIndex={2} />
+              <MarqueeRow items={MARQUEE_ROW_3} direction="ltr" durationSec={30} rowIndex={3} />
             </div>
 
-            {/* Central Frosted-Glass Marketing Sync Card with Subtle Cursor Tilt */}
-            <div className="relative z-10 mx-auto -mt-[230px] max-w-[440px] px-4 sm:-mt-[256px]">
-              <div
-                data-testid="ecosystem-glass-card"
-                className="rounded-2xl border border-white/25 bg-[#2A3970]/65 p-6 text-white shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-transform duration-200 ease-out sm:p-7"
-                style={{
-                  transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                }}
-              >
-                <div className="text-lg font-semibold tracking-tight text-white">
-                  Marketing Sync
-                </div>
-                <div className="mt-0.5 text-xs text-white/75">Dec 12, 11:00</div>
+            {/* Layer 3: Subtle Ambient Depth & Edge Vignette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-[2]"
+              style={{
+                background:
+                  "radial-gradient(56% 52% at 50% 50%, rgba(124, 92, 255, 0.22) 0%, rgba(16, 12, 40, 0.08) 65%, rgba(12, 8, 28, 0.28) 100%)",
+              }}
+            />
 
-                <div className="mt-5 text-xs font-semibold tracking-wide text-white/90">
-                  Priorities
-                </div>
-                <ul className="mt-3 space-y-3 text-[13px] leading-relaxed text-white/90">
-                  <li className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                    <span>Q4 Campaigns: Finalize the key campaigns and creative direction.</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                    <span>Ad Creatives: Team will work on new variations based on the data.</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                    <span>Launch Timeline: All teams to share their timelines and dependencies.</span>
-                  </li>
-                </ul>
+            {/* Layer 4: Stationary Translucent Marketing Sync Frosted-Glass Card */}
+            <div
+              data-testid="ecosystem-glass-card"
+              className="relative z-10 w-full max-w-[410px] rounded-[18px] border border-white/[0.22] bg-gradient-to-b from-[#667ECA]/30 via-[#4B4E8E]/34 to-[#362254]/40 px-6 py-7 text-white shadow-[0_24px_70px_rgba(6,4,20,0.42),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl sm:px-8 sm:py-8"
+            >
+              <div className="text-[17px] font-semibold tracking-[-0.015em] text-white">
+                Marketing Sync
+              </div>
+              <div className="mt-1 text-[12px] text-white/65">Dec 12, 11:00</div>
 
-                {/* Restrained loading/progress bars matching reference */}
-                <div className="mt-5 space-y-2.5 opacity-45">
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
-                    <div className="h-2.5 w-4/5 rounded-full bg-white/30" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
-                    <div className="h-2.5 w-3/5 rounded-full bg-white/25" />
-                  </div>
+              <div className="mt-6 text-[12.5px] font-medium text-white/90">Priorities</div>
+              <ul className="mt-3 space-y-3 text-[12.5px] leading-[1.55] text-white/85">
+                <li className="flex gap-2.5">
+                  <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-white/80" />
+                  <span>
+                    <strong className="font-medium text-white">Q4 Campaigns:</strong> Finalize the
+                    key campaigns and creative direction.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-white/80" />
+                  <span>
+                    <strong className="font-medium text-white">Ad Creatives:</strong> Team will
+                    work on new variations based on the data.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-white/80" />
+                  <span>
+                    <strong className="font-medium text-white">Launch Timeline:</strong> All teams
+                    to share their timelines and dependencies.
+                  </span>
+                </li>
+              </ul>
+
+              {/* Two Subtle Skeleton / Progress Bars */}
+              <div className="mt-4 space-y-3 opacity-50">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-white/70" />
+                  <div className="h-2 w-[82%] rounded-full bg-white/25" />
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-white/70" />
+                  <div className="h-2 w-[48%] rounded-full bg-white/20" />
                 </div>
               </div>
             </div>
           </div>
 
           <p className="mt-4 text-center text-[11px] text-white/40">
-            Illustrative marketing ecosystem preview — configure local demo connectors in{" "}
+            Illustrative compatible-tools showcase — manage local demo connectors in{" "}
             <Link href="/product/integrations" className="underline hover:text-white/70">
               Fireflies Integrations
             </Link>

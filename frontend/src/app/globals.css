@@ -243,13 +243,18 @@ textarea:focus-visible {
 }
 
 .ff-marquee-left {
-  animation: ffMarqueeLeft 36s linear infinite;
+  animation: ffMarqueeLeft var(--marquee-duration, 34s) linear infinite;
   will-change: transform;
 }
 
 .ff-marquee-right {
-  animation: ffMarqueeRight 42s linear infinite;
+  animation: ffMarqueeRight var(--marquee-duration, 30s) linear infinite;
   will-change: transform;
+}
+
+[data-marquee-paused="true"] .ff-marquee-left,
+[data-marquee-paused="true"] .ff-marquee-right {
+  animation-play-state: paused;
 }
 
 @keyframes ffImpactFlash {

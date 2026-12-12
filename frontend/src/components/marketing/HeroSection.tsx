@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GmailIcon, ZoomIcon } from "@/components/ui/BrandIcons";
 import { FredMascot } from "./FredMascot";
+import { GlassShatterOverlay } from "./GlassShatterOverlay";
 
 interface HeroSectionProps {
   onRequestDemo: () => void;
@@ -212,6 +213,9 @@ export function HeroSection({ onRequestDemo }: HeroSectionProps) {
               className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
               aria-hidden="true"
             />
+
+            {/* Cinematic Glass Shatter Reveal Overlay */}
+            <GlassShatterOverlay />
 
             {/* Floating Integration Tiles Arc + Centered Fred Mascot */}
             <div className="relative mx-auto flex min-h-[250px] max-w-[720px] items-end justify-center sm:min-h-[320px] lg:min-h-[360px]">

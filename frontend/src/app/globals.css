@@ -252,6 +252,55 @@ textarea:focus-visible {
   will-change: transform;
 }
 
+@keyframes ffImpactFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.7);
+  }
+}
+
+@keyframes ffImpactRipple {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+
+@keyframes ffCrackDraw {
+  from {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 0;
+  }
+}
+
+.ff-impact-flash {
+  animation: ffImpactFlash 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ff-impact-ripple {
+  animation: ffImpactRipple 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ff-crack-line {
+  animation: ffCrackDraw 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ff-marquee-left,
   .ff-marquee-right {

@@ -8,19 +8,19 @@ import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 const FOOTER_COLUMNS = {
   Product: [
     { label: "Features", href: "/#integrations" },
-    { label: "Notetaker", href: "/meetings" },
+    { label: "AI Notetaker", href: "/product/ai-notetaker" },
     { label: "Fireflies Talk", href: "/product/talk" },
     { label: "Fireflies Clips", href: "/product/clips" },
+    { label: "Fireflies FLY", href: "/product/fly" },
     { label: "Personal Assistant", href: "/product/personal-assistant" },
-    { label: "Daily Brief", href: "/daily-brief" },
     { label: "Email Assistant", href: "/product/email-assistant" },
-    { label: "Live Assist", href: "/meeting-prep" },
-    { label: "Voice Agents", href: "/voice-agents" },
+    { label: "Live Assist", href: "/product/live-assist" },
+    { label: "Voice Agents", href: "/product/voice-agents" },
     { label: "Slack Assistant", href: "/product/slack-assistant" },
     { label: "Scheduler", href: "/product/scheduler" },
-    { label: "AI Skills Store", href: "/ai-skills" },
-    { label: "API", href: "/settings?tab=mcp" },
-    { label: "Pricing", href: "/plan" },
+    { label: "FredBots & AI Skills", href: "/product/fredbots" },
+    { label: "AskFred AI", href: "/product/askfred" },
+    { label: "Pricing", href: "/solutions/sales#pricing" },
     { label: "Security", href: "/#security" },
   ],
   "Use Cases": [
@@ -29,20 +29,20 @@ const FOOTER_COLUMNS = {
     { label: "Recruiting", href: "/product/personal-assistant#teams" },
     { label: "Product & User Research", href: "/solutions/marketing#analytics" },
     { label: "Collaboration", href: "/product/slack-assistant" },
-    { label: "Engineering", href: "/ai-skills" },
+    { label: "Engineering", href: "/product/fredbots#engineering" },
     { label: "Venture Capital", href: "/solutions/sales#roles" },
     { label: "Healthcare", href: "/#security" },
-    { label: "Podcasting", href: "/meetings" },
+    { label: "Podcasting", href: "/product/ai-notetaker#use-cases" },
     { label: "Real Estate", href: "/product/scheduler" },
   ],
   Integrations: [
-    { label: "All integrations", href: "/integrations" },
-    { label: "Video conferencing", href: "/integrations?category=Video+Conferencing" },
-    { label: "Audio recording", href: "/meetings/import" },
-    { label: "CRM", href: "/integrations?category=CRM" },
-    { label: "Dialers", href: "/integrations?category=Dialers" },
-    { label: "Collaboration", href: "/integrations?category=Collaboration" },
-    { label: "Storage", href: "/integrations?category=Storage" },
+    { label: "All integrations", href: "/product/integrations" },
+    { label: "Video conferencing", href: "/product/integrations?category=Video+Conferencing" },
+    { label: "Audio recording", href: "/product/integrations?category=Audio+Recording" },
+    { label: "CRM", href: "/product/integrations?category=CRM" },
+    { label: "Dialers", href: "/product/integrations?category=Dialers" },
+    { label: "Collaboration", href: "/product/integrations?category=Collaboration" },
+    { label: "Storage", href: "/product/integrations?category=Storage" },
   ],
   Company: [
     { label: "About", href: "/#security" },
@@ -167,17 +167,17 @@ export function MarketingFooter() {
                 </div>
                 <ul className="mt-4 space-y-2 text-xs">
                   <li>
-                    <Link href="/product/talk" className="hover:text-white">
+                    <Link href="/product/desktop-app" className="hover:text-white">
                       Desktop App (Preview)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/product/talk" className="hover:text-white">
-                      Mobile Web
+                    <Link href="/product/mobile" className="hover:text-white">
+                      Mobile (Preview)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/product/clips" className="hover:text-white">
+                    <Link href="/product/chrome-extension" className="hover:text-white">
                       Chrome Extension (Preview)
                     </Link>
                   </li>

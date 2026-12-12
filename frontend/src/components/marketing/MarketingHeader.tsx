@@ -70,10 +70,10 @@ const PRODUCT_COLUMNS: ProductColumn[] = [
   {
     heading: "CAPTURE",
     items: [
-      { label: "AI Notetaker", href: "/meetings", icon: <NotebookPen className="h-4 w-4" /> },
+      { label: "AI Notetaker", href: "/product/ai-notetaker", icon: <NotebookPen className="h-4 w-4" /> },
       { label: "Fireflies Talk", href: "/product/talk", icon: <Radio className="h-4 w-4" /> },
       { label: "Fireflies Clips", href: "/product/clips", icon: <Film className="h-4 w-4" /> },
-      { label: "Fireflies FLY", href: "/meetings/import", icon: <AudioLines className="h-4 w-4" />, badge: "Preview" },
+      { label: "Fireflies FLY", href: "/product/fly", icon: <AudioLines className="h-4 w-4" />, badge: "Preview" },
     ],
   },
   {
@@ -82,25 +82,25 @@ const PRODUCT_COLUMNS: ProductColumn[] = [
       { label: "Personal Assistant", href: "/product/personal-assistant", icon: <Zap className="h-4 w-4" /> },
       { label: "Email Assistant", href: "/product/email-assistant", icon: <Mail className="h-4 w-4" /> },
       { label: "Slack Assistant", href: "/product/slack-assistant", icon: <SlackIcon className="h-4 w-4" /> },
-      { label: "Live Assist", href: "/meeting-prep", icon: <MessageSquare className="h-4 w-4" /> },
+      { label: "Live Assist", href: "/product/live-assist", icon: <MessageSquare className="h-4 w-4" /> },
     ],
   },
   {
     heading: "AUTOMATION",
     items: [
-      { label: "FredBots", href: "/ai-skills", icon: <Sparkles className="h-4 w-4" /> },
-      { label: "AskFred", href: "/dashboard", icon: <Bot className="h-4 w-4" /> },
-      { label: "Voice Agents", href: "/voice-agents", icon: <Headphones className="h-4 w-4" /> },
+      { label: "FredBots", href: "/product/fredbots", icon: <Sparkles className="h-4 w-4" /> },
+      { label: "AskFred", href: "/product/askfred", icon: <Bot className="h-4 w-4" /> },
+      { label: "Voice Agents", href: "/product/voice-agents", icon: <Headphones className="h-4 w-4" /> },
       { label: "Scheduler", href: "/product/scheduler", icon: <CalendarClock className="h-4 w-4" /> },
-      { label: "Integrations", href: "/integrations", icon: <Plug className="h-4 w-4" /> },
+      { label: "Integrations", href: "/product/integrations", icon: <Plug className="h-4 w-4" /> },
     ],
   },
   {
     heading: "PLATFORMS",
     items: [
-      { label: "Desktop App", href: "/product/talk", icon: <Monitor className="h-4 w-4" />, badge: "Preview" },
-      { label: "Mobile", href: "/product/talk", icon: <Smartphone className="h-4 w-4" />, badge: "Preview" },
-      { label: "Chrome Extension", href: "/product/clips", icon: <Chrome className="h-4 w-4" />, badge: "Preview" },
+      { label: "Desktop App", href: "/product/desktop-app", icon: <Monitor className="h-4 w-4" />, badge: "Preview" },
+      { label: "Mobile", href: "/product/mobile", icon: <Smartphone className="h-4 w-4" />, badge: "Preview" },
+      { label: "Chrome Extension", href: "/product/chrome-extension", icon: <Chrome className="h-4 w-4" />, badge: "Preview" },
     ],
   },
 ];
@@ -113,12 +113,12 @@ const SOLUTIONS_COLUMNS: MenuItem[][] = [
     { label: "Finance", href: "/solutions/sales#pricing", icon: <DollarSign className="h-4 w-4" /> },
   ],
   [
-    { label: "Podcasting", href: "/meetings", icon: <Mic className="h-4 w-4" /> },
+    { label: "Podcasting", href: "/product/ai-notetaker#use-cases", icon: <Mic className="h-4 w-4" /> },
     { label: "Recruiting", href: "/product/personal-assistant#teams", icon: <Users className="h-4 w-4" /> },
     { label: "Product & User-Research", href: "/solutions/marketing#analytics", icon: <SearchCheck className="h-4 w-4" /> },
   ],
   [
-    { label: "Engineering", href: "/ai-skills", icon: <Code2 className="h-4 w-4" /> },
+    { label: "Engineering", href: "/product/fredbots#engineering", icon: <Code2 className="h-4 w-4" /> },
     { label: "Healthcare", href: "/#security", icon: <HeartPulse className="h-4 w-4" /> },
     { label: "Real Estate", href: "/product/scheduler", icon: <Home className="h-4 w-4" /> },
   ],
@@ -126,20 +126,20 @@ const SOLUTIONS_COLUMNS: MenuItem[][] = [
 
 const INTEGRATION_COLUMNS: MenuItem[][] = [
   [
-    { label: "Video Conferencing", href: "/integrations/zoom", icon: <Video className="h-4 w-4" /> },
-    { label: "Calendar", href: "/integrations/google-calendar", icon: <Calendar className="h-4 w-4" /> },
-    { label: "Collaboration", href: "/integrations/slack", icon: <Handshake className="h-4 w-4" /> },
-    { label: "CRM", href: "/integrations/hubspot", icon: <UserCheck className="h-4 w-4" /> },
+    { label: "Video Conferencing", href: "/product/integrations?category=Video+Conferencing", icon: <Video className="h-4 w-4" /> },
+    { label: "Calendar", href: "/product/integrations?category=Calendar", icon: <Calendar className="h-4 w-4" /> },
+    { label: "Collaboration", href: "/product/integrations?category=Collaboration", icon: <Handshake className="h-4 w-4" /> },
+    { label: "CRM", href: "/product/integrations?category=CRM", icon: <UserCheck className="h-4 w-4" /> },
   ],
   [
-    { label: "Storage", href: "/integrations", icon: <HardDrive className="h-4 w-4" /> },
-    { label: "Dialers", href: "/integrations", icon: <Phone className="h-4 w-4" /> },
-    { label: "Audio Recording", href: "/meetings/import", icon: <AudioLines className="h-4 w-4" /> },
+    { label: "Storage", href: "/product/integrations?category=Storage", icon: <HardDrive className="h-4 w-4" /> },
+    { label: "Dialers", href: "/product/integrations?category=Dialers", icon: <Phone className="h-4 w-4" /> },
+    { label: "Audio Recording", href: "/product/integrations?category=Audio+Recording", icon: <AudioLines className="h-4 w-4" /> },
   ],
   [
-    { label: "Project Management", href: "/integrations/linear", icon: <FolderKanban className="h-4 w-4" /> },
-    { label: "Notes", href: "/integrations/notion", icon: <LayoutList className="h-4 w-4" /> },
-    { label: "Zapier and API", href: "/settings", icon: <Workflow className="h-4 w-4" /> },
+    { label: "Project Management", href: "/product/integrations?category=Project+Management", icon: <FolderKanban className="h-4 w-4" /> },
+    { label: "Notes", href: "/product/integrations?category=Notes", icon: <LayoutList className="h-4 w-4" /> },
+    { label: "Zapier and API", href: "/product/integrations?category=Zapier+and+API", icon: <Workflow className="h-4 w-4" /> },
   ],
 ];
 
@@ -323,7 +323,7 @@ export function MarketingHeader({
               Enterprise
             </Link>
             <Link
-              href="/plan"
+              href="/solutions/sales#pricing"
               onMouseEnter={() => scheduleClose()}
               onClick={closeAll}
               className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"

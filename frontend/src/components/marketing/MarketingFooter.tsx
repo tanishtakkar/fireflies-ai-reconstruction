@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MessageSquare } from "lucide-react";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
+import { PublicSupportWidget } from "./PublicSupportWidget";
 
 const FOOTER_COLUMNS = {
   Product: [
@@ -64,7 +64,6 @@ const LANGUAGES = ["English", "Español", "Deutsch", "Français", "Português (B
 
 export function MarketingFooter() {
   const [selectedLang, setSelectedLang] = useState("English");
-  const [chatTipOpen, setChatTipOpen] = useState(false);
 
   return (
     <>
@@ -253,40 +252,8 @@ export function MarketingFooter() {
         </div>
       </footer>
 
-      {/* Floating Bottom-Right Purple Help / AskFred Widget */}
-      <div className="fixed bottom-5 right-5 z-40">
-        {chatTipOpen && (
-          <div className="mb-3 w-72 rounded-2xl border border-white/15 bg-[#121216] p-4 text-left text-white shadow-2xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#C4B5FD]">AskFred Assistant</span>
-              <button
-                type="button"
-                onClick={() => setChatTipOpen(false)}
-                className="text-xs text-white/50 hover:text-white"
-              >
-                Close
-              </button>
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-white/75">
-              Sign in to the free local demo workspace to chat with AskFred (powered by Groq AI) across your meetings and tasks.
-            </p>
-            <Link
-              href="/dashboard"
-              className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-[#7045EA] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5E35D4]"
-            >
-              Launch AskFred Workspace
-            </Link>
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={() => setChatTipOpen((v) => !v)}
-          aria-label="Open AskFred assistant help"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#7045EA] text-white shadow-xl shadow-violet-900/50 transition-transform hover:scale-105 hover:bg-[#5E35D4]"
-        >
-          <MessageSquare className="h-5 w-5" />
-        </button>
-      </div>
+      {/* Full Fireflies-Style Public Support Chat Widget */}
+      <PublicSupportWidget />
     </>
   );
 }

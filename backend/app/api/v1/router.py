@@ -9,6 +9,7 @@ from app.api.v1 import (
     health,
     imports,
     meetings,
+    public_support,
     search,
     settings,
     summaries,
@@ -23,6 +24,7 @@ api_v1_router = APIRouter(prefix="/api/v1")
 api_v1_router.include_router(health.router)
 api_v1_router.include_router(auth.router)
 api_v1_router.include_router(compare3.public_router)
+api_v1_router.include_router(public_support.router)
 
 # Protected workspace routes — centralized server-side auth, CSRF, RBAC, and workspace scope
 protected_deps = [Depends(require_authenticated)]

@@ -135,6 +135,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/support/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Support Status */
+        get: operations["public_support_status_api_v1_public_support_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/support/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public Support Chat */
+        post: operations["public_support_chat_api_v1_public_support_chat_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/meetings": {
         parameters: {
             query?: never;
@@ -1824,6 +1858,34 @@ export interface components {
                 [key: string]: string | number | boolean | null;
             };
         };
+        /** PublicSupportChatRequest */
+        PublicSupportChatRequest: {
+            /** Message */
+            message: string;
+            /** History */
+            history?: components["schemas"]["PublicSupportHistoryItem"][];
+            /** Locale */
+            locale?: string | null;
+        };
+        /** PublicSupportHistoryItem */
+        PublicSupportHistoryItem: {
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /** Content */
+            content: string;
+        };
+        /** PublicSupportStatusOut */
+        PublicSupportStatusOut: {
+            /** Operational */
+            operational: boolean;
+            /** Provider */
+            provider: string;
+            /** Model */
+            model: string;
+        };
         /** ReadinessResponse */
         ReadinessResponse: {
             /**
@@ -2691,6 +2753,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DemoRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_support_status_api_v1_public_support_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSupportStatusOut"];
+                };
+            };
+        };
+    };
+    public_support_chat_api_v1_public_support_chat_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicSupportChatRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

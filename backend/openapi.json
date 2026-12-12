@@ -222,6 +222,66 @@
         }
       }
     },
+    "/api/v1/public/support/status": {
+      "get": {
+        "tags": [
+          "Public Support Chat"
+        ],
+        "summary": "Public Support Status",
+        "operationId": "public_support_status_api_v1_public_support_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicSupportStatusOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/public/support/chat": {
+      "post": {
+        "tags": [
+          "Public Support Chat"
+        ],
+        "summary": "Public Support Chat",
+        "operationId": "public_support_chat_api_v1_public_support_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicSupportChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/meetings": {
       "get": {
         "tags": [
@@ -6060,6 +6120,88 @@
           "arguments"
         ],
         "title": "ProposedActionOut"
+      },
+      "PublicSupportChatRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/PublicSupportHistoryItem"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "History"
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "PublicSupportChatRequest"
+      },
+      "PublicSupportHistoryItem": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "PublicSupportHistoryItem"
+      },
+      "PublicSupportStatusOut": {
+        "properties": {
+          "operational": {
+            "type": "boolean",
+            "title": "Operational"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operational",
+          "provider",
+          "model"
+        ],
+        "title": "PublicSupportStatusOut"
       },
       "ReadinessResponse": {
         "properties": {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,10 +12,23 @@ import {
   MessageSquare,
   Search,
   Sparkles,
+  Users,
+  Video,
 } from "lucide-react";
+import { ZoomIcon } from "@/components/ui/BrandIcons";
 import { CapabilityTrustStrip } from "@/components/marketing/primitives/MarketingPrimitives";
 
-const REMEMBER_TABS = [
+interface RememberItem {
+  id: string;
+  title: string;
+  desc: string;
+  cardTitle: string;
+  cardTime: string;
+  sectionLabel: string;
+  bullets: { lead: string; rest: string }[];
+}
+
+const REMEMBER_TABS: RememberItem[] = [
   {
     id: "notetaker",
     title: "AI Notetaker",
@@ -24,43 +37,63 @@ const REMEMBER_TABS = [
     cardTime: "Nov 1, 11:00",
     sectionLabel: "Priorities",
     bullets: [
-      "Q4 Campaigns: Finalize the key campaigns and creative direction.",
-      "Ad Creatives: Team will work on new variations based on the data.",
-      "Launch Timeline: All teams to share their timelines and dependencies.",
+      { lead: "Q4 Campaigns:", rest: "Finalize the key campaigns and creative direction." },
+      { lead: "Ad Creatives:", rest: "Team will work on new variations based on the data." },
     ],
   },
   {
     id: "email",
     title: "Email Assistant",
     desc: "Fred catches you up on email, drafts replies, sorts your inbox, and tracks follow-ups.",
-    cardTitle: "Inbox Follow-Up · Acme Corp",
-    cardTime: "Auto-Drafted · Just now",
-    sectionLabel: "Suggested Reply",
+    cardTitle: "Inbox Recap",
+    cardTime: "Today, 09:30",
+    sectionLabel: "Drafted Follow-Ups",
     bullets: [
-      "Attached the Q3 rollout timeline and security summary from today's call.",
-      "Confirmed next Thursday for IT review and HubSpot CRM sync setup.",
-      "Ready for your review before sending.",
+      { lead: "Acme Kickoff:", rest: "Attached Q3 timeline and security architecture overview." },
+      { lead: "Design Sync:", rest: "Confirmed Thursday review for updated landing page assets." },
     ],
   },
   {
     id: "slack",
     title: "Slack Assistant",
-    desc: "Fred summarizes busy channels, posts meeting recaps, and answers team questions in Slack.",
-    cardTitle: "#product-launch · Thread Digest",
-    cardTime: "Posted by @fireflies.ai",
+    desc: "Tag Fred in Slack. He answers, catches people up, and suggests next steps.",
+    cardTitle: "#product-launch",
+    cardTime: "Thread Summary · 2m ago",
     sectionLabel: "Key Decisions",
     bullets: [
-      "Hero visual refresh signed off for desktop and mobile viewports.",
-      "Playwright regression checks green across all core workspace flows.",
-      "Next step: Publish changelog note to #announcements.",
+      { lead: "Release Scope:", rest: "Hero showcase and onboarding checklist approved for launch." },
+      { lead: "Next Steps:", rest: "Share changelog recap and verify mobile responsive layout." },
+    ],
+  },
+  {
+    id: "talk",
+    title: "Fireflies Talk",
+    desc: "Fred turns your voice into clean text anywhere you work, with free unlimited dictation.",
+    cardTitle: "Voice Dictation",
+    cardTime: "Clean Text · Ready",
+    sectionLabel: "Captured Note",
+    bullets: [
+      { lead: "Client Update:", rest: "Sharing the revised Q4 priorities ahead of tomorrow's call." },
+      { lead: "Action Items:", rest: "Assign launch timeline review to Sarah and Marcus." },
     ],
   },
 ];
 
 export function FredHomepageSections() {
   const [activeRemember, setActiveRemember] = useState(REMEMBER_TABS[0]!.id);
+  const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0 });
   const selectedRemember =
     REMEMBER_TABS.find((t) => t.id === activeRemember) ?? REMEMBER_TABS[0]!;
+
+  const handleStagePointer = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setCardTilt({
+      rx: Number((-y * 3).toFixed(2)),
+      ry: Number((x * 3).toFixed(2)),
+    });
+  };
 
   return (
     <>
@@ -80,67 +113,140 @@ export function FredHomepageSections() {
         </div>
       </section>
 
-      {/* 3. FRED REMEMBERS. NEVER RE-EXPLAIN. */}
-      <section className="bg-[#08080A] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="max-w-xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      {/* 3. FRED REMEMBERS. NEVER RE-EXPLAIN. (Matched to Original Reference) */}
+      <section
+        id="fred-remembers"
+        className="bg-[#0A0A0D] px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1160px]">
+          {/* Single-line desktop heading + restrained 2-line intro */}
+          <div>
+            <h2 className="text-[28px] font-medium leading-[1.18] tracking-[-0.025em] text-[#F3F3F5] sm:text-[34px] lg:text-[38px]">
               Fred Remembers. Never Re-Explain.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/65 sm:text-base">
+            <p className="mt-4 max-w-[330px] text-[14.5px] leading-[1.55] text-[#9A9AA6]">
               Fred keeps the context from every meeting, so you never have to repeat yourself.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-[#0E0E12] p-6 lg:grid-cols-12 lg:p-10">
-            {/* Left Interactive 3-Item Selector */}
-            <div className="space-y-3 lg:col-span-5">
-              {REMEMBER_TABS.map((tab) => {
-                const active = tab.id === activeRemember;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveRemember(tab.id)}
-                    className={`w-full rounded-xl border p-4 text-left transition-colors ${
-                      active
-                        ? "border-[#7045EA]/60 bg-[#7045EA]/12"
-                        : "border-white/[0.06] bg-transparent hover:border-white/15 hover:bg-white/[0.02]"
-                    }`}
-                  >
-                    <h3 className="text-sm font-semibold text-white">{tab.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-white/60">{tab.desc}</p>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Purple-Lit Frosted Card */}
-            <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-[#23338C] via-[#2B1B68] to-[#130C28] p-6 shadow-2xl sm:p-8">
-                <div className="rounded-xl border border-white/15 bg-[#121122]/85 p-5 backdrop-blur-md">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        {selectedRemember.cardTitle}
+          {/* One Integrated Dark Charcoal Rounded Showcase Container */}
+          <div className="mt-12 rounded-[24px] border border-white/[0.06] bg-[#0D0D10] p-6 sm:p-10 lg:px-14 lg:py-14">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[340px_1fr] lg:gap-14">
+              {/* Left: 4 Unboxed Vertical Text Feature Items */}
+              <div
+                role="tablist"
+                aria-label="Fred capabilities"
+                className="flex flex-col space-y-8"
+              >
+                {REMEMBER_TABS.map((tab) => {
+                  const active = tab.id === activeRemember;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveRemember(tab.id)}
+                      onMouseEnter={() => setActiveRemember(tab.id)}
+                      onFocus={() => setActiveRemember(tab.id)}
+                      className="group w-full text-left transition-opacity duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#7045EA]/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0D0D10]"
+                    >
+                      <h3
+                        className={`text-[14.5px] font-medium tracking-[-0.01em] transition-colors ${
+                          active ? "text-white" : "text-white/75 group-hover:text-white"
+                        }`}
+                      >
+                        {tab.title}
+                      </h3>
+                      <p
+                        className={`mt-2 text-[13.5px] leading-[1.55] transition-colors ${
+                          active ? "text-[#A8A8B6]" : "text-[#767682] group-hover:text-[#9A9AA8]"
+                        }`}
+                      >
+                        {tab.desc}
                       </p>
-                      <p className="text-[11px] text-white/50">{selectedRemember.cardTime}</p>
-                    </div>
-                    <span className="rounded-md bg-[#7045EA]/25 px-2 py-0.5 text-[10px] font-semibold text-[#C4B5FD]">
-                      Fred Context
-                    </span>
-                  </div>
-                  <p className="mt-4 text-xs font-semibold text-[#C4B5FD]">
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Right: Large Blue-to-Purple Product Showcase with Top-Right Icons & Central Card */}
+              <div
+                onMouseMove={handleStagePointer}
+                onMouseLeave={() => setCardTilt({ rx: 0, ry: 0 })}
+                data-testid="fred-remembers-stage"
+                className="relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-[20px] px-5 py-16 sm:min-h-[460px] sm:px-10 lg:min-h-[490px]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, #1E39A0 0%, #2B3B9D 26%, #34216B 62%, #1D0B31 86%, #140522 100%)",
+                }}
+              >
+                {/* Subtle Top-Right Decorative Provider Tiles */}
+                <div
+                  aria-hidden="true"
+                  data-testid="fred-remembers-provider-icons"
+                  className="absolute right-5 top-5 flex items-center gap-2"
+                >
+                  <span
+                    title="Video Conferencing"
+                    className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-white/15 bg-white/[0.12] backdrop-blur-md transition-transform duration-200 hover:scale-105"
+                  >
+                    <Video className="h-4 w-4 text-amber-300" />
+                  </span>
+                  <span
+                    title="Zoom"
+                    className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-white/15 bg-white/[0.12] backdrop-blur-md transition-transform duration-200 hover:scale-105"
+                  >
+                    <ZoomIcon className="h-4 w-4" />
+                  </span>
+                  <span
+                    title="Teams"
+                    className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-white/15 bg-white/[0.12] backdrop-blur-md transition-transform duration-200 hover:scale-105"
+                  >
+                    <Users className="h-4 w-4 text-indigo-200" />
+                  </span>
+                </div>
+
+                {/* Central Translucent Dark Purple Meeting Summary Card */}
+                <div
+                  data-testid="fred-remembers-card"
+                  className="w-full max-w-[430px] rounded-[16px] border border-white/[0.12] bg-[#1A133A]/72 p-6 text-left shadow-[0_20px_60px_rgba(0,0,0,0.38)] backdrop-blur-md transition-transform duration-200 ease-out sm:p-7"
+                  style={{
+                    transform: `perspective(900px) rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg)`,
+                  }}
+                >
+                  <p className="text-[15.5px] font-medium tracking-[-0.01em] text-white">
+                    {selectedRemember.cardTitle}
+                  </p>
+                  <p className="mt-1 text-[12px] text-white/55">{selectedRemember.cardTime}</p>
+
+                  <p className="mt-6 text-[12.5px] font-medium text-white/90">
                     {selectedRemember.sectionLabel}
                   </p>
-                  <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-white/80">
+
+                  <ul className="mt-3 space-y-3 text-[13px] leading-[1.55] text-white/70">
                     {selectedRemember.bullets.map((b) => (
-                      <li key={b} className="flex gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A78BFA]" />
-                        <span>{b}</span>
+                      <li key={b.lead} className="flex gap-2.5">
+                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/75" />
+                        <span>
+                          <strong className="font-medium text-white/95">{b.lead}</strong> {b.rest}
+                        </span>
                       </li>
                     ))}
                   </ul>
+
+                  {/* Subtle 2-Line Skeleton / Progress Rows beneath bullets */}
+                  <div
+                    data-testid="fred-remembers-skeleton"
+                    className="mt-3.5 flex items-start gap-2.5"
+                    aria-hidden="true"
+                  >
+                    <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/40" />
+                    <div className="flex-1 space-y-2 pt-0.5">
+                      <div className="ff-auth-shimmer h-2.5 w-[88%] rounded-full bg-white/[0.16]" />
+                      <div className="ff-auth-shimmer h-2.5 w-[42%] rounded-full bg-white/[0.13]" />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

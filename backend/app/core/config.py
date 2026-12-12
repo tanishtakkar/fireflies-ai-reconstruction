@@ -43,6 +43,23 @@ class Settings(BaseSettings):
     openai_max_tool_iterations: int = 5
     chat_rate_limit_per_minute: int = 30
 
+    # Authentication, Session, CSRF, & Abuse Controls
+    auth_mode: str = "demo"  # "demo" | "production"
+    session_cookie_name: str = "ff_session"
+    csrf_cookie_name: str = "ff_csrf"
+    session_ttl_seconds: int = 86400        # 24 hours
+    session_idle_timeout_seconds: int = 14400  # 4 hours
+    cookie_secure: bool = False             # Set True in HTTPS production
+    auth_rate_limit_per_minute: int = 30
+    demo_request_rate_limit_per_minute: int = 15
+    default_workspace_id: str = "demo-workspace"
+
+    @field_validator("auth_mode")
+    @classmethod
+    def normalize_auth_mode(cls, v: str) -> str:
+        normalized = v.strip().lower()
+        return normalized if normalized in ("demo", "production") else "demo"
+
     @field_validator("ai_provider")
     @classmethod
     def normalize_ai_provider(cls, v: str) -> str:

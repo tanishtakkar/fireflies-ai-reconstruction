@@ -8,6 +8,7 @@ import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import { AppleIcon, GoogleIcon, MicrosoftIcon } from "@/components/ui/BrandIcons";
 import { Modal } from "@/components/ui/Modal";
 import { useWorkspaceState, type DemoAuthProvider } from "@/lib/workspace-store";
+import { authApi } from "@/lib/api-client";
 import { AuthProductShowcase } from "./AuthProductShowcase";
 
 interface AuthScreenProps {
@@ -28,20 +29,39 @@ export function AuthScreen({ mode }: AuthScreenProps) {
   const [ssoError, setSsoError] = useState<string | null>(null);
   const [signingInProvider, setSigningInProvider] = useState<DemoAuthProvider | null>(null);
 
-  const completeSignIn = (provider: DemoAuthProvider, email?: string) => {
+  const completeSignIn = async (provider: DemoAuthProvider, email?: string) => {
     setSigningInProvider(provider);
     const updated = signInDemo(provider, email);
+    try {
+      await authApi.demoLogin({
+        email: email ?? updated.session?.userEmail ?? "alex.morgan@demo.fireflies.local",
+        display_name: updated.session?.userName ?? "Alex Morgan",
+        provider,
+      });
+    } catch {
+      setSigningInProvider(null);
+      return;
+    }
+
+    const params =
+      typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const nextParam = params?.get("next");
+    const safeNext =
+      nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") && !nextParam.startsWith("/admin")
+        ? nextParam
+        : null;
+
     if (mode === "signup" && updated.onboardingCompleted) {
       updateState((prev) => ({
         ...prev,
         onboardingStep: 1,
         onboardingCompleted: false,
       }));
-      router.push("/onboarding");
+      router.push(safeNext ?? "/onboarding");
       return;
     }
     const destination =
-      mode === "login" && updated.onboardingCompleted ? "/dashboard" : "/onboarding";
+      safeNext ?? (mode === "login" && updated.onboardingCompleted ? "/dashboard" : "/onboarding");
     router.push(destination);
   };
 

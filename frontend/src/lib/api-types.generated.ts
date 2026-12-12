@@ -38,6 +38,103 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/demo-login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Demo Login
+         * @description Issue a server-controlled HttpOnly demo session (member role only; disabled in production mode).
+         */
+        post: operations["demo_login_api_v1_auth_demo_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Session
+         * @description Verify current HttpOnly session cookie and return authenticated principal metadata.
+         */
+        get: operations["get_session_api_v1_auth_session_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Logout
+         * @description Revoke active server-side session and clear HttpOnly/CSRF cookies.
+         */
+        post: operations["logout_api_v1_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Audit Logs
+         * @description Admin-only security audit log viewer (401 unauthenticated, 403 for non-admin roles).
+         */
+        get: operations["list_audit_logs_api_v1_admin_audit_logs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/demo-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Demo Request */
+        post: operations["submit_demo_request_api_v1_demo_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/meetings": {
         parameters: {
             query?: never;
@@ -708,23 +805,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/demo-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Submit Demo Request */
-        post: operations["submit_demo_request_api_v1_demo_requests_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -988,6 +1068,37 @@ export interface components {
             platforms: components["schemas"]["PlatformCountOut"][];
             /** Top Speakers */
             top_speakers: components["schemas"]["SpeakerMetricOverviewOut"][];
+        };
+        /** AuditLogEntryOut */
+        AuditLogEntryOut: {
+            /** Id */
+            id: string;
+            /** Event Type */
+            event_type: string;
+            /** Actor Email */
+            actor_email: string;
+            /** Actor Role */
+            actor_role: string;
+            /** Request Id */
+            request_id: string;
+            /** Resource Type */
+            resource_type: string;
+            /** Resource Id */
+            resource_id: string;
+            /** Outcome */
+            outcome: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** AuditLogListOut */
+        AuditLogListOut: {
+            /** Items */
+            items: components["schemas"]["AuditLogEntryOut"][];
+            /** Total */
+            total: number;
         };
         /** Body_import_transcript_api_v1_import_transcript_post */
         Body_import_transcript_api_v1_import_transcript_post: {
@@ -1268,6 +1379,27 @@ export interface components {
             key_decisions: string[];
             /** Top Topics */
             top_topics: string[];
+        };
+        /**
+         * DemoLoginRequest
+         * @description Demo sign-in request — ignores any client-supplied role or admin flags.
+         */
+        DemoLoginRequest: {
+            /**
+             * Email
+             * @default alex.morgan@demo.fireflies.local
+             */
+            email: string;
+            /**
+             * Display Name
+             * @default Alex Morgan
+             */
+            display_name: string;
+            /**
+             * Provider
+             * @default demo
+             */
+            provider: string;
         };
         /** DemoRequestCreate */
         DemoRequestCreate: {
@@ -1851,6 +1983,28 @@ export interface components {
             /** End Ms */
             end_ms?: number | null;
         };
+        /** SessionPrincipalOut */
+        SessionPrincipalOut: {
+            /**
+             * Authenticated
+             * @default true
+             */
+            authenticated: boolean;
+            /** Session Id */
+            session_id: string;
+            /** User Email */
+            user_email: string;
+            /** Display Name */
+            display_name: string;
+            /** Role */
+            role: string;
+            /** Workspace Id */
+            workspace_id: string;
+            /** Auth Mode */
+            auth_mode: string;
+            /** Csrf Token */
+            csrf_token: string;
+        };
         /** SpeakerMetricOverviewOut */
         SpeakerMetricOverviewOut: {
             /** Speaker Label */
@@ -2411,6 +2565,141 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    demo_login_api_v1_auth_demo_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoLoginRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionPrincipalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_session_api_v1_auth_session_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionPrincipalOut"];
+                };
+            };
+        };
+    };
+    logout_api_v1_auth_logout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_audit_logs_api_v1_admin_audit_logs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditLogListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_demo_request_api_v1_demo_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoRequestCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -4535,39 +4824,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EmailAssistantChatResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    submit_demo_request_api_v1_demo_requests_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DemoRequestCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DemoRequestOut"];
                 };
             };
             /** @description Validation Error */

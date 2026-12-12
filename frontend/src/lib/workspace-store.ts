@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { authApi } from "./api-client";
 import {
   normalizeOnboardingRewards,
   type OnboardingRewardsMap,
@@ -211,6 +212,7 @@ export function useWorkspaceState() {
   );
 
   const signOutDemo = useCallback(() => {
+    void authApi.logout().catch(() => {});
     setState((prev) =>
       workspaceStore.save({
         ...prev,

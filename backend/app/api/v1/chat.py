@@ -1,15 +1,19 @@
 """Thin FastAPI router for AskFred Conversational AI (REST + SSE streaming)."""
 from __future__ import annotations
 
+import hashlib
 import json
 from typing import Any
 
-from fastapi import APIRouter, Depends, Request, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.responses import StreamingResponse
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
+from app.core.security import Principal, record_security_event, require_authenticated
 from app.models.chat import ChatConversation, ChatMessage
+from app.models.security import ConsumedActionProposal, utcnow
 from app.schemas.chat import (
     AIStatusOut,
     ChatConversationCreate,
@@ -177,15 +181,58 @@ async def stream_conversation_message(
 def confirm_proposed_action(
     conversation_id: str,
     payload: ConfirmActionRequest,
+    request: Request,
+    principal: Principal = Depends(require_authenticated),
     db: Session = Depends(get_db),
     svc: ConversationService = Depends(get_chat_service),
 ) -> ConfirmActionResponse:
+    # Single-use replay guard: prevent duplicate execution of the same proposal
+    raw_key = payload.proposal_id.strip() if getattr(payload, "proposal_id", "") else ""
+    if not raw_key:
+        canonical = json.dumps(
+            {"c": conversation_id, "a": payload.action_type, "args": dict(payload.arguments)},
+            sort_keys=True,
+        )
+        raw_key = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:48]
+
+    existing = db.scalar(
+        select(ConsumedActionProposal).where(ConsumedActionProposal.proposal_id == raw_key)
+    )
+    if existing is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This proposed action has already been confirmed and executed.",
+        )
+
     res: dict[str, Any] = svc.confirm_action(
         db,
         conversation_id=conversation_id,
         action_type=payload.action_type,
         arguments=dict(payload.arguments),
     )
+
+    db.add(
+        ConsumedActionProposal(
+            proposal_id=raw_key,
+            action_type=payload.action_type,
+            actor_email=principal.user_email,
+            created_at=utcnow(),
+        )
+    )
+    db.commit()
+
+    record_security_event(
+        db,
+        event_type="ai_write_confirmed",
+        outcome="success",
+        actor_email=principal.user_email,
+        actor_role=principal.role,
+        request=request,
+        resource_type="ai_action",
+        resource_id=raw_key,
+        details={"action_type": payload.action_type, "conversation_id": conversation_id},
+    )
+
     return ConfirmActionResponse(
         executed=bool(res["executed"]),
         action_type=str(res["action_type"]),

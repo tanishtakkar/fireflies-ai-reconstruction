@@ -20,7 +20,15 @@ import type {
 } from "./types";
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "http://127.0.0.1:8000";
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
+
+export function getCsrfCookie(): string | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("ff_csrf="));
+  return match ? decodeURIComponent(match.split("=").slice(1).join("=")) : null;
+}
 
 export class ApiClientError extends Error {
   readonly status: number;
@@ -64,8 +72,17 @@ export async function apiRequest<TResponse>(
     mergedHeaders.set("Idempotency-Key", idempotencyKey);
   }
 
+  const method = (rest.method ?? "GET").toUpperCase();
+  if (!["GET", "HEAD", "OPTIONS"].includes(method) && !mergedHeaders.has("X-CSRF-Token")) {
+    const csrf = getCsrfCookie();
+    if (csrf) {
+      mergedHeaders.set("X-CSRF-Token", csrf);
+    }
+  }
+
   const response = await fetch(url, {
     ...rest,
+    credentials: "include",
     headers: mergedHeaders,
     body:
       body === undefined
@@ -110,6 +127,30 @@ function buildQuery(params: Record<string, string | number | undefined | null>):
   const qs = sp.toString();
   return qs ? `?${qs}` : "";
 }
+
+export interface SessionPrincipal {
+  authenticated: boolean;
+  session_id: string;
+  user_email: string;
+  display_name: string;
+  role: string;
+  workspace_id: string;
+  auth_mode: string;
+  csrf_token: string;
+}
+
+export const authApi = {
+  demoLogin: (payload: { email?: string; display_name?: string; provider?: string }) =>
+    apiRequest<SessionPrincipal>("/api/v1/auth/demo-login", {
+      method: "POST",
+      body: payload,
+    }),
+  getSession: () => apiRequest<SessionPrincipal>("/api/v1/auth/session"),
+  logout: () =>
+    apiRequest<void>("/api/v1/auth/logout", {
+      method: "POST",
+    }),
+};
 
 export const systemApi = {
   getHealth: () => apiRequest<HealthResponse>("/api/v1/health"),
@@ -231,7 +272,7 @@ export const importsApi = {
 export const exportsApi = {
   async download(meetingId: string, format: "md" | "txt" | "vtt" | "json"): Promise<{ filename: string }> {
     const url = `${API_BASE_URL}/api/v1/meetings/${encodeURIComponent(meetingId)}/export?format=${format}`;
-    const response = await fetch(url);
+    const response = await fetch(url, { credentials: "include" });
     if (!response.ok) {
       const requestId = response.headers.get("X-Request-ID");
       let parsed: ErrorEnvelope | null = null;

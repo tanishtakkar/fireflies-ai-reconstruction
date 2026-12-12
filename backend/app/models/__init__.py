@@ -12,6 +12,7 @@ from app.models.dashboard_ext import (
 )
 from app.models.media_import import ImportRecord, MeetingMedia
 from app.models.meeting import Meeting, MeetingParticipant, MeetingTopic, Participant, Topic
+from app.models.security import AuthSession, ConsumedActionProposal, SecurityAuditLog
 from app.models.settings import WorkspaceSettings
 from app.models.summary import Summary, SummarySection
 from app.models.task import ActionItem
@@ -20,9 +21,11 @@ from app.models.transcript import TranscriptSegment
 __all__ = [
     "AISkill",
     "ActionItem",
+    "AuthSession",
     "Channel",
     "ChatConversation",
     "ChatMessage",
+    "ConsumedActionProposal",
     "DemoRequest",
     "ImportRecord",
     "Meeting",
@@ -33,6 +36,7 @@ __all__ = [
     "Notification",
     "Participant",
     "SchedulerLink",
+    "SecurityAuditLog",
     "Summary",
     "SummarySection",
     "TeamMember",

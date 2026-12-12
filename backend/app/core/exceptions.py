@@ -108,20 +108,26 @@ def register_exception_handlers(app: FastAPI) -> None:
     def handle_http_exception(_request: Request, exc: StarletteHTTPException) -> JSONResponse:
         code_map = {
             400: "BAD_REQUEST",
+            401: "UNAUTHORIZED",
+            403: "FORBIDDEN",
             404: "NOT_FOUND",
             405: "METHOD_NOT_ALLOWED",
             409: "CONFLICT",
             413: "PAYLOAD_TOO_LARGE",
             415: "UNSUPPORTED_FORMAT",
+            429: "RATE_LIMITED",
             503: "SERVICE_UNAVAILABLE",
         }
+        headers = {"X-Request-ID": request_id_ctx.get()}
+        if exc.headers:
+            headers.update(exc.headers)
         return JSONResponse(
             status_code=exc.status_code,
             content=build_error_envelope(
                 code=code_map.get(exc.status_code, "HTTP_ERROR"),
                 message=str(exc.detail),
             ),
-            headers={"X-Request-ID": request_id_ctx.get()},
+            headers=headers,
         )
 
     @app.exception_handler(Exception)

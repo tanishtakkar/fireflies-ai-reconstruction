@@ -5,6 +5,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response,
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
+from app.core.config import Settings, get_settings
+from app.core.security import get_client_ip, rate_limiter
 from app.schemas.compare3 import (
     AISkillPreviewRequest,
     AISkillPreviewResponse,
@@ -28,6 +30,7 @@ from app.services.ai.provider import (
 from app.services.compare3_service import ChannelService, Compare3AIService, DemoRequestService
 
 router = APIRouter(tags=["COMPARE3"])
+public_router = APIRouter(tags=["Public Lead Capture"])
 
 _channels = ChannelService()
 _ai = Compare3AIService()
@@ -134,7 +137,17 @@ async def email_assistant_chat(
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=exc.message) from exc
 
 
-# --- Local Demo Requests ---
-@router.post("/demo-requests", response_model=DemoRequestOut, status_code=status.HTTP_201_CREATED)
-def submit_demo_request(payload: DemoRequestCreate, db: Session = Depends(get_db)) -> DemoRequestOut:
+# --- Local Demo Requests (Public, Rate-Limited) ---
+@public_router.post("/demo-requests", response_model=DemoRequestOut, status_code=status.HTTP_201_CREATED)
+def submit_demo_request(
+    payload: DemoRequestCreate,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> DemoRequestOut:
+    cfg: Settings = getattr(request.app.state, "settings", None) or get_settings()
+    rate_limiter.check(
+        f"demo-requests:{get_client_ip(request)}",
+        cfg.demo_request_rate_limit_per_minute,
+        60,
+    )
     return _demo_requests.create_or_get(db, payload)

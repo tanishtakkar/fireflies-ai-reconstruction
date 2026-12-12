@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { API_BASE_URL, apiRequest } from "@/lib/api-client";
+import { API_BASE_URL, apiRequest, getCsrfCookie } from "@/lib/api-client";
 import type { components } from "@/lib/api-types.generated";
 
 export type AIStatusOut = components["schemas"]["AIStatusOut"];
@@ -158,13 +158,16 @@ export async function streamAskFredMessage(params: {
   signal: AbortSignal;
   handlers: StreamHandlers;
 }): Promise<void> {
+  const csrf = getCsrfCookie();
   const res = await fetch(
     `${API_BASE_URL}/api/v1/chat/conversations/${params.conversationId}/messages/stream`,
     {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
         Accept: "text/event-stream",
+        ...(csrf ? { "X-CSRF-Token": csrf } : {}),
       },
       body: JSON.stringify({
         content: params.content,

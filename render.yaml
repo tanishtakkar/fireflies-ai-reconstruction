@@ -1,0 +1,28 @@
+# Render Blueprint — Single-Instance FastAPI + Persistent SQLite Volume
+# IMPORTANT: Do NOT scale numInstances > 1 while using SQLite.
+services:
+  - type: web
+    name: fireflies-reconstruction-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /api/v1/health
+    disk:
+      name: fireflies-sqlite-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATABASE_URL
+        value: sqlite:////data/fireflies.db
+      - key: MEDIA_STORAGE_DIR
+        value: /data/media
+      - key: SEED_ON_STARTUP
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false # Set to your deployed Vercel frontend URL, e.g. https://your-app.vercel.app

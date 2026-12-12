@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    chat,
     dashboard_ext,
     exports,
     health,
@@ -24,3 +25,4 @@ api_v1_router.include_router(imports.router)
 api_v1_router.include_router(exports.router)
 api_v1_router.include_router(settings.router)
 api_v1_router.include_router(dashboard_ext.router)
+api_v1_router.include_router(chat.router)

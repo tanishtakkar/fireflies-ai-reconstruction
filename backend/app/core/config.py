@@ -26,6 +26,19 @@ class Settings(BaseSettings):
     max_media_upload_bytes: int = 50 * 1024 * 1024      # 50 MB
     media_storage_dir: str = "./data/media"
 
+    # AskFred Conversational AI (OpenAI Responses API — Backend-only!)
+    openai_api_key: str = ""
+    openai_model: str = "gpt-4.1-mini"
+    openai_timeout_seconds: float = 45.0
+    openai_max_output_tokens: int = 1200
+    openai_max_history_messages: int = 20
+    openai_max_tool_iterations: int = 5
+    chat_rate_limit_per_minute: int = 30
+
+    @property
+    def ai_configured(self) -> bool:
+        return bool(self.openai_api_key.strip())
+
     @field_validator("log_level")
     @classmethod
     def normalize_log_level(cls, v: str) -> str:

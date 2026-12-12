@@ -12,6 +12,8 @@ from app.core.database import build_session_factory, init_sqlite_database
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
 from app.middleware.request_context import RequestContextMiddleware
+from app.services.ai.conversation_service import ConversationService
+from app.services.ai.openai_provider import OpenAIResponsesProvider
 
 
 def create_app(settings_override: Settings | None = None) -> FastAPI:
@@ -39,6 +41,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     application.state.settings = cfg
     application.state.engine = engine
     application.state.session_factory = session_factory
+    application.state.chat_service = ConversationService(cfg, OpenAIResponsesProvider(cfg))
 
     application.add_middleware(
         CORSMiddleware,

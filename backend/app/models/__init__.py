@@ -1,4 +1,5 @@
-"""SQLAlchemy 2.0 ORM declarative models (12 core tables + 5 Phase 7 dashboard tables)."""
+"""SQLAlchemy 2.0 ORM declarative models (12 core + 5 dashboard + 2 chat tables)."""
+from app.models.chat import ChatConversation, ChatMessage
 from app.models.dashboard_ext import (
     AISkill,
     Notification,
@@ -16,6 +17,8 @@ from app.models.transcript import TranscriptSegment
 __all__ = [
     "AISkill",
     "ActionItem",
+    "ChatConversation",
+    "ChatMessage",
     "ImportRecord",
     "Meeting",
     "MeetingMedia",

@@ -17,6 +17,7 @@ export type ConfirmActionResponse = components["schemas"]["ConfirmActionResponse
 export const chatKeys = {
   status: ["chat-status"] as const,
   conversations: ["chat-conversations"] as const,
+  conversationSearch: (q: string) => ["chat-conversations-search", q] as const,
   conversation: (id: string) => ["chat-conversation", id] as const,
 };
 
@@ -32,6 +33,18 @@ export function useChatConversations() {
   return useQuery({
     queryKey: chatKeys.conversations,
     queryFn: () => apiRequest<ChatConversationListOut>("/api/v1/chat/conversations"),
+  });
+}
+
+export function useSearchChatConversations(query: string, enabled = true) {
+  const trimmed = query.trim();
+  return useQuery({
+    queryKey: chatKeys.conversationSearch(trimmed),
+    queryFn: () => {
+      const qs = trimmed ? `?q=${encodeURIComponent(trimmed)}` : "";
+      return apiRequest<ChatConversationListOut>(`/api/v1/chat/conversations${qs}`);
+    },
+    enabled,
   });
 }
 
@@ -139,6 +152,9 @@ export interface StreamHandlers {
 export async function streamAskFredMessage(params: {
   conversationId: string;
   content: string;
+  skillId?: string | null;
+  contextMeetingIds?: string[];
+  memoryEnabled?: boolean;
   signal: AbortSignal;
   handlers: StreamHandlers;
 }): Promise<void> {
@@ -150,7 +166,12 @@ export async function streamAskFredMessage(params: {
         "Content-Type": "application/json",
         Accept: "text/event-stream",
       },
-      body: JSON.stringify({ content: params.content }),
+      body: JSON.stringify({
+        content: params.content,
+        skill_id: params.skillId ?? null,
+        context_meeting_ids: params.contextMeetingIds ?? [],
+        memory_enabled: params.memoryEnabled ?? true,
+      }),
       signal: params.signal,
     },
   );

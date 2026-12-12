@@ -2,6 +2,8 @@
 from app.models.chat import ChatConversation, ChatMessage
 from app.models.dashboard_ext import (
     AISkill,
+    Channel,
+    MeetingChannel,
     Notification,
     SchedulerLink,
     TeamMember,
@@ -17,10 +19,12 @@ from app.models.transcript import TranscriptSegment
 __all__ = [
     "AISkill",
     "ActionItem",
+    "Channel",
     "ChatConversation",
     "ChatMessage",
     "ImportRecord",
     "Meeting",
+    "MeetingChannel",
     "MeetingMedia",
     "MeetingParticipant",
     "MeetingTopic",

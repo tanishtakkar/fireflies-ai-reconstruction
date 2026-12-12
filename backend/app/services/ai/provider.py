@@ -16,13 +16,22 @@ class AIProviderError(Exception):
 
 
 class AINotConfiguredError(AIProviderError):
-    def __init__(self, message: str = "AskFred AI service is not configured. Set OPENAI_API_KEY in backend/.env.") -> None:
+    def __init__(
+        self,
+        message: str = "AskFred AI service is not configured. Set GROQ_API_KEY (or OPENAI_API_KEY) in backend/.env.",
+    ) -> None:
         super().__init__(message, code="AI_NOT_CONFIGURED", status_code=503)
 
 
 class AIRateLimitError(AIProviderError):
-    def __init__(self, message: str = "AI provider rate limit or quota exceeded. Please try again shortly.") -> None:
+    def __init__(
+        self,
+        message: str = "AI provider rate limit or quota exceeded. Please try again shortly.",
+        *,
+        retry_after_seconds: float | None = None,
+    ) -> None:
         super().__init__(message, code="AI_RATE_LIMITED", status_code=429)
+        self.retry_after_seconds = retry_after_seconds
 
 
 @dataclass(slots=True)

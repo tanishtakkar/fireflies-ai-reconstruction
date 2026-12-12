@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -18,7 +18,6 @@ import {
   RotateCcw,
   Search,
   Settings,
-  Shield,
   Sparkles,
   Trash2,
   UserPlus,
@@ -48,7 +47,7 @@ type TeamSection = "team_recording" | "team_compliance" | "rules" | "teammates";
 
 export default function WorkspaceSettingsPage() {
   const router = useRouter();
-  const { state, updateState } = useWorkspace();
+  const { state, updateState, completeOnboardingReward } = useWorkspace();
   const backendSettings = useBackendSettings();
   const updateBackend = useUpdateBackendSettings();
 
@@ -60,6 +59,26 @@ export default function WorkspaceSettingsPage() {
   const [scope, setScope] = useState<SettingsScope>("personal");
   const [personalSection, setPersonalSection] = useState<PersonalSection>("recording");
   const [teamSection, setTeamSection] = useState<TeamSection>("team_recording");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const qScope = params.get("scope");
+    const qSection = params.get("section");
+    if (qScope === "team") {
+      setScope("team");
+      if (
+        qSection === "teammates" ||
+        qSection === "rules" ||
+        qSection === "team_compliance" ||
+        qSection === "team_recording"
+      ) {
+        setTeamSection(qSection);
+      }
+    } else if (qScope === "personal") {
+      setScope("personal");
+    }
+  }, []);
   const [searchQuery, setSearchQuery] = useState("");
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -71,10 +90,26 @@ export default function WorkspaceSettingsPage() {
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"member" | "admin" | "viewer">("member");
   const [newKbName, setNewKbName] = useState("");
-  const [knowledgeBases, setKnowledgeBases] = useState<string[]>(["Sales", "Engineering Docs"]);
 
   const serverData = backendSettings.data;
-  const rawPrefs = (serverData?.meeting_prefs ?? {}) as Record<string, string | boolean | number | null | undefined>;
+  const rawPrefs = (serverData?.meeting_prefs ?? {}) as Record<
+    string,
+    string | boolean | number | null | undefined
+  >;
+  const knowledgeBases: string[] = (() => {
+    const raw = rawPrefs.knowledgeBasesJson;
+    if (typeof raw === "string") {
+      try {
+        const parsed = JSON.parse(raw) as unknown;
+        if (Array.isArray(parsed)) {
+          return parsed.filter((v): v is string => typeof v === "string");
+        }
+      } catch {
+        // Fallback to default demo collections
+      }
+    }
+    return ["Sales", "Engineering Docs"];
+  })();
 
   const effectivePrefs: MeetingPreferences = {
     unlimitedFreeTranscripts:
@@ -127,6 +162,12 @@ export default function WorkspaceSettingsPage() {
         expected_version: serverData.version,
         meeting_prefs: merged,
       });
+      if (typeof patch.meetingLanguage === "string" && patch.meetingLanguage.trim()) {
+        completeOnboardingReward("set_language", {
+          status: "completed",
+          detail: `Language preference saved: ${patch.meetingLanguage}`,
+        });
+      }
       setSaveMessage("Saved to SQLite (/api/v1/settings)");
     } catch (err) {
       setErrorMsg(
@@ -232,18 +273,11 @@ export default function WorkspaceSettingsPage() {
         <div className="mt-6 space-y-1.5 border-t border-[#222222] pt-3 text-xs">
           <Link
             href="/plan"
-            className="flex items-center justify-between rounded-lg bg-violet-500/15 px-2.5 py-2 font-medium text-violet-200 hover:bg-violet-500/25"
+            className="ff-interactive flex items-center justify-between rounded-[10px] bg-[#19142B] px-2.5 py-2 font-medium text-violet-200 hover:bg-[#231B3D]"
           >
             <span>Plan &amp; Account</span>
             <span className="text-[10px] text-emerald-300">Free</span>
           </Link>
-          <div className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[#A0A0A0]">
-            <span className="flex items-center gap-1.5">
-              <Shield className="h-3.5 w-3.5 text-emerald-400" />
-              Security overview
-            </span>
-            <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-violet-300">2/3</span>
-          </div>
         </div>
       </aside>
 
@@ -494,10 +528,13 @@ export default function WorkspaceSettingsPage() {
                 <h1 className="text-sm font-semibold text-white">Knowledge Base</h1>
               </div>
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  if (!newKbName.trim()) return;
-                  setKnowledgeBases((prev) => [...prev, newKbName.trim()]);
+                  const trimmed = newKbName.trim();
+                  if (!trimmed || knowledgeBases.includes(trimmed)) return;
+                  await persistPrefPatch({
+                    knowledgeBasesJson: JSON.stringify([...knowledgeBases, trimmed]),
+                  });
                   setNewKbName("");
                 }}
                 className="flex gap-2"
@@ -529,9 +566,23 @@ export default function WorkspaceSettingsPage() {
                       </span>
                       <div>
                         <div className="font-semibold text-white">{kb}</div>
-                        <div className="text-[11px] text-[#A0A0A0]">Local demo collection</div>
+                        <div className="text-[11px] text-[#A0A0A0]">Persisted in SQLite settings</div>
                       </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void persistPrefPatch({
+                          knowledgeBasesJson: JSON.stringify(
+                            knowledgeBases.filter((item) => item !== kb),
+                          ),
+                        })
+                      }
+                      aria-label={`Remove knowledge base ${kb}`}
+                      className="rounded-lg p-1.5 text-[#808080] hover:bg-rose-500/10 hover:text-rose-300"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 ))}
               </div>
@@ -564,7 +615,10 @@ export default function WorkspaceSettingsPage() {
                 </div>
 
                 <div>
-                  <div className="font-semibold text-white">Demo API Key (Local Placeholder)</div>
+                  <div className="font-semibold text-white">Demo API Key (Session-Only Placeholder)</div>
+                  <p className="mt-1 text-[11px] text-[#808080]">
+                    Synthetic placeholder for UI demonstration only. Real AI provider keys live exclusively in backend/.env and are never exposed or stored in browser settings.
+                  </p>
                   <div className="mt-2 flex items-center gap-2 rounded-lg border border-[#2B2B2B] bg-[#101010] px-3 py-2 font-mono text-[#D4D4D4]">
                     <span className="flex-1 truncate">
                       {showApiKey ? demoApiKey : "••••••••••••••••••••••••••••"}
@@ -675,7 +729,7 @@ export default function WorkspaceSettingsPage() {
           {/* TEAM -> RULES (screenshot-133829) */}
           {scope === "team" && teamSection === "rules" && (
             <div className="rounded-2xl border border-[#252525] bg-[#161616] p-8 text-center">
-              <h1 className="text-lg font-bold text-white">
+              <h1 className="text-[16px] font-semibold text-[#F2F2F2]">
                 Automate what happens after every meeting
               </h1>
               <p className="mx-auto mt-2 max-w-md text-xs text-[#A0A0A0]">
@@ -710,8 +764,14 @@ export default function WorkspaceSettingsPage() {
                   setErrorMsg(null);
                   try {
                     await inviteMember.mutateAsync({ email: inviteEmail.trim(), role: inviteRole });
+                    completeOnboardingReward("invite_teammate", {
+                      status: "completed",
+                      detail: "Local demo teammate invitation recorded (no external email sent)",
+                    });
                     setInviteEmail("");
-                    setSaveMessage("Teammate invited and persisted to SQLite.");
+                    setSaveMessage(
+                      "Local demo teammate invitation recorded in SQLite (no external email was sent).",
+                    );
                   } catch (err) {
                     setErrorMsg(err instanceof Error ? err.message : "Failed to invite teammate.");
                   }

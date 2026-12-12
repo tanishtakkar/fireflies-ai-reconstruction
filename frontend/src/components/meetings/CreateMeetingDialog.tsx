@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Modal } from "@/components/ui/Modal";
+import { useWorkspace } from "@/components/workspace/WorkspaceProvider";
 import { useCreateMeeting } from "@/hooks/useMeetingsApi";
 import { ApiClientError } from "@/lib/api-client";
 import type { MeetingPlatform } from "@/lib/types";
@@ -14,6 +15,7 @@ interface CreateMeetingDialogProps {
 
 export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps) {
   const router = useRouter();
+  const { completeOnboardingReward } = useWorkspace();
   const createMeeting = useCreateMeeting();
 
   const [title, setTitle] = useState("");
@@ -56,6 +58,10 @@ export function CreateMeetingDialog({ open, onClose }: CreateMeetingDialogProps)
         language: "en",
         participants,
         topics,
+      });
+      completeOnboardingReward("first_meeting", {
+        status: "completed",
+        detail: `Created meeting: ${created.title}`,
       });
       setTitle("");
       setDescription("");

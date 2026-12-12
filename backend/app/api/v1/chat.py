@@ -69,11 +69,14 @@ def _serialize_message(m: ChatMessage) -> ChatMessageOut:
     )
 
 
-def _serialize_conv(c: ChatConversation, count: int) -> ChatConversationOut:
+def _serialize_conv(
+    c: ChatConversation, count: int, matched_snippet: str | None = None
+) -> ChatConversationOut:
     return ChatConversationOut(
         id=c.id,
         title=c.title,
         message_count=count,
+        matched_snippet=matched_snippet,
         created_at=c.created_at,
         updated_at=c.updated_at,
     )
@@ -86,11 +89,12 @@ def get_ai_status(svc: ConversationService = Depends(get_chat_service)) -> AISta
 
 @router.get("/conversations", response_model=ChatConversationListOut)
 def list_conversations(
+    q: str | None = None,
     db: Session = Depends(get_db),
     svc: ConversationService = Depends(get_chat_service),
 ) -> ChatConversationListOut:
-    rows = svc.list_conversations(db)
-    items = [_serialize_conv(c, cnt) for c, cnt in rows]
+    rows = svc.list_conversations(db, query=q)
+    items = [_serialize_conv(c, cnt, snippet) for c, cnt, snippet in rows]
     return ChatConversationListOut(items=items, total=len(items))
 
 
@@ -147,7 +151,14 @@ async def stream_conversation_message(
     svc: ConversationService = Depends(get_chat_service),
 ) -> StreamingResponse:
     session_factory = request.app.state.session_factory
-    generator = svc.stream_message(session_factory, conversation_id, payload.content)
+    generator = svc.stream_message(
+        session_factory,
+        conversation_id,
+        payload.content,
+        skill_id=payload.skill_id,
+        context_meeting_ids=payload.context_meeting_ids,
+        memory_enabled=payload.memory_enabled,
+    )
     return StreamingResponse(
         generator,
         media_type="text/event-stream",

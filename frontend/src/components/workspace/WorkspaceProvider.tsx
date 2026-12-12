@@ -8,10 +8,17 @@ import {
   type ReactNode,
 } from "react";
 import {
+  awardOnboardingReward,
+  type OnboardingRewardId,
+  type OnboardingRewardStatus,
+} from "@/lib/onboarding-rewards";
+import {
   useWorkspaceState,
   type DemoAuthProvider,
   type WorkspaceOnboardingState,
 } from "@/lib/workspace-store";
+
+export type OnboardingModalKind = "tour" | "desktop" | "mobile" | null;
 
 interface WorkspaceContextValue {
   state: WorkspaceOnboardingState;
@@ -21,6 +28,12 @@ interface WorkspaceContextValue {
   signOutDemo: () => void;
   resetAll: () => void;
   toggleIntegration: (slug: string) => void;
+  completeOnboardingReward: (
+    id: OnboardingRewardId,
+    options?: { status?: OnboardingRewardStatus; detail?: string },
+  ) => void;
+  activeOnboardingModal: OnboardingModalKind;
+  setActiveOnboardingModal: (kind: OnboardingModalKind) => void;
   activeChatId: string | null;
   setActiveChatId: (id: string | null) => void;
   mobileNavOpen: boolean;
@@ -33,18 +46,25 @@ interface WorkspaceContextValue {
   setHelpModalOpen: (open: boolean) => void;
   inviteModalOpen: boolean;
   setInviteModalOpen: (open: boolean) => void;
+  addConnectorsModalOpen: boolean;
+  setAddConnectorsModalOpen: (open: boolean) => void;
+  chatSearchOpen: boolean;
+  setChatSearchOpen: (open: boolean) => void;
 }
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const store = useWorkspaceState();
+  const [activeOnboardingModal, setActiveOnboardingModal] = useState<OnboardingModalKind>(null);
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
   const [helpModalOpen, setHelpModalOpen] = useState(false);
   const [inviteModalOpen, setInviteModalOpen] = useState(false);
+  const [addConnectorsModalOpen, setAddConnectorsModalOpen] = useState(false);
+  const [chatSearchOpen, setChatSearchOpen] = useState(false);
 
   // Global Cmd/Ctrl+K shortcut to open workspace search shell
   useEffect(() => {
@@ -58,14 +78,32 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const completeOnboardingReward = (
+    id: OnboardingRewardId,
+    options?: { status?: OnboardingRewardStatus; detail?: string },
+  ) => {
+    store.updateState((prev) => ({
+      ...prev,
+      onboardingRewards: awardOnboardingReward(prev.onboardingRewards, id, options),
+    }));
+  };
+
   const toggleIntegration = (slug: string) => {
     store.updateState((prev) => {
       const exists = prev.connectedIntegrations.includes(slug);
+      const nextConnected = exists
+        ? prev.connectedIntegrations.filter((s) => s !== slug)
+        : [...prev.connectedIntegrations, slug];
+      const shouldAward = !exists && (slug === "slack" || slug === "gmail");
       return {
         ...prev,
-        connectedIntegrations: exists
-          ? prev.connectedIntegrations.filter((s) => s !== slug)
-          : [...prev.connectedIntegrations, slug],
+        connectedIntegrations: nextConnected,
+        onboardingRewards: shouldAward
+          ? awardOnboardingReward(prev.onboardingRewards, "connect_slack_email", {
+              status: "completed",
+              detail: `Demo ${slug} connection enabled`,
+            })
+          : prev.onboardingRewards,
       };
     });
   };
@@ -75,6 +113,9 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       value={{
         ...store,
         toggleIntegration,
+        completeOnboardingReward,
+        activeOnboardingModal,
+        setActiveOnboardingModal,
         activeChatId,
         setActiveChatId,
         mobileNavOpen,
@@ -87,6 +128,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setHelpModalOpen,
         inviteModalOpen,
         setInviteModalOpen,
+        addConnectorsModalOpen,
+        setAddConnectorsModalOpen,
+        chatSearchOpen,
+        setChatSearchOpen,
       }}
     >
       {children}

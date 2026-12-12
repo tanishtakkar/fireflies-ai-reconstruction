@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date
 import math
 
 from sqlalchemy.orm import Session
@@ -69,16 +70,22 @@ class MeetingService:
         platform: str | None = None,
         topic: str | None = None,
         participant_id: str | None = None,
+        date_from: date | None = None,
+        date_to: date | None = None,
         sort: str = "started_at_desc",
         page: int = 1,
         page_size: int = 20,
     ) -> PaginatedMeetingsOut:
+        if date_from is not None and date_to is not None and date_from > date_to:
+            raise ValidationDomainError("Start date cannot be after end date.")
         meetings, total = self.meeting_repo.list_filtered(
             q=q,
             status=status,
             platform=platform,
             topic=topic,
             participant_id=participant_id,
+            date_from=date_from,
+            date_to=date_to,
             sort=sort,
             page=page,
             page_size=page_size,

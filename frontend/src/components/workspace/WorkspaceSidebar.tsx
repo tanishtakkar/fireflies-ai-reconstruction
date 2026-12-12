@@ -12,10 +12,12 @@ import {
   PanelLeftClose,
   Plus,
   Rss,
+  Search,
   Trash2,
   X,
 } from "lucide-react";
 import { GmailIcon, SlackIcon } from "@/components/ui/BrandIcons";
+import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import { Modal } from "@/components/ui/Modal";
 import { useChatConversations, useDeleteChatConversation } from "@/hooks/useChatApi";
 import { useWorkspace } from "./WorkspaceProvider";
@@ -48,6 +50,7 @@ export function WorkspaceSidebar() {
     setActiveChatId,
     mobileNavOpen,
     setMobileNavOpen,
+    setChatSearchOpen,
   } = useWorkspace();
 
   const conversationsQuery = useChatConversations();
@@ -72,18 +75,18 @@ export function WorkspaceSidebar() {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0E0E0E] px-3 py-3 text-[#C8C8C8]">
+    <div className="flex h-full flex-col justify-between bg-[#080808] px-3 py-3 text-[#C8C8C8]">
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        {/* + New Chat + Collapse Control */}
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={handleNewChat}
-            className="flex h-9 flex-1 items-center gap-2 rounded-lg border border-[#242424] bg-[#161616] px-3 text-[13px] font-medium text-[#F2F2F2] transition-colors hover:border-[#323232] hover:bg-[#1C1C1C]"
+        {/* Brand Identity + Collapse / Mobile Close */}
+        <div className="mb-2.5 flex items-center justify-between px-1">
+          <Link
+            href="/dashboard"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="Fireflies home"
+            className="inline-flex items-center rounded-lg py-0.5 transition-opacity hover:opacity-90"
           >
-            <Plus className="h-3.5 w-3.5 text-[#8E8E8E]" />
-            <span>New Chat</span>
-          </button>
+            <FirefliesLogo size={20} wordmarkClassName="text-[13.5px] font-medium text-[#F2F2F2]" />
+          </Link>
 
           <button
             type="button"
@@ -95,7 +98,7 @@ export function WorkspaceSidebar() {
             }
             title="Collapse sidebar"
             aria-label="Collapse sidebar"
-            className="hidden h-9 w-8 shrink-0 items-center justify-center rounded-lg text-[#7A7A7A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2] md:inline-flex"
+            className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#7A7A7A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2] md:inline-flex"
           >
             <PanelLeftClose className="h-4 w-4" />
           </button>
@@ -104,9 +107,21 @@ export function WorkspaceSidebar() {
             type="button"
             onClick={() => setMobileNavOpen(false)}
             aria-label="Close navigation drawer"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#A0A0A0] hover:bg-white/5 hover:text-white md:hidden"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#A0A0A0] hover:bg-white/5 hover:text-white md:hidden"
           >
             <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* + New Chat */}
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleNewChat}
+            className="ff-interactive flex h-9 flex-1 items-center gap-2 rounded-[10px] border border-[#222222] bg-[#121212] px-3 text-[13px] font-medium text-[#F2F2F2] hover:border-[#303030] hover:bg-[#191919]"
+          >
+            <Plus className="h-3.5 w-3.5 text-[#8E8E8E]" />
+            <span>New Chat</span>
           </button>
         </div>
 
@@ -137,8 +152,20 @@ export function WorkspaceSidebar() {
 
         {/* Persisted SQLite Chats History Section */}
         <div className="mt-6 flex-1 overflow-y-auto">
-          <div className="px-2.5 text-[11.5px] font-medium text-[#707070]">
-            Chats
+          <div className="flex items-center justify-between px-2.5">
+            <span className="text-[11.5px] font-medium text-[#707070]">Chats</span>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                setChatSearchOpen(true);
+              }}
+              title="Search chat history"
+              aria-label="Search chat history"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[#707070] transition-colors hover:bg-white/[0.06] hover:text-[#F2F2F2]"
+            >
+              <Search className="h-3.5 w-3.5" />
+            </button>
           </div>
 
           {conversations.length === 0 ? (

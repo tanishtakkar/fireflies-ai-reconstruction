@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type DragEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -12,6 +12,7 @@ import {
   FileText,
 } from "lucide-react";
 import { useImportTranscript } from "@/hooks/useMeetingsApi";
+import { useWorkspace } from "@/components/workspace/WorkspaceProvider";
 import { ApiClientError } from "@/lib/api-client";
 import type { ImportTranscriptOut } from "@/lib/types";
 
@@ -24,6 +25,7 @@ function newIdempotencyKey(): string {
 
 export default function MeetingImportPage() {
   const router = useRouter();
+  const { completeOnboardingReward } = useWorkspace();
   const importMutation = useImportTranscript();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -34,8 +36,11 @@ export default function MeetingImportPage() {
   const [rawContent, setRawContent] = useState("");
   const [dragging, setDragging] = useState(false);
 
-  // Stable Idempotency-Key per logical payload (reused on retries; rotated only when payload changes)
-  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => newIdempotencyKey());
+  // Stable Idempotency-Key per logical payload (initialized client-side to avoid SSR hydration mismatch)
+  const [idempotencyKey, setIdempotencyKey] = useState<string>("");
+  useEffect(() => {
+    setIdempotencyKey(newIdempotencyKey());
+  }, []);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<ImportTranscriptOut | null>(null);
 
@@ -86,6 +91,10 @@ export default function MeetingImportPage() {
         title: title.trim() || undefined,
         platform: "upload",
         idempotencyKey,
+      });
+      completeOnboardingReward("first_meeting", {
+        status: "completed",
+        detail: `Imported meeting transcript (${res.meeting_id})`,
       });
       setResult(res);
       window.setTimeout(() => {

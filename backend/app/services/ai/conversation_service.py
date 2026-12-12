@@ -8,13 +8,15 @@ import time
 from collections import deque
 from typing import Any, AsyncIterator
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
 from app.core.exceptions import NotFoundError, ValidationDomainError
 from app.models.chat import ChatConversation, ChatMessage
-from app.models.meeting import utc_now
+from app.models.dashboard_ext import AISkill
+from app.models.meeting import Meeting, utc_now
+from app.models.summary import Summary
 from app.services.ai.prompt_builder import (
     ASKFRED_SYSTEM_PROMPT,
     build_input_items,
@@ -24,6 +26,7 @@ from app.services.ai.provider import (
     AINotConfiguredError,
     AIProvider,
     AIProviderError,
+    AIRateLimitError,
     ProviderTextDelta,
     ProviderTurnComplete,
 )
@@ -73,10 +76,17 @@ class ConversationService:
     def provider(self) -> AIProvider:
         return self._provider
 
+    def _not_configured_message(self) -> str:
+        provider_name = getattr(self._provider, "provider_name", "groq_responses")
+        if provider_name == "openai_responses":
+            return "AskFred AI is not configured. Add OPENAI_API_KEY to backend/.env and restart the backend."
+        return "AskFred AI is not configured. Add GROQ_API_KEY to backend/.env and restart the backend."
+
     def get_status(self) -> dict[str, Any]:
+        provider_name = getattr(self._provider, "provider_name", "groq_responses")
         return {
             "configured": self._provider.is_configured,
-            "provider": "openai_responses",
+            "provider": provider_name,
             "model": self._provider.model_name,
             "max_output_tokens": self._settings.openai_max_output_tokens,
             "max_history_messages": self._settings.openai_max_history_messages,
@@ -84,7 +94,7 @@ class ConversationService:
             "message": (
                 f"AskFred is ready ({self._provider.model_name})."
                 if self._provider.is_configured
-                else "AskFred AI is not configured. Add OPENAI_API_KEY to backend/.env and restart the backend."
+                else self._not_configured_message()
             ),
         }
 
@@ -96,22 +106,57 @@ class ConversationService:
         db.refresh(conv)
         return conv
 
-    def list_conversations(self, db: Session, limit: int = 50) -> list[tuple[ChatConversation, int]]:
-        convs = list(
-            db.scalars(
-                select(ChatConversation)
-                .where(ChatConversation.archived_at.is_(None))
-                .order_by(ChatConversation.updated_at.desc())
-                .limit(limit)
+    def list_conversations(
+        self, db: Session, limit: int = 50, query: str | None = None
+    ) -> list[tuple[ChatConversation, int, str | None]]:
+        q_clean = (query or "").strip()
+        snippets: dict[str, str] = {}
+
+        if q_clean:
+            pattern = f"%{q_clean}%"
+            matching_msg_rows = db.execute(
+                select(ChatMessage.conversation_id, ChatMessage.content)
+                .where(ChatMessage.content.ilike(pattern))
+                .order_by(ChatMessage.created_at.desc())
+                .limit(200)
             ).all()
-        )
+            matched_conv_ids: set[str] = set()
+            for cid, content in matching_msg_rows:
+                cid_str = str(cid)
+                matched_conv_ids.add(cid_str)
+                if cid_str not in snippets and content:
+                    text = str(content).strip().replace("\n", " ")
+                    snippets[cid_str] = text[:140] + ("…" if len(text) > 140 else "")
+
+            filters = [ChatConversation.title.ilike(pattern)]
+            if matched_conv_ids:
+                filters.append(ChatConversation.id.in_(matched_conv_ids))
+
+            convs = list(
+                db.scalars(
+                    select(ChatConversation)
+                    .where(ChatConversation.archived_at.is_(None), or_(*filters))
+                    .order_by(ChatConversation.updated_at.desc())
+                    .limit(limit)
+                ).all()
+            )
+        else:
+            convs = list(
+                db.scalars(
+                    select(ChatConversation)
+                    .where(ChatConversation.archived_at.is_(None))
+                    .order_by(ChatConversation.updated_at.desc())
+                    .limit(limit)
+                ).all()
+            )
+
         counts_rows = db.execute(
             select(ChatMessage.conversation_id, func.count(ChatMessage.id)).group_by(
                 ChatMessage.conversation_id
             )
         ).all()
         counts = {str(cid): int(cnt) for cid, cnt in counts_rows}
-        return [(c, counts.get(c.id, 0)) for c in convs]
+        return [(c, counts.get(c.id, 0), snippets.get(c.id)) for c in convs]
 
     def get_conversation_with_messages(
         self, db: Session, conversation_id: str
@@ -181,6 +226,9 @@ class ConversationService:
         session_factory: sessionmaker[Session],
         conversation_id: str,
         user_content: str,
+        skill_id: str | None = None,
+        context_meeting_ids: list[str] | None = None,
+        memory_enabled: bool = True,
     ) -> AsyncIterator[str]:
         cleaned = user_content.strip()
         if not cleaned:
@@ -228,7 +276,7 @@ class ConversationService:
 
             # Check provider configuration AFTER saving user message or return clear not-configured error
             if not self._provider.is_configured:
-                err_msg = AINotConfiguredError().message
+                err_msg = AINotConfiguredError(self._not_configured_message()).message
                 err_assistant = ChatMessage(
                     conversation_id=conversation_id,
                     role="assistant",
@@ -260,17 +308,56 @@ class ConversationService:
             db.commit()
             db.refresh(assistant_msg)
 
-            history_rows = list(
-                db.scalars(
-                    select(ChatMessage)
-                    .where(
-                        ChatMessage.conversation_id == conversation_id,
-                        ChatMessage.id != assistant_msg.id,
-                    )
-                    .order_by(ChatMessage.created_at.asc())
-                ).all()
-            )
+            if memory_enabled:
+                history_rows = list(
+                    db.scalars(
+                        select(ChatMessage)
+                        .where(
+                            ChatMessage.conversation_id == conversation_id,
+                            ChatMessage.id != assistant_msg.id,
+                        )
+                        .order_by(ChatMessage.created_at.asc())
+                    ).all()
+                )
+            else:
+                history_rows = [user_msg]
+
             input_items = build_input_items(history_rows, self._settings.openai_max_history_messages)
+
+            extra_instructions: list[str] = []
+            if skill_id:
+                skill_row = db.get(AISkill, skill_id)
+                if skill_row is not None:
+                    skill_prompt = (skill_row.prompt_template or skill_row.description or "").strip()
+                    extra_instructions.append(
+                        f"Active User-Selected AI Skill: {skill_row.name}\n"
+                        f"Apply this skill's guidance when answering: {skill_prompt[:800]}"
+                    )
+
+            clean_meeting_ids = [mid for mid in (context_meeting_ids or []) if mid][:5]
+            if clean_meeting_ids:
+                meetings_rows = list(
+                    db.scalars(select(Meeting).where(Meeting.id.in_(clean_meeting_ids))).all()
+                )
+                if meetings_rows:
+                    summaries_rows = list(
+                        db.scalars(
+                            select(Summary).where(Summary.meeting_id.in_([m.id for m in meetings_rows]))
+                        ).all()
+                    )
+                    summary_by_mid = {s.meeting_id: s.overview for s in summaries_rows}
+                    lines = ["User-Attached Meeting Context (use these IDs with tools for deeper transcript/task lookups):"]
+                    for m in meetings_rows:
+                        overview = (summary_by_mid.get(m.id) or "").strip()
+                        snippet = f" — Overview: {overview[:300]}" if overview else ""
+                        lines.append(f"- [{m.id}] {m.title} ({m.status}){snippet}")
+                    extra_instructions.append("\n".join(lines))
+
+            turn_instructions = (
+                ASKFRED_SYSTEM_PROMPT + "\n\n" + "\n\n".join(extra_instructions)
+                if extra_instructions
+                else ASKFRED_SYSTEM_PROMPT
+            )
             conv_title = conv.title
             assistant_msg_id = assistant_msg.id
             user_msg_id = user_msg.id
@@ -298,7 +385,7 @@ class ConversationService:
                 turn_complete: ProviderTurnComplete | None = None
 
                 async for event in self._provider.stream_turn(
-                    instructions=ASKFRED_SYSTEM_PROMPT,
+                    instructions=turn_instructions,
                     input_items=input_items,
                     tools=tools_spec,
                     max_output_tokens=self._settings.openai_max_output_tokens,
@@ -413,7 +500,10 @@ class ConversationService:
                     msg_row.content = accumulated_text.strip() or exc.message
                     msg_row.status = "error"
                     db.commit()
-            yield _sse("error", {"code": exc.code, "message": exc.message})
+            err_payload: dict[str, Any] = {"code": exc.code, "message": exc.message}
+            if isinstance(exc, AIRateLimitError) and exc.retry_after_seconds is not None:
+                err_payload["retry_after_seconds"] = exc.retry_after_seconds
+            yield _sse("error", err_payload)
 
         except Exception as exc:
             logger.exception("Unexpected error during chat stream", exc_info=exc)

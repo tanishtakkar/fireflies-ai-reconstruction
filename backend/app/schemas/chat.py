@@ -51,6 +51,7 @@ class ChatConversationOut(BaseModel):
     id: str
     title: str
     message_count: int = 0
+    matched_snippet: str | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -80,6 +81,9 @@ class ChatConversationDetailOut(BaseModel):
 
 class ChatStreamMessageRequest(BaseModel):
     content: str = Field(min_length=1, max_length=8000)
+    skill_id: str | None = Field(default=None, max_length=64)
+    context_meeting_ids: list[str] = Field(default_factory=list, max_length=5)
+    memory_enabled: bool = True
 
 
 class ConfirmActionRequest(BaseModel):

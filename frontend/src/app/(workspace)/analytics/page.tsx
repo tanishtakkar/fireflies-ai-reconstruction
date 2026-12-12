@@ -22,7 +22,7 @@ export default function AnalyticsPage() {
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="flex items-center gap-2 text-xl font-bold text-white">
+            <h1 className="flex items-center gap-2 text-[20px] font-semibold tracking-[-0.015em] text-[#F2F2F2]">
               <BarChart2 className="h-5 w-5 text-violet-400" />
               Workspace &amp; Conversation Analytics
             </h1>

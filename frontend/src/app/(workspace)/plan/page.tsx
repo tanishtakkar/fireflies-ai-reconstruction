@@ -92,7 +92,7 @@ export default function PlanPage() {
       <div className="mx-auto max-w-6xl space-y-6">
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[#F2F2F2]">
             You are on the <span className="text-violet-400">Free</span> plan
           </h1>
           <p className="mt-1.5 text-xs text-[#A0A0A0]">

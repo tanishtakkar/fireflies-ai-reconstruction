@@ -1,25 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
   ArrowUp,
+  AtSign,
   Check,
   CheckCircle2,
   Copy,
+  FileText,
+  Globe,
   Layers,
+  Lightbulb,
   Loader2,
   Mic,
+  Paperclip,
   Plus,
   RotateCcw,
+  Settings,
   Sparkles,
   Square,
   ThumbsDown,
   ThumbsUp,
   Trash2,
   Wrench,
+  X,
+  Zap,
 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import {
@@ -34,7 +42,37 @@ import {
   type ChatToolTraceOut,
   type ProposedActionOut,
 } from "@/hooks/useChatApi";
+import { useAISkills } from "@/hooks/useDashboardApi";
+import {
+  useBackendSettings,
+  useImportTranscript,
+  useMeetingsList,
+  useUpdateBackendSettings,
+} from "@/hooks/useMeetingsApi";
+import {
+  ASKFRED_MEMORY_PREF_KEY,
+  formatFileSize,
+  parseAskFredPrefs,
+} from "@/lib/askfred-connectors";
+import { IntegrationIcon } from "./IntegrationIcon";
 import { useWorkspace } from "./WorkspaceProvider";
+
+const SUPPORTED_TRANSCRIPT_EXTS = [".txt", ".vtt", ".json"] as const;
+
+const COMPOSER_CONNECTORS = [
+  { slug: "gmail", name: "Gmail" },
+  { slug: "slack", name: "Slack" },
+  { slug: "hubspot", name: "HubSpot" },
+  { slug: "notion", name: "Notion" },
+] as const;
+
+interface UploadedFileChip {
+  name: string;
+  size: number;
+  status: "uploading" | "ready" | "error";
+  meetingId?: string;
+  error?: string;
+}
 
 interface ActiveToolIndicator {
   call_id: string;
@@ -49,16 +87,137 @@ interface AskFredComposerProps {
 
 export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) {
   const qc = useQueryClient();
-  const { updateState, activeChatId, setActiveChatId } = useWorkspace();
+  const {
+    state,
+    updateState,
+    toggleIntegration,
+    activeChatId,
+    setActiveChatId,
+    setAddConnectorsModalOpen,
+  } = useWorkspace();
   const aiStatus = useAIStatus();
   const conversationQuery = useChatConversation(activeChatId);
   const createConversation = useCreateChatConversation();
   const deleteConversation = useDeleteChatConversation();
   const confirmAction = useConfirmChatAction();
+  const skillsQuery = useAISkills();
+  const meetingsQuery = useMeetingsList({});
+  const importTranscript = useImportTranscript();
+  const backendSettingsQuery = useBackendSettings();
+  const updateBackendSettings = useUpdateBackendSettings();
 
   const [prompt, setPrompt] = useState("");
-  const [toolsOpen, setToolsOpen] = useState(false);
+  const [plusMenuOpen, setPlusMenuOpen] = useState(false);
+  const [plusSubPanel, setPlusSubPanel] = useState<"skills" | "context" | null>(null);
+  const [connectorsOpen, setConnectorsOpen] = useState(false);
   const [micNotice, setMicNotice] = useState(false);
+
+  // Selected Plus Menu attachments/context
+  const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
+  const [selectedMeetingIds, setSelectedMeetingIds] = useState<string[]>([]);
+  const [uploadedFile, setUploadedFile] = useState<UploadedFileChip | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const controlsRef = useRef<HTMLDivElement | null>(null);
+
+  const backendPrefs = parseAskFredPrefs(backendSettingsQuery.data?.meeting_prefs);
+  const memoryEnabled = backendPrefs.memoryEnabled;
+  const connectedSlugs =
+    backendSettingsQuery.data?.connected_integrations ?? state.connectedIntegrations;
+
+  // Close popovers on outside click or Escape
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (controlsRef.current && !controlsRef.current.contains(e.target as Node)) {
+        setPlusMenuOpen(false);
+        setPlusSubPanel(null);
+        setConnectorsOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPlusMenuOpen(false);
+        setPlusSubPanel(null);
+        setConnectorsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onOutside);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const persistConnectorToggle = (slug: string) => {
+    toggleIntegration(slug);
+    const current = backendSettingsQuery.data;
+    if (!current) return;
+    const currentList = current.connected_integrations ?? [];
+    const exists = currentList.includes(slug);
+    const nextConnected = exists
+      ? currentList.filter((s) => s !== slug)
+      : [...currentList, slug];
+    updateBackendSettings.mutate({
+      expected_version: current.version,
+      connected_integrations: nextConnected,
+    });
+  };
+
+  const persistMemoryToggle = () => {
+    const current = backendSettingsQuery.data;
+    if (!current) return;
+    updateBackendSettings.mutate({
+      expected_version: current.version,
+      meeting_prefs: {
+        ...current.meeting_prefs,
+        [ASKFRED_MEMORY_PREF_KEY]: !memoryEnabled,
+      },
+    });
+  };
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setFileError(null);
+    const lower = file.name.toLowerCase();
+    const matchedExt = SUPPORTED_TRANSCRIPT_EXTS.find((ext) => lower.endsWith(ext));
+    if (!matchedExt) {
+      setFileError(
+        `Unsupported file "${file.name}". AskFred supports transcript files (${SUPPORTED_TRANSCRIPT_EXTS.join(", ")}) only; images and binary audio/video are not processed.`,
+      );
+      return;
+    }
+
+    const format = matchedExt.slice(1) as "txt" | "vtt" | "json";
+    setUploadedFile({ name: file.name, size: file.size, status: "uploading" });
+    try {
+      const imported = await importTranscript.mutateAsync({
+        file,
+        format,
+        title: file.name.replace(/\.[^.]+$/, ""),
+        idempotencyKey: `askfred-${file.name}-${file.size}-${Date.now()}`,
+      });
+      setUploadedFile({
+        name: file.name,
+        size: file.size,
+        status: "ready",
+        meetingId: imported.meeting_id,
+      });
+      setSelectedMeetingIds((prev) =>
+        prev.includes(imported.meeting_id) ? prev : [...prev, imported.meeting_id].slice(0, 5),
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Transcript import failed.";
+      setUploadedFile({ name: file.name, size: file.size, status: "error", error: msg });
+    }
+  };
+
+  const selectedSkill = (skillsQuery.data?.items ?? []).find((s) => s.id === selectedSkillId) ?? null;
+  const availableMeetings = meetingsQuery.data?.items ?? [];
+  const selectedMeetings = availableMeetings.filter((m) => selectedMeetingIds.includes(m.id));
 
   // Live streaming state
   const [isStreaming, setIsStreaming] = useState(false);
@@ -125,6 +284,9 @@ export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) 
       await streamAskFredMessage({
         conversationId: targetConversationId,
         content: trimmed,
+        skillId: selectedSkillId,
+        contextMeetingIds: selectedMeetingIds,
+        memoryEnabled,
         signal: controller.signal,
         handlers: {
           onTextDelta: (delta) => {
@@ -218,6 +380,92 @@ export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) 
       onSubmit={handleSubmit}
       className="w-full rounded-[13px] border border-[#262626] bg-[#161616] px-3.5 pb-3 pt-3.5 transition-colors focus-within:border-[#7045EA]/55"
     >
+      {/* Hidden file picker for supported transcript formats */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".txt,.vtt,.json"
+        aria-label="Upload supported transcript file"
+        onChange={(e) => void handleFileChange(e)}
+        className="hidden"
+      />
+
+      {/* Selected Skill / Context / Uploaded File Chips */}
+      {(selectedSkill || selectedMeetings.length > 0 || uploadedFile) && (
+        <div className="mb-2 flex flex-wrap items-center gap-1.5 px-1">
+          {selectedSkill && (
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#7045EA]/40 bg-[#1D1734] px-2 py-0.5 text-[11px] font-medium text-violet-200">
+              <Zap className="h-3 w-3 text-violet-300" />
+              <span>Skill: {selectedSkill.name}</span>
+              <button
+                type="button"
+                onClick={() => setSelectedSkillId(null)}
+                aria-label="Remove selected skill"
+                className="text-violet-300 hover:text-white"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          )}
+
+          {selectedMeetings.map((m) => (
+            <span
+              key={m.id}
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#2C2C30] bg-[#1D1D20] px-2 py-0.5 text-[11px] text-[#E5E5EC]"
+            >
+              <AtSign className="h-3 w-3 text-[#8E8E98]" />
+              <span className="max-w-[180px] truncate">{m.title}</span>
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedMeetingIds((prev) => prev.filter((id) => id !== m.id))
+                }
+                aria-label={`Remove context ${m.title}`}
+                className="text-[#8E8E98] hover:text-white"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          ))}
+
+          {uploadedFile && (
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] ${
+                uploadedFile.status === "error"
+                  ? "border-rose-500/40 bg-rose-500/10 text-rose-200"
+                  : "border-emerald-500/35 bg-emerald-500/10 text-emerald-200"
+              }`}
+            >
+              <FileText className="h-3 w-3" />
+              <span className="max-w-[160px] truncate">{uploadedFile.name}</span>
+              <span className="opacity-75">({formatFileSize(uploadedFile.size)})</span>
+              <span className="font-medium">
+                {uploadedFile.status === "uploading"
+                  ? "Importing…"
+                  : uploadedFile.status === "ready"
+                    ? "Imported"
+                    : "Failed"}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (uploadedFile.meetingId) {
+                    setSelectedMeetingIds((prev) =>
+                      prev.filter((id) => id !== uploadedFile.meetingId),
+                    );
+                  }
+                  setUploadedFile(null);
+                }}
+                aria-label="Remove uploaded file"
+                className="opacity-80 hover:opacity-100"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          )}
+        </div>
+      )}
+
       <label htmlFor="askfred-input" className="sr-only">
         Ask, find, or tell me what to do next
       </label>
@@ -237,36 +485,327 @@ export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) 
       />
 
       <div className="mt-2.5 flex items-center justify-between">
-        <div className="relative flex items-center gap-1">
-          <Link
-            href="/meetings/import"
-            title="Import transcript"
-            aria-label="Import transcript"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8A8A8A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2]"
-          >
-            <Plus className="h-4 w-4" />
-          </Link>
-
+        <div ref={controlsRef} className="relative flex items-center gap-1">
+          {/* Component 1: AskFred Plus Menu Button */}
           <button
             type="button"
-            onClick={() => setToolsOpen((v) => !v)}
-            title="AskFred workspace tools"
-            aria-label="AskFred workspace tools"
-            aria-expanded={toolsOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8A8A8A] transition-colors hover:bg-white/5 hover:text-[#F2F2F2]"
+            onClick={() => {
+              setPlusMenuOpen((v) => !v);
+              setPlusSubPanel(null);
+              setConnectorsOpen(false);
+            }}
+            title="Add skills, files, or meeting context"
+            aria-label="AskFred plus menu"
+            aria-expanded={plusMenuOpen}
+            aria-haspopup="menu"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+              plusMenuOpen
+                ? "bg-white/10 text-white"
+                : "text-[#8A8A8A] hover:bg-white/5 hover:text-[#F2F2F2]"
+            }`}
+          >
+            <Plus className="h-4 w-4" />
+          </button>
+
+          {/* Plus Menu Dropdown */}
+          {plusMenuOpen && (
+            <div
+              role="menu"
+              aria-label="AskFred attachments and context"
+              className={`ff-popover-enter absolute left-0 z-50 w-[236px] rounded-[12px] border border-[#26262A] bg-[#161618] p-1.5 text-[13px] shadow-2xl ${
+                hasThread ? "bottom-10" : "top-10"
+              }`}
+            >
+              {plusSubPanel === null ? (
+                <>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => setPlusSubPanel("skills")}
+                    className="flex w-full items-center justify-between rounded-[8px] px-3 py-2 text-left text-[#E5E5EC] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Zap className="h-4 w-4 text-[#A0A0A8]" />
+                      <span>Skills</span>
+                    </span>
+                    {selectedSkill && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#7045EA]" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPlusMenuOpen(false);
+                      setPlusSubPanel(null);
+                      fileInputRef.current?.click();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2 text-left text-[#E5E5EC] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  >
+                    <Paperclip className="h-4 w-4 text-[#A0A0A8]" />
+                    <span>Add files or photos</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => setPlusSubPanel("context")}
+                    className="flex w-full items-center justify-between rounded-[8px] px-3 py-2 text-left text-[#E5E5EC] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <AtSign className="h-4 w-4 text-[#A0A0A8]" />
+                      <span>Add context</span>
+                    </span>
+                    {selectedMeetingIds.length > 0 && (
+                      <span className="rounded bg-[#7045EA]/25 px-1.5 py-0.5 text-[10px] font-medium text-violet-200">
+                        {selectedMeetingIds.length}
+                      </span>
+                    )}
+                  </button>
+                </>
+              ) : plusSubPanel === "skills" ? (
+                <div className="p-1">
+                  <div className="mb-1.5 flex items-center justify-between px-1.5">
+                    <span className="text-[11.5px] font-medium text-[#A0A0A8]">
+                      Select AI Skill
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPlusSubPanel(null)}
+                      className="text-[11px] text-[#8E8E98] hover:text-white"
+                    >
+                      Back
+                    </button>
+                  </div>
+                  <div className="max-h-52 space-y-0.5 overflow-y-auto">
+                    {(skillsQuery.data?.items ?? []).length === 0 ? (
+                      <div className="px-2 py-3 text-[11.5px] text-[#7A7A84]">
+                        No persisted AI Skills found.
+                      </div>
+                    ) : (
+                      (skillsQuery.data?.items ?? []).map((skill) => {
+                        const active = selectedSkillId === skill.id;
+                        return (
+                          <button
+                            key={skill.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedSkillId(active ? null : skill.id);
+                              setPlusMenuOpen(false);
+                              setPlusSubPanel(null);
+                            }}
+                            className={`flex w-full items-center justify-between rounded-[7px] px-2 py-1.5 text-left text-[12px] transition-colors ${
+                              active
+                                ? "bg-[#1D1734] text-violet-200"
+                                : "text-[#D4D4DC] hover:bg-white/[0.06] hover:text-white"
+                            }`}
+                          >
+                            <span className="truncate">{skill.name}</span>
+                            {active && <Check className="h-3.5 w-3.5 shrink-0 text-violet-300" />}
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="p-1">
+                  <div className="mb-1.5 flex items-center justify-between px-1.5">
+                    <span className="text-[11.5px] font-medium text-[#A0A0A8]">
+                      Attach Meeting Context
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPlusSubPanel(null)}
+                      className="text-[11px] text-[#8E8E98] hover:text-white"
+                    >
+                      Back
+                    </button>
+                  </div>
+                  <div className="max-h-52 space-y-0.5 overflow-y-auto">
+                    {availableMeetings.length === 0 ? (
+                      <div className="px-2 py-3 text-[11.5px] text-[#7A7A84]">
+                        No persisted meetings available.
+                      </div>
+                    ) : (
+                      availableMeetings.map((m) => {
+                        const active = selectedMeetingIds.includes(m.id);
+                        return (
+                          <button
+                            key={m.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedMeetingIds((prev) =>
+                                prev.includes(m.id)
+                                  ? prev.filter((id) => id !== m.id)
+                                  : [...prev, m.id].slice(0, 5),
+                              );
+                            }}
+                            className={`flex w-full items-center justify-between rounded-[7px] px-2 py-1.5 text-left text-[12px] transition-colors ${
+                              active
+                                ? "bg-[#1D1734] text-violet-200"
+                                : "text-[#D4D4DC] hover:bg-white/[0.06] hover:text-white"
+                            }`}
+                          >
+                            <span className="truncate">{m.title}</span>
+                            {active && <Check className="h-3.5 w-3.5 shrink-0 text-violet-300" />}
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Component 2: AskFred Connector Selector Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setConnectorsOpen((v) => !v);
+              setPlusMenuOpen(false);
+              setPlusSubPanel(null);
+            }}
+            title="Connectors & Memory"
+            aria-label="AskFred connector selector"
+            aria-expanded={connectorsOpen}
+            aria-haspopup="menu"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+              connectorsOpen
+                ? "bg-white/10 text-white"
+                : "text-[#8A8A8A] hover:bg-white/5 hover:text-[#F2F2F2]"
+            }`}
           >
             <Layers className="h-4 w-4" />
           </button>
 
-          {toolsOpen && (
-            <div className="absolute bottom-10 left-0 z-40 w-64 rounded-xl border border-[#262626] bg-[#161616] p-3 text-xs shadow-2xl">
-              <div className="font-medium text-[#F2F2F2]">AskFred Tools (12 Allow-Listed)</div>
-              <p className="mt-1 text-[11px] leading-relaxed text-[#A0A0A0]">
-                Meetings, transcripts, summaries, chapters, tasks (with write confirmation), Daily
-                Brief, Meeting Prep, and Analytics.
-              </p>
-              <div className="mt-2 border-t border-[#242424] pt-2 text-[11px] text-[#808080]">
-                Model: <span className="text-[#D4D4D4]">{aiStatus.data?.model ?? "gpt-4.1-mini"}</span>
+          {/* Connector Selector Dropdown */}
+          {connectorsOpen && (
+            <div
+              role="menu"
+              aria-label="Connectors and memory"
+              className={`ff-popover-enter absolute left-0 z-50 w-[264px] rounded-[12px] border border-[#26262A] bg-[#161618] p-1.5 text-[13px] shadow-2xl ${
+                hasThread ? "bottom-10" : "top-10"
+              }`}
+            >
+              {/* Web Search (Honest Unavailable State) */}
+              <div
+                title="Live web search is not configured in this local demonstration backend."
+                className="flex items-center justify-between rounded-[8px] px-2.5 py-2 text-[#8E8E98]"
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-sky-500/15 text-sky-400">
+                    <Globe className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="text-[#C8C8D0]">Web Search</span>
+                  <span className="rounded border border-white/10 bg-white/[0.04] px-1 py-0.5 text-[9.5px] text-[#7A7A84]">
+                    Off
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  disabled
+                  role="switch"
+                  aria-checked={false}
+                  aria-label="Web Search unavailable"
+                  className="relative inline-flex h-5 w-9 cursor-not-allowed items-center rounded-full bg-[#2A2A30] opacity-55"
+                >
+                  <span className="inline-block h-3.5 w-3.5 translate-x-1 rounded-full bg-[#8A8A94]" />
+                </button>
+              </div>
+
+              {/* Demo Connectors: Gmail, Slack, HubSpot, Notion */}
+              {COMPOSER_CONNECTORS.map((conn) => {
+                const isOn = connectedSlugs.includes(conn.slug);
+                return (
+                  <div
+                    key={conn.slug}
+                    className="flex items-center justify-between rounded-[8px] px-2.5 py-2 transition-colors hover:bg-white/[0.05]"
+                  >
+                    <span className="flex items-center gap-2.5 text-[#E5E5EC]">
+                      <span className="inline-flex h-5 w-5 items-center justify-center">
+                        <IntegrationIcon slug={conn.slug} className="h-4 w-4" />
+                      </span>
+                      <span>{conn.name}</span>
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={isOn}
+                      aria-label={`Toggle ${conn.name} demo connector`}
+                      onClick={() => persistConnectorToggle(conn.slug)}
+                      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                        isOn ? "bg-[#7045EA]" : "bg-[#2C2C32]"
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform ${
+                          isOn ? "translate-x-[18px]" : "translate-x-1"
+                        }`}
+                      />
+                    </button>
+                  </div>
+                );
+              })}
+
+              <div className="my-1.5 border-t border-[#242428]" />
+
+              {/* Memory Toggle (Persisted in SQLite workspace_settings) */}
+              <div className="flex items-center justify-between rounded-[8px] px-2.5 py-2 transition-colors hover:bg-white/[0.05]">
+                <div className="flex items-center gap-2.5">
+                  <Lightbulb className="h-4 w-4 text-[#A0A0A8]" />
+                  <div>
+                    <div className="text-[13px] text-[#E5E5EC]">Memory</div>
+                    <div className="text-[10px] text-[#7A7A84]">Use prior chat turns</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={memoryEnabled}
+                  aria-label="Toggle conversation memory"
+                  onClick={persistMemoryToggle}
+                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                    memoryEnabled ? "bg-[#7045EA]" : "bg-[#2C2C32]"
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform ${
+                      memoryEnabled ? "translate-x-[18px]" : "translate-x-1"
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Add connector (opens Add Connectors modal) */}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setConnectorsOpen(false);
+                  setAddConnectorsModalOpen(true);
+                }}
+                className="flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[#E5E5EC] transition-colors hover:bg-white/[0.06] hover:text-white"
+              >
+                <Plus className="h-4 w-4 text-[#A0A0A8]" />
+                <span>Add connector</span>
+              </button>
+
+              {/* Manage connectors (navigates to /integrations) */}
+              <Link
+                href="/integrations"
+                role="menuitem"
+                onClick={() => setConnectorsOpen(false)}
+                className="flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[#E5E5EC] transition-colors hover:bg-white/[0.06] hover:text-white"
+              >
+                <Settings className="h-4 w-4 text-[#A0A0A8]" />
+                <span>Manage connectors</span>
+              </Link>
+
+              <div className="mt-1 border-t border-[#242428] px-2.5 pt-1.5 pb-1 text-[10px] leading-snug text-[#70707A]">
+                Demo connectors (no live OAuth). 12 internal workspace AI tools remain active.
               </div>
             </div>
           )}
@@ -305,6 +844,20 @@ export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) 
         </div>
       </div>
 
+      {fileError && (
+        <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#242424] pt-2 text-[11px] text-rose-300">
+          <span>{fileError}</span>
+          <button
+            type="button"
+            onClick={() => setFileError(null)}
+            aria-label="Dismiss file error"
+            className="text-rose-200 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       {micNotice && (
         <p className="mt-2 border-t border-[#242424] pt-2 text-[11px] text-amber-300">
           Voice dictation is a demonstration placeholder—type your message above.
@@ -327,11 +880,7 @@ export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) 
             className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3.5 py-2 text-[12px] text-amber-200"
           >
             <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-400" />
-            <span>
-              AI provider not configured — add <code className="font-mono text-amber-100">OPENAI_API_KEY</code>{" "}
-              to <code className="font-mono text-amber-100">backend/.env</code> to enable live AskFred
-              responses.
-            </span>
+            <span>{aiStatus.data.message}</span>
           </div>
         )}
 
@@ -378,8 +927,8 @@ export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) 
           {persistedMessages.map((msg) => {
             if (msg.role === "user") {
               return (
-                <div key={msg.id} className="flex justify-end">
-                  <div className="max-w-[82%] whitespace-pre-wrap rounded-2xl bg-[#1F1A36] px-4 py-2.5 text-[13.5px] leading-relaxed text-[#F2F2F2]">
+                <div key={msg.id} className="ff-message-enter flex justify-end">
+                  <div className="max-w-[82%] whitespace-pre-wrap rounded-2xl bg-[#19142B] px-4 py-2.5 text-[13.5px] leading-relaxed text-[#F2F2F2]">
                     {msg.content}
                   </div>
                 </div>
@@ -391,8 +940,8 @@ export function AskFredComposer({ onThreadActiveChange }: AskFredComposerProps) 
             const proposals = msg.pending_proposals ?? [];
 
             return (
-              <div key={msg.id} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#262626] bg-[#161616] text-[#A88BFF]">
+              <div key={msg.id} className="ff-message-enter flex items-start gap-3">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#222222] bg-[#141414] text-[#A88BFF]">
                   <Sparkles className="h-3.5 w-3.5" />
                 </span>
                 <div className="min-w-0 flex-1 space-y-2.5">

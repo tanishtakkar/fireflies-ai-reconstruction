@@ -14,6 +14,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Fireflies.ai — Meeting Notes & AI Workspace",
   description: "Fireflies-inspired meeting intelligence, transcription, search, and AI workspace.",
+  icons: {
+    icon: [
+      { url: "/brand/brand-mark.webp", type: "image/webp" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    shortcut: "/brand/brand-mark.webp",
+    apple: "/brand/brand-mark.webp",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

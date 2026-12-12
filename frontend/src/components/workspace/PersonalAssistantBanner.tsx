@@ -22,7 +22,7 @@ export function PersonalAssistantBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-          className="w-full max-w-[600px] rounded-xl border border-[#2C234B] bg-[#19152B] px-4 py-3 shadow-lg"
+          className="w-full max-w-[600px] rounded-xl border border-[#282044] bg-[#19142B] px-4 py-3 shadow-lg"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -34,7 +34,7 @@ export function PersonalAssistantBanner() {
                   Meet your Personal Assistant
                 </div>
                 <div className="text-[12px] text-[#A0A0A0]">
-                  Stay ahead with daily briefs, meeting prep and tasks.
+                  Daily briefs, meeting prep and follow-ups in one place.
                 </div>
               </div>
             </div>

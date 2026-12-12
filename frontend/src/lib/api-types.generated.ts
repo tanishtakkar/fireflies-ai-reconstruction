@@ -4,6 +4,252 @@
  */
 
 export interface paths {
+    "/api/v1/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liveness health check */
+        get: operations["get_health_api_v1_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Database and SQLite FTS5 readiness check */
+        get: operations["get_readiness_api_v1_ready_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meetings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List meetings with filtering, sorting, and pagination */
+        get: operations["list_meetings_api_v1_meetings_get"];
+        put?: never;
+        /** Create a new meeting */
+        post: operations["create_meeting_api_v1_meetings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meetings/{meeting_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get full meeting detail including speaker analytics */
+        get: operations["get_meeting_api_v1_meetings__meeting_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete a meeting and cascade dependent records */
+        delete: operations["delete_meeting_api_v1_meetings__meeting_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update meeting metadata with optimistic concurrency */
+        patch: operations["update_meeting_api_v1_meetings__meeting_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/meetings/{meeting_id}/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get ordered transcript segments for a meeting */
+        get: operations["get_transcript_api_v1_meetings__meeting_id__transcript_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Batch update transcript segments with optimistic concurrency */
+        patch: operations["patch_transcript_api_v1_meetings__meeting_id__transcript_patch"];
+        trace?: never;
+    };
+    "/api/v1/meetings/{meeting_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get meeting summary and ordered sections */
+        get: operations["get_summary_api_v1_meetings__meeting_id__summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update meeting summary and sections with optimistic concurrency */
+        patch: operations["update_summary_api_v1_meetings__meeting_id__summary_patch"];
+        trace?: never;
+    };
+    "/api/v1/meetings/{meeting_id}/summary/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate deterministic local extractive draft summary from transcript */
+        post: operations["generate_summary_api_v1_meetings__meeting_id__summary_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List action items across all meetings */
+        get: operations["list_all_tasks_api_v1_tasks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meetings/{meeting_id}/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List action items for a specific meeting */
+        get: operations["list_meeting_tasks_api_v1_meetings__meeting_id__tasks_get"];
+        put?: never;
+        /** Create an action item for a meeting */
+        post: operations["create_meeting_task_api_v1_meetings__meeting_id__tasks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{task_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an action item */
+        delete: operations["delete_task_api_v1_tasks__task_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update or complete an action item with optimistic concurrency */
+        patch: operations["update_task_api_v1_tasks__task_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Global FTS5 search across meetings, transcripts, summaries, and tasks */
+        get: operations["search_workspace_api_v1_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/import/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import a TXT, VTT, or JSON transcript atomically with idempotency support */
+        post: operations["import_transcript_api_v1_import_transcript_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meetings/{meeting_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export persisted meeting data as Markdown, TXT, VTT, or JSON */
+        get: operations["export_meeting_api_v1_meetings__meeting_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get workspace settings and onboarding preferences */
+        get: operations["get_settings_api_v1_settings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update workspace settings with optimistic concurrency */
+        patch: operations["update_settings_api_v1_settings_patch"];
+        trace?: never;
+    };
     "/api/v1/ai-skills": {
         parameters: {
             query?: never;
@@ -57,17 +303,160 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/analytics/overview": {
+    "/api/v1/voice-agents": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get Analytics Overview */
-        get: operations["get_analytics_overview_api_v1_analytics_overview_get"];
+        /** List Voice Agents */
+        get: operations["list_voice_agents_api_v1_voice_agents_get"];
+        put?: never;
+        /** Create Voice Agent */
+        post: operations["create_voice_agent_api_v1_voice_agents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice-agents/{agent_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
         put?: never;
         post?: never;
+        /** Delete Voice Agent */
+        delete: operations["delete_voice_agent_api_v1_voice_agents__agent_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Voice Agent */
+        patch: operations["update_voice_agent_api_v1_voice_agents__agent_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/scheduler-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Scheduler Links */
+        get: operations["list_scheduler_links_api_v1_scheduler_links_get"];
+        put?: never;
+        /** Create Scheduler Link */
+        post: operations["create_scheduler_link_api_v1_scheduler_links_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/scheduler-links/{link_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Scheduler Link */
+        delete: operations["delete_scheduler_link_api_v1_scheduler_links__link_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Scheduler Link */
+        patch: operations["update_scheduler_link_api_v1_scheduler_links__link_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/team/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Team Members */
+        get: operations["list_team_members_api_v1_team_members_get"];
+        put?: never;
+        /** Invite Team Member */
+        post: operations["invite_team_member_api_v1_team_members_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/team/members/{member_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Team Member */
+        delete: operations["delete_team_member_api_v1_team_members__member_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Team Member */
+        patch: operations["update_team_member_api_v1_team_members__member_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Notifications */
+        get: operations["list_notifications_api_v1_notifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{notification_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Notification */
+        delete: operations["delete_notification_api_v1_notifications__notification_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Notification */
+        patch: operations["update_notification_api_v1_notifications__notification_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark All Notifications Read */
+        post: operations["mark_all_notifications_read_api_v1_notifications_read_all_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -100,6 +489,40 @@ export interface paths {
         };
         /** Get Meeting Prep */
         get: operations["get_meeting_prep_api_v1_briefs_meeting_prep_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Analytics Overview */
+        get: operations["get_analytics_overview_api_v1_analytics_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Ai Status */
+        get: operations["get_ai_status_api_v1_chat_status_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -145,23 +568,6 @@ export interface paths {
         patch: operations["rename_conversation_api_v1_chat_conversations__conversation_id__patch"];
         trace?: never;
     };
-    "/api/v1/chat/conversations/{conversation_id}/actions/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Confirm Proposed Action */
-        post: operations["confirm_proposed_action_api_v1_chat_conversations__conversation_id__actions_confirm_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/chat/conversations/{conversation_id}/messages/stream": {
         parameters: {
             query?: never;
@@ -179,41 +585,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/chat/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Ai Status */
-        get: operations["get_ai_status_api_v1_chat_status_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Liveness health check */
-        get: operations["get_health_api_v1_health_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/import/transcript": {
+    "/api/v1/chat/conversations/{conversation_id}/actions/confirm": {
         parameters: {
             query?: never;
             header?: never;
@@ -222,87 +594,52 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Import a TXT, VTT, or JSON transcript atomically with idempotency support */
-        post: operations["import_transcript_api_v1_import_transcript_post"];
+        /** Confirm Proposed Action */
+        post: operations["confirm_proposed_action_api_v1_chat_conversations__conversation_id__actions_confirm_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/meetings": {
+    "/api/v1/channels": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** List meetings with filtering, sorting, and pagination */
-        get: operations["list_meetings_api_v1_meetings_get"];
+        /** List Channels */
+        get: operations["list_channels_api_v1_channels_get"];
         put?: never;
-        /** Create a new meeting */
-        post: operations["create_meeting_api_v1_meetings_post"];
+        /** Create Channel */
+        post: operations["create_channel_api_v1_channels_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/meetings/{meeting_id}": {
+    "/api/v1/channels/{channel_id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get full meeting detail including speaker analytics */
-        get: operations["get_meeting_api_v1_meetings__meeting_id__get"];
+        /** Get Channel */
+        get: operations["get_channel_api_v1_channels__channel_id__get"];
         put?: never;
         post?: never;
-        /** Delete a meeting and cascade dependent records */
-        delete: operations["delete_meeting_api_v1_meetings__meeting_id__delete"];
+        /** Delete Channel */
+        delete: operations["delete_channel_api_v1_channels__channel_id__delete"];
         options?: never;
         head?: never;
-        /** Update meeting metadata with optimistic concurrency */
-        patch: operations["update_meeting_api_v1_meetings__meeting_id__patch"];
+        /** Update Channel */
+        patch: operations["update_channel_api_v1_channels__channel_id__patch"];
         trace?: never;
     };
-    "/api/v1/meetings/{meeting_id}/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Export persisted meeting data as Markdown, TXT, VTT, or JSON */
-        get: operations["export_meeting_api_v1_meetings__meeting_id__export_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/meetings/{meeting_id}/summary": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get meeting summary and ordered sections */
-        get: operations["get_summary_api_v1_meetings__meeting_id__summary_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Update meeting summary and sections with optimistic concurrency */
-        patch: operations["update_summary_api_v1_meetings__meeting_id__summary_patch"];
-        trace?: never;
-    };
-    "/api/v1/meetings/{meeting_id}/summary/generate": {
+    "/api/v1/channels/{channel_id}/meetings/{meeting_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -311,68 +648,16 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Generate deterministic local extractive draft summary from transcript */
-        post: operations["generate_summary_api_v1_meetings__meeting_id__summary_generate_post"];
-        delete?: never;
+        /** Add Meeting To Channel */
+        post: operations["add_meeting_to_channel_api_v1_channels__channel_id__meetings__meeting_id__post"];
+        /** Remove Meeting From Channel */
+        delete: operations["remove_meeting_from_channel_api_v1_channels__channel_id__meetings__meeting_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/meetings/{meeting_id}/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List action items for a specific meeting */
-        get: operations["list_meeting_tasks_api_v1_meetings__meeting_id__tasks_get"];
-        put?: never;
-        /** Create an action item for a meeting */
-        post: operations["create_meeting_task_api_v1_meetings__meeting_id__tasks_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/meetings/{meeting_id}/transcript": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get ordered transcript segments for a meeting */
-        get: operations["get_transcript_api_v1_meetings__meeting_id__transcript_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Batch update transcript segments with optimistic concurrency */
-        patch: operations["patch_transcript_api_v1_meetings__meeting_id__transcript_patch"];
-        trace?: never;
-    };
-    "/api/v1/notifications": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Notifications */
-        get: operations["list_notifications_api_v1_notifications_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/notifications/read-all": {
+    "/api/v1/ai-skills/preview": {
         parameters: {
             query?: never;
             header?: never;
@@ -381,15 +666,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Mark All Notifications Read */
-        post: operations["mark_all_notifications_read_api_v1_notifications_read_all_post"];
+        /** Preview Ai Skill */
+        post: operations["preview_ai_skill_api_v1_ai_skills_preview_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/notifications/{notification_id}": {
+    "/api/v1/voice-agents/chat": {
         parameters: {
             query?: never;
             header?: never;
@@ -398,51 +683,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post?: never;
-        /** Delete Notification */
-        delete: operations["delete_notification_api_v1_notifications__notification_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Notification */
-        patch: operations["update_notification_api_v1_notifications__notification_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/ready": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Database and SQLite FTS5 readiness check */
-        get: operations["get_readiness_api_v1_ready_get"];
-        put?: never;
-        post?: never;
+        /** Voice Agent Chat */
+        post: operations["voice_agent_chat_api_v1_voice_agents_chat_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/scheduler-links": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Scheduler Links */
-        get: operations["list_scheduler_links_api_v1_scheduler_links_get"];
-        put?: never;
-        /** Create Scheduler Link */
-        post: operations["create_scheduler_link_api_v1_scheduler_links_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduler-links/{link_id}": {
+    "/api/v1/email-assistant/chat": {
         parameters: {
             query?: never;
             header?: never;
@@ -451,155 +700,12 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post?: never;
-        /** Delete Scheduler Link */
-        delete: operations["delete_scheduler_link_api_v1_scheduler_links__link_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Scheduler Link */
-        patch: operations["update_scheduler_link_api_v1_scheduler_links__link_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/search": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Global FTS5 search across meetings, transcripts, summaries, and tasks */
-        get: operations["search_workspace_api_v1_search_get"];
-        put?: never;
-        post?: never;
+        /** Email Assistant Chat */
+        post: operations["email_assistant_chat_api_v1_email_assistant_chat_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/v1/settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get workspace settings and onboarding preferences */
-        get: operations["get_settings_api_v1_settings_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Update workspace settings with optimistic concurrency */
-        patch: operations["update_settings_api_v1_settings_patch"];
-        trace?: never;
-    };
-    "/api/v1/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List action items across all meetings */
-        get: operations["list_all_tasks_api_v1_tasks_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tasks/{task_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Delete an action item */
-        delete: operations["delete_task_api_v1_tasks__task_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update or complete an action item with optimistic concurrency */
-        patch: operations["update_task_api_v1_tasks__task_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/team/members": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Team Members */
-        get: operations["list_team_members_api_v1_team_members_get"];
-        put?: never;
-        /** Invite Team Member */
-        post: operations["invite_team_member_api_v1_team_members_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/team/members/{member_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Delete Team Member */
-        delete: operations["delete_team_member_api_v1_team_members__member_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Team Member */
-        patch: operations["update_team_member_api_v1_team_members__member_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/voice-agents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Voice Agents */
-        get: operations["list_voice_agents_api_v1_voice_agents_get"];
-        put?: never;
-        /** Create Voice Agent */
-        post: operations["create_voice_agent_api_v1_voice_agents_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/voice-agents/{agent_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Delete Voice Agent */
-        delete: operations["delete_voice_agent_api_v1_voice_agents__agent_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Voice Agent */
-        patch: operations["update_voice_agent_api_v1_voice_agents__agent_id__patch"];
         trace?: never;
     };
 }
@@ -608,6 +714,8 @@ export interface components {
     schemas: {
         /** AISkillCreate */
         AISkillCreate: {
+            /** Name */
+            name: string;
             /**
              * Category
              * @default Engineering
@@ -619,6 +727,11 @@ export interface components {
              */
             description: string;
             /**
+             * Prompt Template
+             * @default
+             */
+            prompt_template: string;
+            /**
              * Icon Color
              * @default #7C4DFF
              */
@@ -628,57 +741,86 @@ export interface components {
              * @default true
              */
             is_enabled: boolean;
-            /** Name */
-            name: string;
-            /**
-             * Prompt Template
-             * @default
-             */
-            prompt_template: string;
         };
         /** AISkillListOut */
         AISkillListOut: {
-            /** Enabled Count */
-            enabled_count: number;
             /** Items */
             items: components["schemas"]["AISkillOut"][];
             /** Total */
             total: number;
+            /** Enabled Count */
+            enabled_count: number;
         };
         /** AISkillOut */
         AISkillOut: {
-            /** Author */
-            author: string;
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
             /** Category */
             category: string;
+            /** Description */
+            description: string;
+            /** Prompt Template */
+            prompt_template: string;
+            /** Author */
+            author: string;
+            /** Usage Count */
+            usage_count: number;
+            /** Is Enabled */
+            is_enabled: boolean;
+            /** Is Custom */
+            is_custom: boolean;
+            /** Icon Color */
+            icon_color: string;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /** Description */
-            description: string;
-            /** Icon Color */
-            icon_color: string;
-            /** Id */
-            id: string;
-            /** Is Custom */
-            is_custom: boolean;
-            /** Is Enabled */
-            is_enabled: boolean;
-            /** Name */
-            name: string;
-            /** Prompt Template */
-            prompt_template: string;
-            /** Slug */
-            slug: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /** Usage Count */
-            usage_count: number;
+        };
+        /** AISkillPreviewMeetingOut */
+        AISkillPreviewMeetingOut: {
+            /** Meeting Id */
+            meeting_id: string;
+            /** Meeting Title */
+            meeting_title: string;
+            /** Has Transcript */
+            has_transcript: boolean;
+            /** Notes */
+            notes?: string[];
+        };
+        /** AISkillPreviewRequest */
+        AISkillPreviewRequest: {
+            /** Prompt */
+            prompt: string;
+            /** Meeting Ids */
+            meeting_ids: string[];
+        };
+        /** AISkillPreviewResponse */
+        AISkillPreviewResponse: {
+            /** Generator */
+            generator: string;
+            /** Model */
+            model?: string | null;
+            /** Ai Generated */
+            ai_generated: boolean;
+            /** Notice */
+            notice?: string | null;
+            /** Results */
+            results: components["schemas"]["AISkillPreviewMeetingOut"][];
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
         };
         /** AISkillRunRequest */
         AISkillRunRequest: {
@@ -687,175 +829,171 @@ export interface components {
         };
         /** AISkillRunResult */
         AISkillRunResult: {
+            /** Skill Id */
+            skill_id: string;
+            /** Skill Name */
+            skill_name: string;
+            /** Meeting Id */
+            meeting_id: string;
+            /** Meeting Title */
+            meeting_title: string;
+            /** Generator */
+            generator: string;
+            /** Highlights */
+            highlights: string[];
             /**
              * Generated At
              * Format: date-time
              */
             generated_at: string;
-            /** Generator */
-            generator: string;
-            /** Highlights */
-            highlights: string[];
-            /** Meeting Id */
-            meeting_id: string;
-            /** Meeting Title */
-            meeting_title: string;
-            /** Skill Id */
-            skill_id: string;
-            /** Skill Name */
-            skill_name: string;
         };
         /** AISkillUpdate */
         AISkillUpdate: {
+            /** Name */
+            name?: string | null;
             /** Category */
             category?: string | null;
             /** Description */
             description?: string | null;
+            /** Prompt Template */
+            prompt_template?: string | null;
             /** Icon Color */
             icon_color?: string | null;
             /** Is Enabled */
             is_enabled?: boolean | null;
-            /** Name */
-            name?: string | null;
-            /** Prompt Template */
-            prompt_template?: string | null;
         };
         /** AIStatusOut */
         AIStatusOut: {
             /** Configured */
             configured: boolean;
-            /** Max History Messages */
-            max_history_messages: number;
-            /** Max Output Tokens */
-            max_output_tokens: number;
-            /** Message */
-            message: string;
-            /** Model */
-            model: string;
             /** Provider */
             provider: string;
+            /** Model */
+            model: string;
+            /** Max Output Tokens */
+            max_output_tokens: number;
+            /** Max History Messages */
+            max_history_messages: number;
             /** Tools Count */
             tools_count: number;
+            /** Message */
+            message: string;
         };
         /** ActionItemCreateRequest */
         ActionItemCreateRequest: {
-            /** Assignee Name */
-            assignee_name?: string | null;
-            /** Due Date */
-            due_date?: string | null;
-            /** @default medium */
-            priority: components["schemas"]["TaskPriority"];
-            /** Source Timestamp Ms */
-            source_timestamp_ms?: number | null;
-            /** @default open */
-            status: components["schemas"]["TaskStatus"];
             /** Title */
             title: string;
+            /** Assignee Name */
+            assignee_name?: string | null;
+            /** @default open */
+            status: components["schemas"]["TaskStatus"];
+            /** @default medium */
+            priority: components["schemas"]["TaskPriority"];
+            /** Due Date */
+            due_date?: string | null;
+            /** Source Timestamp Ms */
+            source_timestamp_ms?: number | null;
         };
         /** ActionItemOut */
         ActionItemOut: {
-            /** Assignee Name */
-            assignee_name?: string | null;
+            /** Id */
+            id: string;
+            /** Meeting Id */
+            meeting_id: string;
             /** Assignee Participant Id */
             assignee_participant_id?: string | null;
+            /** Assignee Name */
+            assignee_name?: string | null;
+            /** Title */
+            title: string;
+            /** Status */
+            status: string;
+            /** Priority */
+            priority: string;
+            /** Due Date */
+            due_date?: string | null;
+            /** Source Timestamp Ms */
+            source_timestamp_ms?: number | null;
+            /** Version */
+            version: number;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /** Due Date */
-            due_date?: string | null;
-            /** Id */
-            id: string;
-            /** Meeting Id */
-            meeting_id: string;
-            /** Priority */
-            priority: string;
-            /** Source Timestamp Ms */
-            source_timestamp_ms?: number | null;
-            /** Status */
-            status: string;
-            /** Title */
-            title: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /** Version */
-            version: number;
         };
         /** ActionItemUpdateRequest */
         ActionItemUpdateRequest: {
-            /** Assignee Name */
-            assignee_name?: string | null;
-            /** Due Date */
-            due_date?: string | null;
             /** Expected Version */
             expected_version: number;
-            priority?: components["schemas"]["TaskPriority"] | null;
-            /** Source Timestamp Ms */
-            source_timestamp_ms?: number | null;
-            status?: components["schemas"]["TaskStatus"] | null;
             /** Title */
             title?: string | null;
+            /** Assignee Name */
+            assignee_name?: string | null;
+            status?: components["schemas"]["TaskStatus"] | null;
+            priority?: components["schemas"]["TaskPriority"] | null;
+            /** Due Date */
+            due_date?: string | null;
+            /** Source Timestamp Ms */
+            source_timestamp_ms?: number | null;
         };
         /** AnalyticsOverviewOut */
         AnalyticsOverviewOut: {
-            /** Completed Tasks */
-            completed_tasks: number;
             /**
              * Generated At
              * Format: date-time
              */
             generated_at: string;
-            /** Open Tasks */
-            open_tasks: number;
-            /** Platforms */
-            platforms: components["schemas"]["PlatformCountOut"][];
             /** Source Notice */
             source_notice: string;
-            /** Task Completion Rate */
-            task_completion_rate: number;
-            /** Top Speakers */
-            top_speakers: components["schemas"]["SpeakerMetricOverviewOut"][];
-            /** Top Topics */
-            top_topics: components["schemas"]["TopicCountOut"][];
-            /** Total Duration Minutes */
-            total_duration_minutes: number;
             /** Total Meetings */
             total_meetings: number;
-            /** Total Tasks */
-            total_tasks: number;
+            /** Total Duration Minutes */
+            total_duration_minutes: number;
             /** Total Transcript Segments */
             total_transcript_segments: number;
+            /** Total Tasks */
+            total_tasks: number;
+            /** Completed Tasks */
+            completed_tasks: number;
+            /** Open Tasks */
+            open_tasks: number;
+            /** Task Completion Rate */
+            task_completion_rate: number;
+            /** Top Topics */
+            top_topics: components["schemas"]["TopicCountOut"][];
+            /** Platforms */
+            platforms: components["schemas"]["PlatformCountOut"][];
+            /** Top Speakers */
+            top_speakers: components["schemas"]["SpeakerMetricOverviewOut"][];
         };
         /** Body_import_transcript_api_v1_import_transcript_post */
         Body_import_transcript_api_v1_import_transcript_post: {
             /** File */
             file?: string | null;
+            /** Raw Content */
+            raw_content?: string | null;
             /** Format */
             format?: string | null;
+            /** Title */
+            title?: string | null;
             /**
              * Platform
              * @default upload
              */
             platform: string;
-            /** Raw Content */
-            raw_content?: string | null;
-            /** Title */
-            title?: string | null;
         };
         /** BriefMeetingSummaryItem */
         BriefMeetingSummaryItem: {
-            /** Duration Seconds */
-            duration_seconds: number;
             /** Meeting Id */
             meeting_id: string;
-            /** Open Tasks Count */
-            open_tasks_count: number;
-            /** Overview */
-            overview: string | null;
+            /** Title */
+            title: string;
             /** Platform */
             platform: string;
             /**
@@ -863,25 +1001,83 @@ export interface components {
              * Format: date-time
              */
             started_at: string;
-            /** Title */
-            title: string;
+            /** Duration Seconds */
+            duration_seconds: number;
+            /** Overview */
+            overview: string | null;
+            /** Open Tasks Count */
+            open_tasks_count: number;
         };
         /** BriefTaskItem */
         BriefTaskItem: {
+            /** Task Id */
+            task_id: string;
             /** Meeting Id */
             meeting_id: string;
             /** Meeting Title */
             meeting_title: string;
+            /** Title */
+            title: string;
             /** Owner Name */
             owner_name: string | null;
             /** Priority */
             priority: string;
             /** Status */
             status: string;
-            /** Task Id */
-            task_id: string;
-            /** Title */
-            title: string;
+        };
+        /** ChannelCreate */
+        ChannelCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Is Private
+             * @default false
+             */
+            is_private: boolean;
+        };
+        /** ChannelListOut */
+        ChannelListOut: {
+            /** Items */
+            items: components["schemas"]["ChannelOut"][];
+            /** Total */
+            total: number;
+        };
+        /** ChannelOut */
+        ChannelOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Is Private */
+            is_private: boolean;
+            /** Is Seed */
+            is_seed: boolean;
+            /**
+             * Meeting Count
+             * @default 0
+             */
+            meeting_count: number;
+            /** Meeting Ids */
+            meeting_ids?: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ChannelUpdate */
+        ChannelUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Is Private */
+            is_private?: boolean | null;
         };
         /** ChatConversationCreate */
         ChatConversationCreate: {
@@ -903,20 +1099,22 @@ export interface components {
         };
         /** ChatConversationOut */
         ChatConversationOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
             /** Id */
             id: string;
+            /** Title */
+            title: string;
             /**
              * Message Count
              * @default 0
              */
             message_count: number;
-            /** Title */
-            title: string;
+            /** Matched Snippet */
+            matched_snippet?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -930,44 +1128,55 @@ export interface components {
         };
         /** ChatMessageOut */
         ChatMessageOut: {
-            /** Content */
-            content: string;
-            /** Conversation Id */
-            conversation_id: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
             /** Id */
             id: string;
-            /** Model */
-            model?: string | null;
-            /** Pending Proposals */
-            pending_proposals?: components["schemas"]["ProposedActionOut"][];
+            /** Conversation Id */
+            conversation_id: string;
             /**
              * Role
              * @enum {string}
              */
             role: "user" | "assistant" | "system" | "tool";
+            /** Content */
+            content: string;
+            /** Model */
+            model?: string | null;
             /**
              * Status
              * @enum {string}
              */
             status: "streaming" | "completed" | "cancelled" | "error" | "pending_confirmation";
+            usage?: components["schemas"]["ChatUsageOut"] | null;
             /** Tools */
             tools?: components["schemas"]["ChatToolTraceOut"][];
-            usage?: components["schemas"]["ChatUsageOut"] | null;
+            /** Pending Proposals */
+            pending_proposals?: components["schemas"]["ProposedActionOut"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** ChatStreamMessageRequest */
         ChatStreamMessageRequest: {
             /** Content */
             content: string;
+            /** Skill Id */
+            skill_id?: string | null;
+            /** Context Meeting Ids */
+            context_meeting_ids?: string[];
+            /**
+             * Memory Enabled
+             * @default true
+             */
+            memory_enabled: boolean;
         };
         /** ChatToolTraceOut */
         ChatToolTraceOut: {
             /** Call Id */
             call_id: string;
+            /** Tool */
+            tool: string;
             /** Ok */
             ok: boolean;
             /**
@@ -977,8 +1186,6 @@ export interface components {
             requires_confirmation: boolean;
             /** Summary */
             summary: string;
-            /** Tool */
-            tool: string;
         };
         /** ChatUsageOut */
         ChatUsageOut: {
@@ -1012,10 +1219,10 @@ export interface components {
         };
         /** ConfirmActionResponse */
         ConfirmActionResponse: {
-            /** Action Type */
-            action_type: string;
             /** Executed */
             executed: boolean;
+            /** Action Type */
+            action_type: string;
             /** Message */
             message: string;
             /** Message Id */
@@ -1028,31 +1235,56 @@ export interface components {
              * Format: date-time
              */
             generated_at: string;
-            /** High Priority Tasks Count */
-            high_priority_tasks_count: number;
-            /** Key Decisions */
-            key_decisions: string[];
-            /** Open Tasks Count */
-            open_tasks_count: number;
-            /** Priority Tasks */
-            priority_tasks: components["schemas"]["BriefTaskItem"][];
-            /** Recent Meetings */
-            recent_meetings: components["schemas"]["BriefMeetingSummaryItem"][];
             /** Source Notice */
             source_notice: string;
-            /** Top Topics */
-            top_topics: string[];
             /** Total Meetings Analyzed */
             total_meetings_analyzed: number;
+            /** Open Tasks Count */
+            open_tasks_count: number;
+            /** High Priority Tasks Count */
+            high_priority_tasks_count: number;
+            /** Recent Meetings */
+            recent_meetings: components["schemas"]["BriefMeetingSummaryItem"][];
+            /** Priority Tasks */
+            priority_tasks: components["schemas"]["BriefTaskItem"][];
+            /** Key Decisions */
+            key_decisions: string[];
+            /** Top Topics */
+            top_topics: string[];
+        };
+        /** EmailAssistantChatRequest */
+        EmailAssistantChatRequest: {
+            /** Prompt */
+            prompt: string;
+            /**
+             * Tone
+             * @default Professional & concise
+             */
+            tone: string;
+            /** Meeting Id */
+            meeting_id?: string | null;
+            /** Synthetic Emails */
+            synthetic_emails?: components["schemas"]["SyntheticEmailItem"][];
+        };
+        /** EmailAssistantChatResponse */
+        EmailAssistantChatResponse: {
+            /** Reply */
+            reply: string;
+            /** Provider */
+            provider: string;
+            /** Model */
+            model: string;
+            /** Source Meeting Title */
+            source_meeting_title?: string | null;
         };
         /** ErrorBody */
         ErrorBody: {
             /** Code */
             code: string;
-            /** Details */
-            details?: components["schemas"]["ErrorDetail"][];
             /** Message */
             message: string;
+            /** Details */
+            details?: components["schemas"]["ErrorDetail"][];
             /** Request Id */
             request_id: string;
         };
@@ -1074,54 +1306,62 @@ export interface components {
         };
         /** HealthResponse */
         HealthResponse: {
-            /** Environment */
-            environment: string;
-            /** Service */
-            service: string;
             /**
              * Status
              * @example ok
              */
             status: string;
+            /** Service */
+            service: string;
+            /** Version */
+            version: string;
+            /** Environment */
+            environment: string;
             /**
              * Timestamp Utc
              * Format: date-time
              */
             timestamp_utc: string;
-            /** Version */
-            version: string;
         };
         /** ImportTranscriptOut */
         ImportTranscriptOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
+            /** Import Id */
+            import_id: string;
+            /** Meeting Id */
+            meeting_id: string;
+            /** Title */
+            title: string;
+            /** Source Format */
+            source_format: string;
+            /** Segment Count */
+            segment_count: number;
             /** Has Source Timestamps */
             has_source_timestamps: boolean;
+            /** Sha256 Checksum */
+            sha256_checksum: string;
             /**
              * Idempotent Replay
              * @default false
              */
             idempotent_replay: boolean;
-            /** Import Id */
-            import_id: string;
-            /** Meeting Id */
-            meeting_id: string;
-            /** Segment Count */
-            segment_count: number;
-            /** Sha256 Checksum */
-            sha256_checksum: string;
-            /** Source Format */
-            source_format: string;
-            /** Title */
-            title: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** MeetingCreateRequest */
         MeetingCreateRequest: {
+            /** Title */
+            title: string;
             /** Description */
             description?: string | null;
+            /** @default completed */
+            status: components["schemas"]["MeetingStatus"];
+            /** @default manual */
+            platform: components["schemas"]["MeetingPlatform"];
+            /** Started At */
+            started_at?: string | null;
             /**
              * Duration Ms
              * @default 0
@@ -1134,107 +1374,99 @@ export interface components {
             language: string;
             /** Participants */
             participants?: components["schemas"]["ParticipantInput"][];
-            /** @default manual */
-            platform: components["schemas"]["MeetingPlatform"];
-            /** Started At */
-            started_at?: string | null;
-            /** @default completed */
-            status: components["schemas"]["MeetingStatus"];
-            /** Title */
-            title: string;
             /** Topics */
             topics?: string[];
         };
         /** MeetingDetailOut */
         MeetingDetailOut: {
-            analytics: components["schemas"]["TranscriptAnalyticsOut"];
-            /** Completed Task Count */
-            completed_task_count: number;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Description */
-            description?: string | null;
-            /** Duration Ms */
-            duration_ms: number;
-            /** Has Source Timestamps */
-            has_source_timestamps: boolean;
             /** Id */
             id: string;
-            /** Language */
-            language: string;
-            /** Open Task Count */
-            open_task_count: number;
-            /** Participants */
-            participants?: components["schemas"]["ParticipantOut"][];
+            /** Title */
+            title: string;
+            /** Description */
+            description?: string | null;
+            /** Status */
+            status: string;
             /** Platform */
             platform: string;
-            /** Segment Count */
-            segment_count: number;
             /**
              * Started At
              * Format: date-time
              */
             started_at: string;
-            /** Status */
-            status: string;
-            /** Title */
-            title: string;
+            /** Duration Ms */
+            duration_ms: number;
+            /** Language */
+            language: string;
+            /** Version */
+            version: number;
+            /** Participants */
+            participants?: components["schemas"]["ParticipantOut"][];
             /** Topics */
             topics?: components["schemas"]["TopicOut"][];
+            /** Segment Count */
+            segment_count: number;
+            /** Has Source Timestamps */
+            has_source_timestamps: boolean;
+            /** Open Task Count */
+            open_task_count: number;
+            /** Completed Task Count */
+            completed_task_count: number;
+            analytics: components["schemas"]["TranscriptAnalyticsOut"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /** Version */
-            version: number;
         };
         /** MeetingListItemOut */
         MeetingListItemOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Description */
-            description?: string | null;
-            /** Duration Ms */
-            duration_ms: number;
             /** Id */
             id: string;
-            /** Language */
-            language: string;
-            /** Open Task Count */
-            open_task_count: number;
-            /** Participant Count */
-            participant_count: number;
-            /** Participants */
-            participants?: components["schemas"]["ParticipantOut"][];
+            /** Title */
+            title: string;
+            /** Description */
+            description?: string | null;
+            /** Status */
+            status: string;
             /** Platform */
             platform: string;
-            /** Segment Count */
-            segment_count: number;
             /**
              * Started At
              * Format: date-time
              */
             started_at: string;
-            /** Status */
-            status: string;
-            /** Title */
-            title: string;
+            /** Duration Ms */
+            duration_ms: number;
+            /** Language */
+            language: string;
+            /** Version */
+            version: number;
+            /** Participant Count */
+            participant_count: number;
+            /** Segment Count */
+            segment_count: number;
+            /** Open Task Count */
+            open_task_count: number;
             /** Topics */
             topics?: components["schemas"]["TopicOut"][];
+            /** Participants */
+            participants?: components["schemas"]["ParticipantOut"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /** Version */
-            version: number;
         };
         /**
          * MeetingPlatform
@@ -1243,16 +1475,10 @@ export interface components {
         MeetingPlatform: "zoom" | "google_meet" | "ms_teams" | "upload" | "manual";
         /** MeetingPrepItem */
         MeetingPrepItem: {
-            /** Duration Seconds */
-            duration_seconds: number;
             /** Meeting Id */
             meeting_id: string;
-            /** Open Action Items */
-            open_action_items: components["schemas"]["BriefTaskItem"][];
-            /** Overview */
-            overview: string | null;
-            /** Participants */
-            participants: string[];
+            /** Title */
+            title: string;
             /** Platform */
             platform: string;
             /**
@@ -1260,12 +1486,18 @@ export interface components {
              * Format: date-time
              */
             started_at: string;
-            /** Talking Points */
-            talking_points: string[];
-            /** Title */
-            title: string;
+            /** Duration Seconds */
+            duration_seconds: number;
+            /** Participants */
+            participants: string[];
             /** Topics */
             topics: string[];
+            /** Overview */
+            overview: string | null;
+            /** Talking Points */
+            talking_points: string[];
+            /** Open Action Items */
+            open_action_items: components["schemas"]["BriefTaskItem"][];
         };
         /** MeetingPrepOut */
         MeetingPrepOut: {
@@ -1274,10 +1506,10 @@ export interface components {
              * Format: date-time
              */
             generated_at: string;
-            /** Items */
-            items: components["schemas"]["MeetingPrepItem"][];
             /** Source Notice */
             source_notice: string;
+            /** Items */
+            items: components["schemas"]["MeetingPrepItem"][];
         };
         /**
          * MeetingStatus
@@ -1286,22 +1518,22 @@ export interface components {
         MeetingStatus: "scheduled" | "processing" | "completed" | "archived";
         /** MeetingUpdateRequest */
         MeetingUpdateRequest: {
-            /** Description */
-            description?: string | null;
-            /** Duration Ms */
-            duration_ms?: number | null;
             /** Expected Version */
             expected_version: number;
+            /** Title */
+            title?: string | null;
+            /** Description */
+            description?: string | null;
+            status?: components["schemas"]["MeetingStatus"] | null;
+            platform?: components["schemas"]["MeetingPlatform"] | null;
+            /** Started At */
+            started_at?: string | null;
+            /** Duration Ms */
+            duration_ms?: number | null;
             /** Language */
             language?: string | null;
             /** Participants */
             participants?: components["schemas"]["ParticipantInput"][] | null;
-            platform?: components["schemas"]["MeetingPlatform"] | null;
-            /** Started At */
-            started_at?: string | null;
-            status?: components["schemas"]["MeetingStatus"] | null;
-            /** Title */
-            title?: string | null;
             /** Topics */
             topics?: string[] | null;
         };
@@ -1316,10 +1548,10 @@ export interface components {
         };
         /** NotificationOut */
         NotificationOut: {
-            /** Action Href */
-            action_href: string | null;
-            /** Action Label */
-            action_label: string | null;
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
             /** Body */
             body: string;
             /**
@@ -1327,17 +1559,17 @@ export interface components {
              * @enum {string}
              */
             category: "updates" | "auto_fill" | "status";
+            /** Action Label */
+            action_label: string | null;
+            /** Action Href */
+            action_href: string | null;
+            /** Is Read */
+            is_read: boolean;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /** Id */
-            id: string;
-            /** Is Read */
-            is_read: boolean;
-            /** Title */
-            title: string;
         };
         /** NotificationUpdate */
         NotificationUpdate: {
@@ -1348,12 +1580,12 @@ export interface components {
         PaginatedMeetingsOut: {
             /** Items */
             items: components["schemas"]["MeetingListItemOut"][];
+            /** Total */
+            total: number;
             /** Page */
             page: number;
             /** Page Size */
             page_size: number;
-            /** Total */
-            total: number;
             /** Total Pages */
             total_pages: number;
         };
@@ -1371,14 +1603,14 @@ export interface components {
         };
         /** ParticipantOut */
         ParticipantOut: {
-            /** Avatar Color */
-            avatar_color: string;
+            /** Id */
+            id: string;
             /** Display Name */
             display_name: string;
             /** Email */
             email?: string | null;
-            /** Id */
-            id: string;
+            /** Avatar Color */
+            avatar_color: string;
             /**
              * Role
              * @default attendee
@@ -1392,10 +1624,10 @@ export interface components {
         };
         /** PlatformCountOut */
         PlatformCountOut: {
-            /** Count */
-            count: number;
             /** Platform */
             platform: string;
+            /** Count */
+            count: number;
         };
         /** ProposedActionOut */
         ProposedActionOut: {
@@ -1404,70 +1636,70 @@ export interface components {
              * @enum {string}
              */
             action_type: "create_task" | "update_task" | "complete_task";
+            /** Summary */
+            summary: string;
+            /** Meeting Title */
+            meeting_title?: string | null;
+            /** Current Title */
+            current_title?: string | null;
             /** Arguments */
             arguments: {
                 [key: string]: string | number | boolean | null;
             };
-            /** Current Title */
-            current_title?: string | null;
-            /** Meeting Title */
-            meeting_title?: string | null;
-            /** Summary */
-            summary: string;
         };
         /** ReadinessResponse */
         ReadinessResponse: {
-            /** Database Ok */
-            database_ok: boolean;
-            /** Details */
-            details?: Record<string, never>;
-            /** Fts5 Available */
-            fts5_available: boolean;
-            pragmas: components["schemas"]["SqlitePragmas"];
-            /** Sqlite Version */
-            sqlite_version: string;
             /**
              * Status
              * @example ready
              */
             status: string;
+            /** Database Ok */
+            database_ok: boolean;
+            /** Sqlite Version */
+            sqlite_version: string;
+            /** Fts5 Available */
+            fts5_available: boolean;
+            pragmas: components["schemas"]["SqlitePragmas"];
+            /** Details */
+            details?: Record<string, never>;
         };
         /** SchedulerLinkCreate */
         SchedulerLinkCreate: {
-            /**
-             * Auto Join Fred
-             * @default true
-             */
-            auto_join_fred: boolean;
-            /**
-             * Availability Window
-             * @default Mon–Fri, 9:00 AM – 5:00 PM
-             */
-            availability_window: string;
-            /**
-             * Description
-             * @default
-             */
-            description: string;
+            /** Title */
+            title: string;
+            /** Slug */
+            slug?: string | null;
             /**
              * Duration Minutes
              * @default 30
              */
             duration_minutes: number;
             /**
-             * Is Active
-             * @default true
+             * Availability Window
+             * @default Mon–Fri, 9:00 AM – 5:00 PM
              */
-            is_active: boolean;
-            /** Slug */
-            slug?: string | null;
+            availability_window: string;
             /**
              * Timezone
              * @default UTC
              */
             timezone: string;
-            /** Title */
-            title: string;
+            /**
+             * Auto Join Fred
+             * @default true
+             */
+            auto_join_fred: boolean;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
         };
         /** SchedulerLinkListOut */
         SchedulerLinkListOut: {
@@ -1478,29 +1710,29 @@ export interface components {
         };
         /** SchedulerLinkOut */
         SchedulerLinkOut: {
-            /** Auto Join Fred */
-            auto_join_fred: boolean;
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Slug */
+            slug: string;
+            /** Duration Minutes */
+            duration_minutes: number;
             /** Availability Window */
             availability_window: string;
+            /** Timezone */
+            timezone: string;
+            /** Auto Join Fred */
+            auto_join_fred: boolean;
+            /** Is Active */
+            is_active: boolean;
+            /** Description */
+            description: string;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /** Description */
-            description: string;
-            /** Duration Minutes */
-            duration_minutes: number;
-            /** Id */
-            id: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Slug */
-            slug: string;
-            /** Timezone */
-            timezone: string;
-            /** Title */
-            title: string;
             /**
              * Updated At
              * Format: date-time
@@ -1509,20 +1741,20 @@ export interface components {
         };
         /** SchedulerLinkUpdate */
         SchedulerLinkUpdate: {
-            /** Auto Join Fred */
-            auto_join_fred?: boolean | null;
-            /** Availability Window */
-            availability_window?: string | null;
-            /** Description */
-            description?: string | null;
-            /** Duration Minutes */
-            duration_minutes?: number | null;
-            /** Is Active */
-            is_active?: boolean | null;
-            /** Timezone */
-            timezone?: string | null;
             /** Title */
             title?: string | null;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /** Availability Window */
+            availability_window?: string | null;
+            /** Timezone */
+            timezone?: string | null;
+            /** Auto Join Fred */
+            auto_join_fred?: boolean | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Description */
+            description?: string | null;
         };
         /** SearchHitOut */
         SearchHitOut: {
@@ -1543,16 +1775,16 @@ export interface components {
         };
         /** SearchResponseOut */
         SearchResponseOut: {
-            /** Engine */
-            engine: string;
-            /** Hits */
-            hits?: components["schemas"]["SearchHitOut"][];
             /** Query */
             query: string;
             /** Scope */
             scope: string;
+            /** Engine */
+            engine: string;
             /** Total */
             total: number;
+            /** Hits */
+            hits?: components["schemas"]["SearchHitOut"][];
         };
         /**
          * SectionType
@@ -1561,34 +1793,32 @@ export interface components {
         SectionType: "key_points" | "chapter" | "decision" | "question";
         /** SegmentPatchItem */
         SegmentPatchItem: {
-            /** End Ms */
-            end_ms?: number | null;
-            /** Expected Version */
-            expected_version: number;
             /** Id */
             id: string;
+            /** Expected Version */
+            expected_version: number;
             /** Speaker Label */
             speaker_label?: string | null;
-            /** Start Ms */
-            start_ms?: number | null;
             /** Text */
             text?: string | null;
+            /** Start Ms */
+            start_ms?: number | null;
+            /** End Ms */
+            end_ms?: number | null;
         };
         /** SpeakerMetricOverviewOut */
         SpeakerMetricOverviewOut: {
-            /** Meetings Count */
-            meetings_count: number;
-            /** Segments Count */
-            segments_count: number;
             /** Speaker Label */
             speaker_label: string;
+            /** Segments Count */
+            segments_count: number;
             /** Total Words */
             total_words: number;
+            /** Meetings Count */
+            meetings_count: number;
         };
         /** SpeakerStatOut */
         SpeakerStatOut: {
-            /** Segment Count */
-            segment_count: number;
             /** Speaker Label */
             speaker_label: string;
             /** Talk Time Ms */
@@ -1599,15 +1829,17 @@ export interface components {
             word_count: number;
             /** Wpm */
             wpm: number;
+            /** Segment Count */
+            segment_count: number;
         };
         /** SqlitePragmas */
         SqlitePragmas: {
-            /** Busy Timeout */
-            busy_timeout: number;
-            /** Foreign Keys */
-            foreign_keys: number;
             /** Journal Mode */
             journal_mode: string;
+            /** Foreign Keys */
+            foreign_keys: number;
+            /** Busy Timeout */
+            busy_timeout: number;
             /** Synchronous */
             synchronous: number;
         };
@@ -1615,14 +1847,16 @@ export interface components {
         SummaryOut: {
             /** Id */
             id: string;
-            /** Keywords */
-            keywords?: string[];
             /** Meeting Id */
             meeting_id: string;
-            /** Model Label */
-            model_label: string;
             /** Overview */
             overview: string;
+            /** Keywords */
+            keywords?: string[];
+            /** Model Label */
+            model_label: string;
+            /** Version */
+            version: number;
             /** Sections */
             sections?: components["schemas"]["SummarySectionOut"][];
             /**
@@ -1630,46 +1864,58 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
-            /** Version */
-            version: number;
         };
         /** SummarySectionIn */
         SummarySectionIn: {
-            /** Content */
-            content: string;
             section_type: components["schemas"]["SectionType"];
-            /** Sort Order */
-            sort_order: number;
-            /** Start Ms */
-            start_ms?: number | null;
             /** Title */
             title: string;
+            /** Content */
+            content: string;
+            /** Start Ms */
+            start_ms?: number | null;
+            /** Sort Order */
+            sort_order: number;
         };
         /** SummarySectionOut */
         SummarySectionOut: {
-            /** Content */
-            content: string;
             /** Id */
             id: string;
             /** Section Type */
             section_type: string;
-            /** Sort Order */
-            sort_order: number;
-            /** Start Ms */
-            start_ms?: number | null;
             /** Title */
             title: string;
+            /** Content */
+            content: string;
+            /** Start Ms */
+            start_ms?: number | null;
+            /** Sort Order */
+            sort_order: number;
         };
         /** SummaryUpdateRequest */
         SummaryUpdateRequest: {
             /** Expected Version */
             expected_version: number;
-            /** Keywords */
-            keywords?: string[] | null;
             /** Overview */
             overview?: string | null;
+            /** Keywords */
+            keywords?: string[] | null;
             /** Sections */
             sections?: components["schemas"]["SummarySectionIn"][] | null;
+        };
+        /** SyntheticEmailItem */
+        SyntheticEmailItem: {
+            /** Sender */
+            sender: string;
+            /** Subject */
+            subject: string;
+            /** Snippet */
+            snippet: string;
+            /**
+             * Label
+             * @default General
+             */
+            label: string;
         };
         /**
          * TaskPriority
@@ -1703,17 +1949,12 @@ export interface components {
         };
         /** TeamMemberOut */
         TeamMemberOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Email */
-            email: string;
             /** Id */
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email: string;
             /**
              * Role
              * @enum {string}
@@ -1724,6 +1965,11 @@ export interface components {
              * @enum {string}
              */
             status: "active" | "invited";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -1741,41 +1987,41 @@ export interface components {
         };
         /** TopicCountOut */
         TopicCountOut: {
-            /** Count */
-            count: number;
             /** Topic */
             topic: string;
+            /** Count */
+            count: number;
         };
         /** TopicOut */
         TopicOut: {
-            /** Color */
-            color: string;
             /** Id */
             id: string;
             /** Name */
             name: string;
             /** Slug */
             slug: string;
+            /** Color */
+            color: string;
         };
         /** TranscriptAnalyticsOut */
         TranscriptAnalyticsOut: {
             /** Analytics Available */
             analytics_available: boolean;
-            /** Sentiment Breakdown */
-            sentiment_breakdown?: {
-                [key: string]: number;
-            };
+            /** Unavailable Reason */
+            unavailable_reason?: string | null;
+            /** Total Talk Time Ms */
+            total_talk_time_ms: number;
+            /** Speakers */
+            speakers?: components["schemas"]["SpeakerStatOut"][];
             /**
              * Sentiment Label
              * @default heuristic_local
              */
             sentiment_label: string;
-            /** Speakers */
-            speakers?: components["schemas"]["SpeakerStatOut"][];
-            /** Total Talk Time Ms */
-            total_talk_time_ms: number;
-            /** Unavailable Reason */
-            unavailable_reason?: string | null;
+            /** Sentiment Breakdown */
+            sentiment_breakdown?: {
+                [key: string]: number;
+            };
         };
         /** TranscriptBatchPatchRequest */
         TranscriptBatchPatchRequest: {
@@ -1784,46 +2030,46 @@ export interface components {
         };
         /** TranscriptResponseOut */
         TranscriptResponseOut: {
-            /** Has Source Timestamps */
-            has_source_timestamps: boolean;
             /** Meeting Id */
             meeting_id: string;
-            /** Segments */
-            segments: components["schemas"]["TranscriptSegmentOut"][];
             /** Total Segments */
             total_segments: number;
+            /** Has Source Timestamps */
+            has_source_timestamps: boolean;
+            /** Segments */
+            segments: components["schemas"]["TranscriptSegmentOut"][];
         };
         /** TranscriptSegmentOut */
         TranscriptSegmentOut: {
-            /** Confidence */
-            confidence?: number | null;
-            /** End Ms */
-            end_ms: number;
-            /** Has Source Timestamps */
-            has_source_timestamps: boolean;
             /** Id */
             id: string;
-            /** Is Edited */
-            is_edited: boolean;
             /** Meeting Id */
             meeting_id: string;
             /** Participant Id */
             participant_id?: string | null;
-            /** Sequence Index */
-            sequence_index: number;
             /** Speaker Label */
             speaker_label: string;
+            /** Sequence Index */
+            sequence_index: number;
             /** Start Ms */
             start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /** Has Source Timestamps */
+            has_source_timestamps: boolean;
             /** Text */
             text: string;
+            /** Confidence */
+            confidence?: number | null;
+            /** Is Edited */
+            is_edited: boolean;
+            /** Version */
+            version: number;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /** Version */
-            version: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -1834,28 +2080,35 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** VoiceAgentChatMessage */
+        VoiceAgentChatMessage: {
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /** Content */
+            content: string;
+        };
+        /** VoiceAgentChatRequest */
+        VoiceAgentChatRequest: {
+            /** Messages */
+            messages: components["schemas"]["VoiceAgentChatMessage"][];
+            /** Existing Agent Id */
+            existing_agent_id?: string | null;
+        };
+        /** VoiceAgentChatResponse */
+        VoiceAgentChatResponse: {
+            /** Reply */
+            reply: string;
+            /** Provider */
+            provider: string;
+            /** Model */
+            model: string;
+            draft_agent?: components["schemas"]["VoiceAgentDraftOut"] | null;
+        };
         /** VoiceAgentCreate */
         VoiceAgentCreate: {
-            /**
-             * Greeting
-             * @default Hello! Thanks for joining this call.
-             */
-            greeting: string;
-            /**
-             * Instructions
-             * @default
-             */
-            instructions: string;
-            /**
-             * Is Active
-             * @default true
-             */
-            is_active: boolean;
-            /**
-             * Language
-             * @default English (US)
-             */
-            language: string;
             /** Name */
             name: string;
             /**
@@ -1870,10 +2123,59 @@ export interface components {
              */
             template_type: string;
             /**
+             * Instructions
+             * @default
+             */
+            instructions: string;
+            /**
+             * Greeting
+             * @default Hello! Thanks for joining this call.
+             */
+            greeting: string;
+            /**
              * Voice Profile
              * @default Nova (Neutral)
              */
             voice_profile: string;
+            /**
+             * Language
+             * @default English (US)
+             */
+            language: string;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+        };
+        /** VoiceAgentDraftOut */
+        VoiceAgentDraftOut: {
+            /** Name */
+            name: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Template Type
+             * @default custom
+             */
+            template_type: string;
+            /**
+             * Voice Profile
+             * @default Nova (Neutral)
+             */
+            voice_profile: string;
+            /**
+             * Language
+             * @default English (US)
+             */
+            language: string;
+            /** Greeting */
+            greeting: string;
+            /** Instructions */
+            instructions: string;
         };
         /** VoiceAgentListOut */
         VoiceAgentListOut: {
@@ -1884,23 +2186,8 @@ export interface components {
         };
         /** VoiceAgentOut */
         VoiceAgentOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Demo Runs Count */
-            demo_runs_count: number;
-            /** Greeting */
-            greeting: string;
             /** Id */
             id: string;
-            /** Instructions */
-            instructions: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Language */
-            language: string;
             /** Name */
             name: string;
             /**
@@ -1910,105 +2197,120 @@ export interface components {
             scope: "my" | "team";
             /** Template Type */
             template_type: string;
+            /** Instructions */
+            instructions: string;
+            /** Greeting */
+            greeting: string;
+            /** Voice Profile */
+            voice_profile: string;
+            /** Language */
+            language: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Demo Runs Count */
+            demo_runs_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /** Voice Profile */
-            voice_profile: string;
         };
         /** VoiceAgentUpdate */
         VoiceAgentUpdate: {
-            /** Greeting */
-            greeting?: string | null;
-            /** Increment Demo Runs */
-            increment_demo_runs?: boolean | null;
-            /** Instructions */
-            instructions?: string | null;
-            /** Is Active */
-            is_active?: boolean | null;
-            /** Language */
-            language?: string | null;
             /** Name */
             name?: string | null;
             /** Scope */
             scope?: ("my" | "team") | null;
             /** Template Type */
             template_type?: string | null;
+            /** Instructions */
+            instructions?: string | null;
+            /** Greeting */
+            greeting?: string | null;
             /** Voice Profile */
             voice_profile?: string | null;
+            /** Language */
+            language?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Increment Demo Runs */
+            increment_demo_runs?: boolean | null;
         };
         /** WorkspaceSettingsOut */
         WorkspaceSettingsOut: {
-            /** Assistant Banner Dismissed */
-            assistant_banner_dismissed: boolean;
-            /** Checklist Completed Ids */
-            checklist_completed_ids?: string[];
-            /** Connected Integrations */
-            connected_integrations?: string[];
             /** Id */
             id: string;
+            /** User Name */
+            user_name: string;
+            /** User Email */
+            user_email: string;
+            /** Role */
+            role?: string | null;
             /** Job Title */
             job_title?: string | null;
-            /** Meeting Prefs */
-            meeting_prefs?: {
-                [key: string]: string | boolean | number | null;
-            };
+            /** Plan Tier */
+            plan_tier: string;
             /** Onboarding Completed */
             onboarding_completed: boolean;
             /** Onboarding Step */
             onboarding_step: number;
-            /** Plan Tier */
-            plan_tier: string;
-            /** Promo Banner Dismissed */
-            promo_banner_dismissed: boolean;
-            /** Role */
-            role?: string | null;
             /** Selected Features */
             selected_features?: string[];
+            /** Meeting Prefs */
+            meeting_prefs?: {
+                [key: string]: string | boolean | number | null;
+            };
+            /** Connected Integrations */
+            connected_integrations?: string[];
+            /** Promo Banner Dismissed */
+            promo_banner_dismissed: boolean;
+            /** Assistant Banner Dismissed */
+            assistant_banner_dismissed: boolean;
+            /** Checklist Completed Ids */
+            checklist_completed_ids?: string[];
+            /** Version */
+            version: number;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /** User Email */
-            user_email: string;
-            /** User Name */
-            user_name: string;
-            /** Version */
-            version: number;
         };
         /** WorkspaceSettingsUpdateRequest */
         WorkspaceSettingsUpdateRequest: {
-            /** Assistant Banner Dismissed */
-            assistant_banner_dismissed?: boolean | null;
-            /** Checklist Completed Ids */
-            checklist_completed_ids?: string[] | null;
-            /** Connected Integrations */
-            connected_integrations?: string[] | null;
             /** Expected Version */
             expected_version: number;
+            /** User Name */
+            user_name?: string | null;
+            /** User Email */
+            user_email?: string | null;
+            /** Role */
+            role?: string | null;
             /** Job Title */
             job_title?: string | null;
-            /** Meeting Prefs */
-            meeting_prefs?: {
-                [key: string]: string | boolean | number | null;
-            } | null;
             /** Onboarding Completed */
             onboarding_completed?: boolean | null;
             /** Onboarding Step */
             onboarding_step?: number | null;
-            /** Promo Banner Dismissed */
-            promo_banner_dismissed?: boolean | null;
-            /** Role */
-            role?: string | null;
             /** Selected Features */
             selected_features?: string[] | null;
-            /** User Email */
-            user_email?: string | null;
-            /** User Name */
-            user_name?: string | null;
+            /** Meeting Prefs */
+            meeting_prefs?: {
+                [key: string]: string | boolean | number | null;
+            } | null;
+            /** Connected Integrations */
+            connected_integrations?: string[] | null;
+            /** Promo Banner Dismissed */
+            promo_banner_dismissed?: boolean | null;
+            /** Assistant Banner Dismissed */
+            assistant_banner_dismissed?: boolean | null;
+            /** Checklist Completed Ids */
+            checklist_completed_ids?: string[] | null;
         };
     };
     responses: never;
@@ -2019,469 +2321,6 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    list_ai_skills_api_v1_ai_skills_get: {
-        parameters: {
-            query?: {
-                category?: string | null;
-                enabled_only?: boolean;
-                q?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AISkillListOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_ai_skill_api_v1_ai_skills_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AISkillCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AISkillOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_ai_skill_api_v1_ai_skills__skill_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                skill_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    update_ai_skill_api_v1_ai_skills__skill_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                skill_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AISkillUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AISkillOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    run_ai_skill_api_v1_ai_skills__skill_id__run_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                skill_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AISkillRunRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AISkillRunResult"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_analytics_overview_api_v1_analytics_overview_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AnalyticsOverviewOut"];
-                };
-            };
-        };
-    };
-    get_daily_brief_api_v1_briefs_daily_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DailyBriefOut"];
-                };
-            };
-        };
-    };
-    get_meeting_prep_api_v1_briefs_meeting_prep_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MeetingPrepOut"];
-                };
-            };
-        };
-    };
-    list_conversations_api_v1_chat_conversations_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChatConversationListOut"];
-                };
-            };
-        };
-    };
-    create_conversation_api_v1_chat_conversations_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ChatConversationCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChatConversationOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_conversation_api_v1_chat_conversations__conversation_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                conversation_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChatConversationDetailOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_conversation_api_v1_chat_conversations__conversation_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                conversation_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    rename_conversation_api_v1_chat_conversations__conversation_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                conversation_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ChatConversationRename"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChatConversationOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    confirm_proposed_action_api_v1_chat_conversations__conversation_id__actions_confirm_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                conversation_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ConfirmActionRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ConfirmActionResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    stream_conversation_message_api_v1_chat_conversations__conversation_id__messages_stream_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                conversation_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ChatStreamMessageRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_ai_status_api_v1_chat_status_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AIStatusOut"];
-                };
-            };
-        };
-    };
     get_health_api_v1_health_get: {
         parameters: {
             query?: never;
@@ -2502,68 +2341,26 @@ export interface operations {
             };
         };
     };
-    import_transcript_api_v1_import_transcript_post: {
+    get_readiness_api_v1_ready_get: {
         parameters: {
             query?: never;
-            header?: {
-                "Idempotency-Key"?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: {
-            content: {
-                "multipart/form-data": components["schemas"]["Body_import_transcript_api_v1_import_transcript_post"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description Idempotent replay of existing import */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ImportTranscriptOut"];
+                    "application/json": components["schemas"]["ReadinessResponse"];
                 };
             };
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ImportTranscriptOut"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Content Too Large */
-            413: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Unsupported Media Type */
-            415: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
+            /** @description Service Unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2582,6 +2379,10 @@ export interface operations {
                 platform?: string | null;
                 topic?: string | null;
                 participant_id?: string | null;
+                /** @description Inclusive start date (YYYY-MM-DD) */
+                date_from?: string | null;
+                /** @description Inclusive end date (YYYY-MM-DD) */
+                date_to?: string | null;
                 sort?: string;
                 page?: number;
                 page_size?: number;
@@ -2776,10 +2577,13 @@ export interface operations {
             };
         };
     };
-    export_meeting_api_v1_meetings__meeting_id__export_get: {
+    get_transcript_api_v1_meetings__meeting_id__transcript_get: {
         parameters: {
             query?: {
-                format?: string;
+                q?: string | null;
+                speaker?: string | null;
+                offset?: number;
+                limit?: number;
             };
             header?: never;
             path: {
@@ -2789,17 +2593,70 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Downloaded meeting export */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["TranscriptResponseOut"];
                 };
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_transcript_api_v1_meetings__meeting_id__transcript_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meeting_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranscriptBatchPatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptResponseOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2951,6 +2808,40 @@ export interface operations {
             };
         };
     };
+    list_all_tasks_api_v1_tasks_get: {
+        parameters: {
+            query?: {
+                meeting_id?: string | null;
+                status?: string | null;
+                priority?: string | null;
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_meeting_tasks_api_v1_meetings__meeting_id__tasks_get: {
         parameters: {
             query?: {
@@ -3034,496 +2925,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_transcript_api_v1_meetings__meeting_id__transcript_get: {
-        parameters: {
-            query?: {
-                q?: string | null;
-                speaker?: string | null;
-                offset?: number;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                meeting_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TranscriptResponseOut"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    patch_transcript_api_v1_meetings__meeting_id__transcript_patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                meeting_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TranscriptBatchPatchRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TranscriptResponseOut"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    list_notifications_api_v1_notifications_get: {
-        parameters: {
-            query?: {
-                category?: string | null;
-                unread_only?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationListOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    mark_all_notifications_read_api_v1_notifications_read_all_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationListOut"];
-                };
-            };
-        };
-    };
-    delete_notification_api_v1_notifications__notification_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                notification_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    update_notification_api_v1_notifications__notification_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                notification_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NotificationUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_readiness_api_v1_ready_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReadinessResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    list_scheduler_links_api_v1_scheduler_links_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulerLinkListOut"];
-                };
-            };
-        };
-    };
-    create_scheduler_link_api_v1_scheduler_links_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SchedulerLinkCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulerLinkOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_scheduler_link_api_v1_scheduler_links__link_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                link_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    update_scheduler_link_api_v1_scheduler_links__link_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                link_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SchedulerLinkUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulerLinkOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    search_workspace_api_v1_search_get: {
-        parameters: {
-            query: {
-                /** @description Search query string */
-                q: string;
-                scope?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SearchResponseOut"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_settings_api_v1_settings_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WorkspaceSettingsOut"];
-                };
-            };
-        };
-    };
-    update_settings_api_v1_settings_patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["WorkspaceSettingsUpdateRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WorkspaceSettingsOut"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    list_all_tasks_api_v1_tasks_get: {
-        parameters: {
-            query?: {
-                meeting_id?: string | null;
-                status?: string | null;
-                priority?: string | null;
-                q?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ActionItemOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -3619,7 +3020,154 @@ export interface operations {
             };
         };
     };
-    list_team_members_api_v1_team_members_get: {
+    search_workspace_api_v1_search_get: {
+        parameters: {
+            query: {
+                /** @description Search query string */
+                q: string;
+                scope?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponseOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    import_transcript_api_v1_import_transcript_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_transcript_api_v1_import_transcript_post"];
+            };
+        };
+        responses: {
+            /** @description Idempotent replay of existing import */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportTranscriptOut"];
+                };
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportTranscriptOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    export_meeting_api_v1_meetings__meeting_id__export_get: {
+        parameters: {
+            query?: {
+                format?: string;
+            };
+            header?: never;
+            path: {
+                meeting_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Downloaded meeting export */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    get_settings_api_v1_settings_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -3634,12 +3182,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamMemberListOut"];
+                    "application/json": components["schemas"]["WorkspaceSettingsOut"];
                 };
             };
         };
     };
-    invite_team_member_api_v1_team_members_post: {
+    update_settings_api_v1_settings_patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -3648,17 +3196,59 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TeamMemberCreate"];
+                "application/json": components["schemas"]["WorkspaceSettingsUpdateRequest"];
             };
         };
         responses: {
             /** @description Successful Response */
-            201: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamMemberOut"];
+                    "application/json": components["schemas"]["WorkspaceSettingsOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    list_ai_skills_api_v1_ai_skills_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                enabled_only?: boolean;
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AISkillListOut"];
                 };
             };
             /** @description Validation Error */
@@ -3672,12 +3262,45 @@ export interface operations {
             };
         };
     };
-    delete_team_member_api_v1_team_members__member_id__delete: {
+    create_ai_skill_api_v1_ai_skills_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AISkillCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AISkillOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_ai_skill_api_v1_ai_skills__skill_id__delete: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                member_id: string;
+                skill_id: string;
             };
             cookie?: never;
         };
@@ -3701,18 +3324,18 @@ export interface operations {
             };
         };
     };
-    update_team_member_api_v1_team_members__member_id__patch: {
+    update_ai_skill_api_v1_ai_skills__skill_id__patch: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                member_id: string;
+                skill_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TeamMemberUpdate"];
+                "application/json": components["schemas"]["AISkillUpdate"];
             };
         };
         responses: {
@@ -3722,7 +3345,42 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamMemberOut"];
+                    "application/json": components["schemas"]["AISkillOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_ai_skill_api_v1_ai_skills__skill_id__run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skill_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AISkillRunRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AISkillRunResult"];
                 };
             };
             /** @description Validation Error */
@@ -3851,6 +3509,987 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VoiceAgentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_scheduler_links_api_v1_scheduler_links_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchedulerLinkListOut"];
+                };
+            };
+        };
+    };
+    create_scheduler_link_api_v1_scheduler_links_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchedulerLinkCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchedulerLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_scheduler_link_api_v1_scheduler_links__link_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_scheduler_link_api_v1_scheduler_links__link_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchedulerLinkUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchedulerLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_team_members_api_v1_team_members_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamMemberListOut"];
+                };
+            };
+        };
+    };
+    invite_team_member_api_v1_team_members_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamMemberCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamMemberOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_team_member_api_v1_team_members__member_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                member_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_team_member_api_v1_team_members__member_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                member_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamMemberUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamMemberOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_notifications_api_v1_notifications_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                unread_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_notification_api_v1_notifications__notification_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_notification_api_v1_notifications__notification_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_all_notifications_read_api_v1_notifications_read_all_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationListOut"];
+                };
+            };
+        };
+    };
+    get_daily_brief_api_v1_briefs_daily_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyBriefOut"];
+                };
+            };
+        };
+    };
+    get_meeting_prep_api_v1_briefs_meeting_prep_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeetingPrepOut"];
+                };
+            };
+        };
+    };
+    get_analytics_overview_api_v1_analytics_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyticsOverviewOut"];
+                };
+            };
+        };
+    };
+    get_ai_status_api_v1_chat_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIStatusOut"];
+                };
+            };
+        };
+    };
+    list_conversations_api_v1_chat_conversations_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatConversationListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_conversation_api_v1_chat_conversations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatConversationCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatConversationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_conversation_api_v1_chat_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatConversationDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_conversation_api_v1_chat_conversations__conversation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_conversation_api_v1_chat_conversations__conversation_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatConversationRename"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatConversationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stream_conversation_message_api_v1_chat_conversations__conversation_id__messages_stream_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatStreamMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_proposed_action_api_v1_chat_conversations__conversation_id__actions_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmActionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfirmActionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_channels_api_v1_channels_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_channel_api_v1_channels_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_channel_api_v1_channels__channel_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                channel_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_channel_api_v1_channels__channel_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                channel_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_channel_api_v1_channels__channel_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                channel_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_meeting_to_channel_api_v1_channels__channel_id__meetings__meeting_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                channel_id: string;
+                meeting_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_meeting_from_channel_api_v1_channels__channel_id__meetings__meeting_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                channel_id: string;
+                meeting_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_ai_skill_api_v1_ai_skills_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AISkillPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AISkillPreviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    voice_agent_chat_api_v1_voice_agents_chat_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoiceAgentChatRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceAgentChatResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    email_assistant_chat_api_v1_email_assistant_chat_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailAssistantChatRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmailAssistantChatResponse"];
                 };
             };
             /** @description Validation Error */

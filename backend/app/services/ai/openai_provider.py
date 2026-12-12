@@ -31,6 +31,10 @@ class OpenAIResponsesProvider:
         self._client: AsyncOpenAI | None = None
 
     @property
+    def provider_name(self) -> str:
+        return "openai_responses"
+
+    @property
     def is_configured(self) -> bool:
         return bool(self._api_key)
 
@@ -144,7 +148,15 @@ class OpenAIResponsesProvider:
                 status_code=504,
             ) from exc
         except openai.APIError as exc:
-            logger.error("OpenAI API error", extra={"model": self._model, "error_type": type(exc).__name__})
+            err_code = getattr(exc, "code", None)
+            logger.error(
+                "OpenAI API error",
+                extra={"model": self._model, "error_type": type(exc).__name__, "error_code": err_code},
+            )
+            if err_code in ("credit_balance_exhausted", "insufficient_quota"):
+                raise AIRateLimitError(
+                    "OpenAI API credit balance is exhausted. Add billing credits at platform.openai.com and retry."
+                ) from exc
             raise AIProviderError(
                 "AI provider returned an upstream error. Please try again.",
                 code="AI_UPSTREAM_ERROR",

@@ -27,7 +27,7 @@ export function Modal({ open, onClose, title, description, children, className }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="ff-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -35,7 +35,7 @@ export function Modal({ open, onClose, title, description, children, className }
     >
       <div
         className={cn(
-          "relative w-full max-w-md rounded-2xl border border-[#262626] bg-[#151515] p-6 text-[#F2F2F2] shadow-2xl",
+          "ff-modal-enter relative w-full max-w-md rounded-2xl border border-[#222222] bg-[#141414] p-6 text-[#F2F2F2] shadow-2xl",
           className,
         )}
         onClick={(e) => e.stopPropagation()}

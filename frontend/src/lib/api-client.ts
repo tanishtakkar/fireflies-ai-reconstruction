@@ -122,6 +122,8 @@ export interface ListMeetingsParams {
   platform?: string;
   topic?: string;
   participant_id?: string;
+  date_from?: string;
+  date_to?: string;
   sort?: "started_at_desc" | "started_at_asc" | "title_asc" | "title_desc" | "duration_desc";
   page?: number;
   page_size?: number;

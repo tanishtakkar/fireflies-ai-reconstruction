@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import date
+
 from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.orm import Session
 
@@ -23,6 +25,8 @@ def list_meetings(
     platform: str | None = Query(default=None),
     topic: str | None = Query(default=None),
     participant_id: str | None = Query(default=None),
+    date_from: date | None = Query(default=None, description="Inclusive start date (YYYY-MM-DD)"),
+    date_to: date | None = Query(default=None, description="Inclusive end date (YYYY-MM-DD)"),
     sort: str = Query(
         default="started_at_desc",
         pattern="^(started_at_desc|started_at_asc|title_asc|title_desc|duration_desc)$",
@@ -37,6 +41,8 @@ def list_meetings(
         platform=platform,
         topic=topic,
         participant_id=participant_id,
+        date_from=date_from,
+        date_to=date_to,
         sort=sort,
         page=page,
         page_size=page_size,

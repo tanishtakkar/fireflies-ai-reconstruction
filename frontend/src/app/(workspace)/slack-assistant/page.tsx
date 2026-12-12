@@ -54,7 +54,7 @@ export default function SlackAssistantPage() {
             </div>
           </div>
 
-          <h1 className="mt-6 text-2xl font-bold text-white">Bring Fireflies into Slack</h1>
+          <h1 className="mt-6 text-[22px] font-medium tracking-[-0.02em] text-[#F2F2F2]">Bring Fireflies into Slack</h1>
           <p className="mt-2 max-w-md text-xs leading-relaxed text-[#A0A0A0]">
             Tag @Fireflies for answers, summaries, and recaps. Live Slack OAuth webhooks are
             simulated locally in this demo workspace.

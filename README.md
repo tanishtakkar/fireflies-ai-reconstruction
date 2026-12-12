@@ -6,41 +6,60 @@ A full-stack reconstruction of the Fireflies.ai meeting notes, interactive trans
 - **Local Frontend URL:** http://localhost:3005
 - **Local Backend API URL:** http://127.0.0.1:8000/api/v1
 - **Local Swagger / OpenAPI Docs:** http://127.0.0.1:8000/docs
-- **Cloud Deployment Status:** Deployment blueprints (`render.yaml`, `backend/fly.toml`, `backend/Dockerfile`, `frontend/vercel.json`) are verified and ready; live cloud URLs are pending deployment once Render/Fly.io and Vercel tokens are connected.
+- **Cloud Deployment Status:** Deployment configurations (`render.yaml`, `backend/fly.toml`, `backend/Dockerfile`, `frontend/vercel.json`) are prepared; public cloud deployment is pending.
 
 ---
 
 ## Technology Stack
 
 | Layer | Technologies |
-|---|---|
+| :--- | :--- |
 | **Frontend** | Next.js 15 (`15.5.29`), React 19, TypeScript (strict), Tailwind CSS `3.4.19`, Framer Motion, Lucide Icons, TanStack Query v5, `openapi-typescript` |
-| **Backend** | Python 3.13, FastAPI (synchronous handlers), Pydantic v2, SQLAlchemy 2.0 (synchronous sessions), Alembic, Pytest, HTTPX |
-| **Database** | SQLite 3 with controlled one-time WAL initialization, per-connection `foreign_keys=ON`, `busy_timeout=5000`, `synchronous=NORMAL`, and FTS5 virtual tables + triggers (with parameterized `LIKE` fallback) |
+| **Backend** | Python 3.13, FastAPI (synchronous SQLite routes + async SSE chat streaming), Pydantic v2, SQLAlchemy 2.0, Alembic, OpenAI Python SDK (Groq & OpenAI Responses API compatible), Pytest, HTTPX |
+| **Database** | SQLite 3 (`backend/data/fireflies.db`) with one-time WAL initialization, per-connection `foreign_keys=ON`, `busy_timeout=5000`, `synchronous=NORMAL`, and FTS5 virtual tables + triggers (with parameterized `LIKE` fallback) |
 
 ---
 
-## Implemented Features
+## Architecture & Folder Structure
 
-- **Marketing, Demo Auth & 5-Step Onboarding:** 10-section homepage (`/`), split-screen demo auth (`/auth/login`, `/auth/signup`), and 5-step onboarding (`/onboarding`) with 9 dynamic feature previews and a card-free Free Forever exit.
-- **Home Dashboard & Grounded AskFred (`/dashboard`):** 46px icon rail, collapsible 220px sidebar, 2-column profile popover, tabbed SQLite-backed Notifications Drawer, AskFred composer grounded in SQLite FTS5 search, 4 quick-action cards, and 7-item onboarding checklist.
-- **Meetings Library (`/meetings`):** Channel filters (`All Meetings`, `My Meetings`, `Voice Agent Meetings`, `Uploads NEW`, `Shared With Me`), dynamic topic channels, participant/status filters, sorting, pagination, and full CRUD.
-- **Transcript Import (`/meetings/import`):** Drag-and-drop, file picker, or paste for `.txt`, `.vtt`, and `.json` (up to 5 MB) with atomic transactions, SHA-256 checksums, and `Idempotency-Key` deduplication.
-- **3-Column Meeting Detail (`/meetings/[id]`):**
-  - *Column 1:* Smart Search, `Heuristic (Local)` sentiment filters, honest speaker talk-time & WPM analytics (explicitly unavailable when source timestamps are absent).
-  - *Column 2:* Editable AI summary sections, chapters with timestamp seek, extractive summary regeneration (`local-extractive-demo`), action items, and topics.
-  - *Column 3:* Interactive speaker-labeled transcript with inline editing, optimistic concurrency (`409 Conflict` preservation), overlapping-interval deterministic highlighting, auto-scroll pause/resume, and MD/TXT/VTT/JSON exports.
-- **Full Dashboard Modules:** Daily Brief (`/daily-brief`), Meeting Prep (`/meeting-prep`), Scheduler & Booking Links (`/scheduler`), Task Manager (`/tasks`), Email Assistant (`/email-assistant`), Slack Assistant (`/slack-assistant`), AI Skills (`/ai-skills` with local extractive "Try Skill" runner), Voice Agents (`/voice-agents`), Workspace Analytics (`/analytics`), Integrations Directory (`/integrations`, `/integrations/[slug]`), Personal & Team Settings (`/settings`), and informational Plan Comparison (`/plan`, strictly zero credit card/checkout forms).
+The backend follows a clean layered **modular monolith** (`api/v1/` thin routers → `services/` use-case orchestration & transactions → `domain/` invariants & transcript/summary engines → `repositories/` SQLAlchemy queries → `models/` ORM entities strictly separated from `schemas/` Pydantic v2 DTOs). Detailed design specs live in `docs/ARCHITECTURE.md`, `docs/DATABASE_DESIGN.md`, and `docs/API_SPECIFICATION.md`.
+
+```text
+ACFRONT_APP/
+├── backend/
+│   ├── alembic/                 # Explicit schema migrations (0001–0004)
+│   ├── app/
+│   │   ├── api/v1/              # Thin FastAPI routers (54 REST & SSE endpoints)
+│   │   ├── core/                # Config, SQLite init/pragmas, logging, exceptions
+│   │   ├── domain/              # Invariants, transcript analytics, extractive summaries
+│   │   ├── models/              # SQLAlchemy 2.0 ORM models (19 tables)
+│   │   ├── repositories/        # Domain-specific persistence queries
+│   │   ├── schemas/             # Pydantic v2 request/response contracts
+│   │   ├── search/              # SQLite FTS5 + parameterized LIKE fallback
+│   │   ├── services/            # Use-case services & AI providers (Groq / OpenAI)
+│   │   └── seed.py              # Idempotent deterministic minimal seed engine
+│   ├── tests/                   # 36+ Pytest unit, integration, migration & AI tests
+│   └── .env.example             # Backend environment template (no secrets)
+├── frontend/
+│   ├── public/brand/            # Official brand-mark.webp asset
+│   ├── scripts/                 # Contract checker, campaign & onboarding unit tests
+│   └── src/
+│       ├── app/                 # Next.js App Router (Marketing, Auth, Onboarding, Workspace)
+│       ├── components/          # Reusable UI, WorkspaceShell, Meetings 3-column detail, Modals
+│       ├── hooks/               # TanStack Query hooks (meetings, chat SSE, dashboard)
+│       └── lib/                 # Centralized api-client.ts & OpenAPI generated types
+├── docs/                        # Architecture specs, product audit & assignment audit reports
+└── README.md
+```
 
 ---
 
-## Local Installation & Running
+## Local Installation & Startup
 
 ### 1. Backend (FastAPI + SQLite)
-```bash
+```powershell
 cd backend
 python -m venv .venv
-# Windows PowerShell:
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m alembic upgrade head
@@ -49,7 +68,7 @@ Copy-Item .env.example .env
 ```
 
 ### 2. Frontend (Next.js 15)
-```bash
+```powershell
 cd frontend
 npm install
 Copy-Item .env.example .env.local
@@ -60,27 +79,70 @@ npx next start --port 3005
 
 ---
 
-## Environment Configuration
+## Environment Variables
 
-- **`backend/.env.example`**: `DATABASE_URL` (SQLite path), `CORS_ORIGINS` (comma-separated frontend origins), `MAX_IMPORT_BYTES` (default 5 MB).
-- **`frontend/.env.example`**: `NEXT_PUBLIC_API_BASE_URL` (public backend base URL; never store backend secrets in `NEXT_PUBLIC_*`).
-
----
-
-## Cloud Deployment (Persistent SQLite + Vercel)
-
-1. **Backend (Render or Fly.io — Single Instance with Persistent Volume):**
-   - **Render:** Connect `https://github.com/tanishtakkar/fireflies-ai-reconstruction` as a Blueprint using [`render.yaml`](render.yaml) (provisions a persistent disk at `/var/data`, runs `alembic upgrade head` + idempotent `app.seed` via [`backend/entrypoint.sh`](backend/entrypoint.sh)).
-   - **Fly.io:** `cd backend && fly launch --no-deploy && fly volumes create fireflies_data --size 1 && fly deploy` using [`backend/fly.toml`](backend/fly.toml).
-   - Set `CORS_ORIGINS` to your deployed Vercel frontend URL.
-2. **Frontend (Vercel):**
-   - Import `https://github.com/tanishtakkar/fireflies-ai-reconstruction` in Vercel with Root Directory `frontend` (uses [`frontend/vercel.json`](frontend/vercel.json)).
-   - Set `NEXT_PUBLIC_API_BASE_URL` to your deployed Render/Fly.io backend URL.
+- **`backend/.env.example`** (backend-only — never commit `backend/.env` or expose keys in `frontend/`):
+  - `DATABASE_URL` — SQLite path (default `sqlite:///./data/fireflies.db`)
+  - `CORS_ORIGINS` — Comma-separated allowed frontend origins (`http://localhost:3000,http://127.0.0.1:3000,http://localhost:3005,http://127.0.0.1:3005`)
+  - `MAX_TRANSCRIPT_UPLOAD_BYTES` — Upload cap (default `5242880` = 5 MB)
+  - `AI_PROVIDER` — Active AskFred LLM provider (`groq` default, or `openai`)
+  - `GROQ_API_KEY`, `GROQ_BASE_URL` (`https://api.groq.com/openai/v1`), `GROQ_MODEL` (`openai/gpt-oss-120b`)
+  - `OPENAI_API_KEY`, `OPENAI_MODEL` (`gpt-4.1-mini`), `OPENAI_TIMEOUT_SECONDS`, `OPENAI_MAX_OUTPUT_TOKENS`, `OPENAI_MAX_HISTORY_MESSAGES`, `OPENAI_MAX_TOOL_ITERATIONS`, `CHAT_RATE_LIMIT_PER_MINUTE`
+- **`frontend/.env.example`**:
+  - `NEXT_PUBLIC_API_BASE_URL` — FastAPI base URL (`http://127.0.0.1:8000`)
 
 ---
 
-## Demo Limitations & Guarantees
+## Database Schema, Relationships, Migrations & Seeding
 
+- **Location:** `backend/data/fireflies.db` (excluded from Git).
+- **Core Assignment Tables (12 tables):** `meetings`, `participants`, `meeting_participants` (composite PK, `CASCADE`), `transcript_segments` (`FK → meetings CASCADE`, `CHECK(start_ms >= 0 AND end_ms >= start_ms)`), `summaries` (1:1 `UNIQUE meeting_id`, `CASCADE`), `summary_sections` (`sort_order`, `CASCADE`), `action_items` (`FK → meetings CASCADE`, status/priority `CHECK`), `topics`, `meeting_topics`, `workspace_settings`, `meeting_media`, `import_records` (`UNIQUE idempotency_key`).
+- **Search & Extended Tables:** 4 FTS5 virtual tables (`meetings_fts`, `transcript_segments_fts`, `summaries_fts`, `action_items_fts`) synced via SQLite triggers, plus `ai_skills`, `voice_agents`, `scheduler_links`, `team_members`, `notifications`, `chat_conversations`, and `chat_messages`.
+- **Migrations:** Managed strictly with Alembic (`0001`–`0004`). Verified `upgrade head → downgrade base → upgrade head` on clean SQLite databases.
+- **Idempotent Minimal Seeding:** `python -m app.seed` uses deterministic UUIDv5 IDs to seed 3 realistic meetings (5–6 segments and 2–3 linked action items each), 2 AI Skills, 2 Voice Agents, 1 Scheduler Link, 1 Admin Team Member, and 2 Notifications. Re-running creates 0 duplicates and never touches user-created records.
+
+---
+
+## API Overview (54 REST & SSE Endpoints)
+
+- **Health:** `GET /api/v1/health`, `GET /api/v1/ready`
+- **Meetings:** `GET/POST /api/v1/meetings` (supports `q`, `participant_id`, `status`, `topic`, `date_from`, `date_to`, `sort`, `page`, `page_size`), `GET/PATCH/DELETE /api/v1/meetings/{id}`
+- **Transcripts & Summaries:** `GET/PATCH /api/v1/meetings/{id}/transcript`, `GET/PATCH /api/v1/meetings/{id}/summary`, `POST /api/v1/meetings/{id}/summary/generate`
+- **Action Items:** `GET /api/v1/tasks`, `GET/POST /api/v1/meetings/{id}/tasks`, `PATCH/DELETE /api/v1/tasks/{task_id}`
+- **Import, Export & Search:** `POST /api/v1/import/transcript` (`.txt`, `.vtt`, `.json` with `Idempotency-Key` + SHA-256), `GET /api/v1/meetings/{id}/export?format=md|txt|vtt|json`, `GET /api/v1/search?q=`
+- **Settings & Extensions:** `GET/PATCH /api/v1/settings`, `/api/v1/briefs/daily`, `/api/v1/briefs/meeting-prep`, `/api/v1/analytics/overview`, `/api/v1/ai-skills`, `/api/v1/voice-agents`, `/api/v1/scheduler-links`, `/api/v1/team/members`, `/api/v1/notifications`, `/api/v1/chat/*`
+
+---
+
+## Transcript Formats & Summary Generation
+
+- **Supported Import Formats:** WebVTT (`.vtt` with millisecond timestamps), Plain Text (`.txt` — supports timestamped lines or untimed speaker lines; untimed imports explicitly set `has_source_timestamps=false` and never fabricate playback analytics), and Structured JSON (`.json`).
+- **Summary Generation:** Deterministic local extractive summary engine (`local-extractive-demo`) deriving overview, keywords, key points, decisions, and timestamped chapters directly from persisted transcript segments, with inline editing and optimistic concurrency (`expected_version` / HTTP `409`).
+
+---
+
+## Testing & Verification Commands
+
+```powershell
+# Backend unit, integration, migration, pragma & AI tests
+cd backend
+.\.venv\Scripts\python.exe -m pytest -q
+
+# Frontend OpenAPI contract parity, unit tests, typecheck, lint & production build
+cd ..\frontend
+npm run check:contracts
+npm run test:campaigns
+node --experimental-strip-types --test scripts/test-onboarding-rewards.ts
+npm run typecheck
+npm run lint
+npm run build
+```
+
+---
+
+## Assumptions & Demo Limitations
+
+- **Shared Demonstration Workspace:** Assumes a single default logged-in workspace using synthetic seeded data; do not upload real confidential recordings or transcripts.
 - **100% Free-Plan Guarantee:** No credit card, CVC, billing address, or Stripe checkout forms exist anywhere in the application.
-- **Shared Demonstration Workspace:** Uses synthetic seeded data. Do not upload real confidential recordings or transcripts.
-- **Explicit Demo Boundaries:** OAuth login, Gmail, Slack, Zoom, Calendar, and Telephony Voice Agents are local demonstration states; AI summaries, AI Skill runs, and sentiment filters are deterministic local extractive/heuristic implementations (`local-extractive-demo` / `Heuristic (Local)`).
+- **Simulated Playback & Explicit Demo Boundaries:** Meeting detail uses a synchronized simulated playback clock (real speech-to-text and audio/video transcoding are out of scope). OAuth login, Gmail, Slack, Zoom, Calendar, and Telephony Voice Agents are clearly labeled local demonstrations.
+- **AskFred Live LLM:** Optional conversational AI via Groq (`openai/gpt-oss-120b`) or OpenAI requires configuring `GROQ_API_KEY` (or `OPENAI_API_KEY`) in `backend/.env` and restarting FastAPI; when unconfigured, AskFred displays a clear setup notice without silently falling back to search.

@@ -1,6 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import {
+  normalizeOnboardingRewards,
+  type OnboardingRewardsMap,
+} from "@/lib/onboarding-rewards";
 
 export type FeatureId =
   | "notetaker"
@@ -59,6 +63,7 @@ export interface WorkspaceOnboardingState {
   assistantBannerDismissed: boolean;
   sidebarCollapsed: boolean;
   checklistCompletedIds: string[];
+  onboardingRewards: OnboardingRewardsMap;
   demoChats: DemoChatThread[];
   updatedAt: string;
 }
@@ -84,6 +89,7 @@ export const DEFAULT_WORKSPACE_STATE: WorkspaceOnboardingState = {
   assistantBannerDismissed: false,
   sidebarCollapsed: false,
   checklistCompletedIds: [],
+  onboardingRewards: {},
   demoChats: [],
   updatedAt: new Date(0).toISOString(),
 };
@@ -114,6 +120,7 @@ export const workspaceStore = {
         checklistCompletedIds: Array.isArray(parsed.checklistCompletedIds)
           ? parsed.checklistCompletedIds
           : [],
+        onboardingRewards: normalizeOnboardingRewards(parsed.onboardingRewards),
         demoChats: Array.isArray(parsed.demoChats) ? parsed.demoChats : [],
       };
     } catch {

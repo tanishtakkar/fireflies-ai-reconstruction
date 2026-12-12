@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import date, datetime, time, timezone
+
 from sqlalchemy import asc, desc, func, select
 from sqlalchemy.orm import Session, selectinload
 
@@ -72,6 +74,8 @@ class MeetingRepository:
         platform: str | None = None,
         topic: str | None = None,
         participant_id: str | None = None,
+        date_from: date | None = None,
+        date_to: date | None = None,
         sort: str = "started_at_desc",
         page: int = 1,
         page_size: int = 20,
@@ -88,6 +92,12 @@ class MeetingRepository:
             stmt = stmt.where(Meeting.status == status)
         if platform:
             stmt = stmt.where(Meeting.platform == platform)
+        if date_from is not None:
+            start_dt = datetime.combine(date_from, time.min, tzinfo=timezone.utc)
+            stmt = stmt.where(Meeting.started_at >= start_dt)
+        if date_to is not None:
+            end_dt = datetime.combine(date_to, time.max, tzinfo=timezone.utc)
+            stmt = stmt.where(Meeting.started_at <= end_dt)
         if topic and topic.strip():
             topic_clean = topic.strip().lower()
             stmt = (

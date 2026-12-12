@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -13,17 +14,15 @@ import {
   HelpCircle,
   Home,
   Layers,
-  LogOut,
   Monitor,
-  RotateCcw,
   Settings,
   Smartphone,
   Sparkles,
   UserPlus,
-  Users,
   Video,
   Zap,
 } from "lucide-react";
+import { useAnalyticsOverview } from "@/hooks/useDashboardApi";
 import { useWorkspace } from "./WorkspaceProvider";
 
 const PRIMARY_RAIL_ITEMS = [
@@ -45,37 +44,43 @@ export function IconRail() {
   const router = useRouter();
   const {
     state,
-    updateState,
     signOutDemo,
     setHelpModalOpen,
     setInviteModalOpen,
+    setActiveOnboardingModal,
   } = useWorkspace();
   const [profileOpen, setProfileOpen] = useState(false);
-
-  const initials = (state.session?.userName ?? "Alex Morgan")
-    .split(" ")
-    .map((p) => p[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const [loginNotice, setLoginNotice] = useState(false);
+  const analyticsQuery = useAnalyticsOverview();
+  const totalMeetings = analyticsQuery.data?.total_meetings ?? 0;
+  const usedMinutes = Math.round(analyticsQuery.data?.total_duration_minutes ?? 0);
+  const storagePct = Math.min(100, Math.max(usedMinutes > 0 ? 4 : 0, Math.round((usedMinutes / 400) * 100)));
+  const meetingsPct = Math.min(100, Math.max(totalMeetings > 0 ? 12 : 0, Math.round((totalMeetings / 10) * 100)));
 
   return (
     <aside
       aria-label="Primary icon rail"
-      className="relative z-30 hidden w-[48px] shrink-0 flex-col items-center justify-between border-r border-[#1F1F1F] bg-[#0B0B0B] py-3 md:flex"
+      className="relative z-30 hidden w-[48px] shrink-0 flex-col items-center justify-between border-r border-[#1A1A1A] bg-[#080808] py-3 md:flex"
     >
-      {/* Top: Avatar + Primary Icons */}
+      {/* Top: Official Brand Mark + Primary Icons */}
       <div className="flex flex-col items-center gap-1.5">
         <div className="relative mb-2">
           <button
             type="button"
             onClick={() => setProfileOpen((v) => !v)}
-            title={state.session?.userEmail ?? "Demo Workspace Profile"}
+            title={state.session?.userEmail ?? "Fireflies Workspace Profile"}
             aria-label="Workspace profile menu"
             aria-expanded={profileOpen}
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-pink-500 text-[11px] font-bold text-white ring-1 ring-white/20 transition-transform hover:scale-105"
+            className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-[#0E0B22] ring-1 ring-white/15 transition-all hover:scale-105 hover:ring-violet-400/50"
           >
-            {initials}
+            <Image
+              src="/brand/brand-mark.webp"
+              alt="Fireflies brand mark"
+              width={32}
+              height={32}
+              priority
+              className="h-full w-full object-contain"
+            />
           </button>
 
           {profileOpen && (
@@ -84,150 +89,201 @@ export function IconRail() {
                 className="fixed inset-0 z-40"
                 onClick={() => setProfileOpen(false)}
               />
-              <div className="absolute left-12 top-0 z-50 grid w-[460px] grid-cols-[200px_1fr] overflow-hidden rounded-2xl border border-[#262626] bg-[#141414] text-xs shadow-2xl">
-                {/* Left Column: Account & Links (screenshot-133353) */}
-                <div className="flex flex-col justify-between border-r border-[#252525] p-3.5">
+              <div className="ff-popover-enter absolute left-12 top-0 z-50 grid w-[500px] max-w-[calc(100vw-4rem)] grid-cols-[225px_1fr] overflow-hidden rounded-xl border border-[#262626] bg-[#161618] text-xs shadow-2xl">
+                {/* Left Column: Account, Usage, Storage & Links (Matches Reference 1:1) */}
+                <div className="flex flex-col justify-between border-r border-[#242428] px-4 py-3.5">
                   <div>
-                    <div className="font-semibold text-white">
+                    <div className="text-[13.5px] font-medium text-[#F2F2F2]">
                       Hi {state.session?.userName ?? "Alex Morgan"}
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-[#A0A0A0]">
+                    <div className="mt-0.5 truncate text-[11px] text-[#8E8E98]">
                       {state.session?.userEmail ?? "alex.morgan@demo.fireflies.local"}
                     </div>
 
-                    {/* Plan Meter */}
-                    <div className="mt-3 rounded-lg border border-[#252525] bg-[#1A1A1A] p-2.5">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-medium text-white">Free</span>
-                        <span className="text-emerald-400">Unlimited demo</span>
+                    {/* Free Plan Meter (Real SQLite Meeting Count) */}
+                    <div className="mt-3.5 border-t border-[#242428] pt-3">
+                      <div className="text-[12.5px] font-medium text-[#E5E5EC]">Free</div>
+                      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#24242C]">
+                        <div
+                          className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                          style={{ width: `${meetingsPct}%` }}
+                        />
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#262626]">
-                        <div className="h-full w-full rounded-full bg-emerald-500" />
+                      <div className="mt-1.5 text-[11px] text-[#8E8E98]">
+                        {totalMeetings} persisted meeting{totalMeetings === 1 ? "" : "s"} · Unlimited free
                       </div>
                       <Link
                         href="/plan"
                         onClick={() => setProfileOpen(false)}
-                        className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 py-1.5 text-[11px] font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25"
+                        className="ff-interactive mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/35 bg-[#132920] py-1.5 text-[12px] font-medium text-emerald-300 hover:bg-[#19382B]"
                       >
                         <Zap className="h-3 w-3" />
-                        View Plans
+                        Upgrade
                       </Link>
                     </div>
 
-                    {/* Nav Links */}
-                    <div className="mt-3 space-y-0.5">
+                    {/* Storage Meter (Real SQLite Transcribed Minutes) */}
+                    <div className="mt-3.5 border-t border-[#242428] pt-3">
+                      <div className="text-[12.5px] font-medium text-[#E5E5EC]">Storage</div>
+                      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#24242C]">
+                        <div
+                          className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                          style={{ width: `${storagePct}%` }}
+                        />
+                      </div>
+                      <div className="mt-1.5 text-[11px] text-[#8E8E98]">
+                        {usedMinutes} / 400 mins
+                      </div>
+                    </div>
+
+                    {/* Account Navigation Links */}
+                    <div className="mt-3 border-t border-[#242428] pt-2 space-y-0.5 text-[12.5px]">
                       <Link
                         href="/settings"
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#D4D4D4] hover:bg-white/5 hover:text-white"
+                        className="block rounded-md px-1.5 py-1.5 text-[#D4D4DC] transition-colors hover:bg-white/5 hover:text-white"
                       >
-                        <Settings className="h-3.5 w-3.5 text-[#A0A0A0]" />
                         Settings
                       </Link>
                       <Link
                         href="/settings?scope=team&section=teammates"
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#D4D4D4] hover:bg-white/5 hover:text-white"
+                        className="block rounded-md px-1.5 py-1.5 text-[#D4D4DC] transition-colors hover:bg-white/5 hover:text-white"
                       >
-                        <Users className="h-3.5 w-3.5 text-[#A0A0A0]" />
                         My team
                       </Link>
                       <button
                         type="button"
-                        onClick={() => {
-                          setProfileOpen(false);
-                          updateState((prev) => ({
-                            ...prev,
-                            onboardingStep: 1,
-                            onboardingCompleted: false,
-                          }));
-                          router.push("/onboarding");
-                        }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[#D4D4D4] hover:bg-white/5 hover:text-white"
+                        onClick={() => setLoginNotice((v) => !v)}
+                        className="flex w-full items-center justify-between rounded-md px-1.5 py-1.5 text-left text-[#D4D4DC] transition-colors hover:bg-white/5 hover:text-white"
                       >
-                        <RotateCcw className="h-3.5 w-3.5 text-[#A0A0A0]" />
-                        Re-run Onboarding
+                        <span>Manage web logins</span>
                       </button>
-                      <div className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[#A0A0A0]">
-                        <span>Theme</span>
-                        <span className="rounded bg-violet-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">
-                          Dark
+                      {loginNotice && (
+                        <div className="rounded-md border border-[#2A2A32] bg-[#111115] px-2 py-1.5 text-[10.5px] text-[#8E8E98]">
+                          Local demo session active (no external OAuth sessions).
+                        </div>
+                      )}
+                      <Link
+                        href="/settings?scope=team&section=rules"
+                        onClick={() => setProfileOpen(false)}
+                        className="block rounded-md px-1.5 py-1.5 text-[#D4D4DC] transition-colors hover:bg-white/5 hover:text-white"
+                      >
+                        Platform rules
+                      </Link>
+                      <div className="flex items-center justify-between rounded-md px-1.5 py-1.5 text-[#D4D4DC]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>Theme</span>
+                          <span className="rounded bg-[#221D3A] px-1.5 py-0.5 text-[9.5px] font-medium text-violet-300">
+                            BETA
+                          </span>
                         </span>
+                        <span className="text-[11.5px] text-[#8E8E98]">Dark</span>
                       </div>
                     </div>
                   </div>
+
+                  <div className="mt-2 border-t border-[#242428] pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        signOutDemo();
+                        router.push("/auth/login");
+                      }}
+                      className="block w-full rounded-md px-1.5 py-1.5 text-left text-[12.5px] text-[#D4D4DC] transition-colors hover:bg-white/5 hover:text-rose-300"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                </div>
+
+                {/* Right Column: Recap, Apps & Scheduler Cards (Matches Reference 1:1) */}
+                <div className="space-y-2.5 p-3">
+                  <Link
+                    href="/analytics"
+                    onClick={() => setProfileOpen(false)}
+                    className="block rounded-xl bg-gradient-to-r from-[#2A1F5D] via-[#4C2488] to-[#8C2B6B] px-3.5 py-3 text-white transition-opacity hover:opacity-95"
+                  >
+                    <div className="text-[13.5px] font-semibold tracking-tight">
+                      Your 2026 Recap is here
+                    </div>
+                    <div className="mt-0.5 text-[10.5px] text-white/75">
+                      View workspace analytics &amp; transcripts
+                    </div>
+                  </Link>
 
                   <button
                     type="button"
                     onClick={() => {
                       setProfileOpen(false);
-                      signOutDemo();
-                      router.push("/auth/login");
+                      setActiveOnboardingModal("desktop");
                     }}
-                    className="mt-3 flex w-full items-center gap-2 rounded-lg border-t border-[#252525] px-2 pt-2.5 text-rose-300 hover:text-rose-200"
+                    className="ff-card-hover block w-full rounded-xl border border-[#242428] bg-[#1C1C20] p-3 text-left hover:border-[#32323A] hover:bg-[#222227]"
                   >
-                    <LogOut className="h-3.5 w-3.5" />
-                    Logout (Demo)
-                  </button>
-                </div>
-
-                {/* Right Column: Apps & Scheduler Cards (screenshot-133353) */}
-                <div className="space-y-2.5 p-3.5">
-                  <div className="rounded-xl bg-gradient-to-r from-[#2D1B69] via-[#5B21B6] to-[#9D174D] px-3.5 py-2.5 text-white">
-                    <div className="text-xs font-bold tracking-tight">
-                      Your 2026 Workspace Recap
-                    </div>
-                    <div className="text-[10px] text-white/80">
-                      Persisted SQLite analytics &amp; transcripts
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#252525] bg-[#1A1A1A] p-2.5">
-                    <div className="flex items-center gap-2 font-medium text-white">
+                    <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#F2F2F2]">
                       <Monitor className="h-3.5 w-3.5 text-sky-400" />
-                      Desktop App (Reference)
+                      <span>Desktop App</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#A0A0A0]">
-                      Botless recording &amp; dictation reference card (web demo active).
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#8E8E98]">
+                      Preview botless recording &amp; dictation workflows (web demo).
                     </p>
-                  </div>
+                    <span className="mt-2 inline-block rounded border border-[#2E2E36] bg-[#141418] px-2 py-0.5 text-[10px] text-[#A0A0A8]">
+                      Preview
+                    </span>
+                  </button>
 
-                  <div className="rounded-xl border border-[#252525] bg-[#1A1A1A] p-2.5">
-                    <div className="flex items-center gap-2 font-medium text-white">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      setActiveOnboardingModal("mobile");
+                    }}
+                    className="ff-card-hover block w-full rounded-xl border border-[#242428] bg-[#1C1C20] p-3 text-left hover:border-[#32323A] hover:bg-[#222227]"
+                  >
+                    <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#F2F2F2]">
                       <Smartphone className="h-3.5 w-3.5 text-pink-400" />
-                      Mobile Companion (Reference)
+                      <span>Mobile App</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#A0A0A0]">
-                      Responsive mobile web layout available at 390px viewport.
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#8E8E98]">
+                      Preview responsive mobile web workspace (no native install).
                     </p>
-                  </div>
+                    <span className="mt-2 inline-block rounded border border-[#2E2E36] bg-[#141418] px-2 py-0.5 text-[10px] text-[#A0A0A8]">
+                      Preview
+                    </span>
+                  </button>
 
-                  <div className="rounded-xl border border-[#252525] bg-[#1A1A1A] p-2.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 font-medium text-white">
-                        <Chrome className="h-3.5 w-3.5 text-amber-400" />
-                        Chrome Extension
-                      </div>
-                      <Link
-                        href="/integrations/google-meet"
-                        onClick={() => setProfileOpen(false)}
-                        className="rounded border border-[#303030] px-2 py-0.5 text-[10px] font-medium text-[#D4D4D4] hover:bg-white/5"
-                      >
-                        Configure
-                      </Link>
+                  <div className="rounded-xl border border-[#242428] bg-[#1C1C20] p-3">
+                    <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#F2F2F2]">
+                      <Chrome className="h-3.5 w-3.5 text-amber-400" />
+                      <span>Chrome Extension</span>
                     </div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#8E8E98]">
+                      Capture Google Meet calls with demo auto-join configuration.
+                    </p>
+                    <Link
+                      href="/integrations/google-meet"
+                      onClick={() => setProfileOpen(false)}
+                      className="mt-2 inline-block rounded border border-[#32323A] bg-[#141418] px-2.5 py-1 text-[11px] font-medium text-[#D4D4DC] hover:bg-white/5 hover:text-white"
+                    >
+                      Configure
+                    </Link>
                   </div>
 
                   <Link
                     href="/scheduler"
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center justify-between rounded-xl border border-violet-500/30 bg-violet-500/10 p-2.5 transition-colors hover:bg-violet-500/20"
+                    className="flex items-center justify-between rounded-xl border border-[#322754] bg-[#1E1730] p-3 transition-colors hover:bg-[#251D3B]"
                   >
-                    <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 text-violet-300" />
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7045EA]/25 text-violet-300">
+                        <Calendar className="h-3.5 w-3.5" />
+                      </span>
                       <div>
-                        <div className="font-semibold text-white">Fireflies Scheduler</div>
-                        <div className="text-[10px] text-violet-200/80">
+                        <div className="text-[12.5px] font-medium text-[#F2F2F2]">
+                          Fireflies Scheduler
+                        </div>
+                        <div className="text-[10.5px] text-[#A89EC9]">
                           Claim your free booking link
                         </div>
                       </div>

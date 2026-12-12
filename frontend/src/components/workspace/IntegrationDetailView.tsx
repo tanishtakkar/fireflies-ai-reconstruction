@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, Check, CheckCircle2, Plug, Unplug } from "lucide-react";
 import type { IntegrationItem } from "@/lib/integrations-catalog";
+import { awardOnboardingReward } from "@/lib/onboarding-rewards";
 import { IntegrationIcon } from "./IntegrationIcon";
 import { useWorkspace } from "./WorkspaceProvider";
 
@@ -32,10 +33,19 @@ export function IntegrationDetailView({ integration }: IntegrationDetailViewProp
           ? [...prev.checklistCompletedIds, taskId]
           : prev.checklistCompletedIds;
 
+      const nextRewards =
+        !currentlyOn && (integration.slug === "slack" || integration.slug === "gmail")
+          ? awardOnboardingReward(prev.onboardingRewards, "connect_slack_email", {
+              status: "completed",
+              detail: `Local demo ${integration.name} connection saved`,
+            })
+          : prev.onboardingRewards;
+
       return {
         ...prev,
         connectedIntegrations: nextIntegrations,
         checklistCompletedIds: nextChecklist,
+        onboardingRewards: nextRewards,
       };
     });
   };

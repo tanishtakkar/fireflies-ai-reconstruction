@@ -21,7 +21,7 @@ def test_ai_skills_crud_and_run(seeded_client: TestClient) -> None:
     res = client.get("/api/v1/ai-skills")
     assert res.status_code == 200
     data = res.json()
-    assert data["total"] >= 8
+    assert data["total"] >= 2
     assert data["enabled_count"] >= 2
 
     # Create custom skill
@@ -102,7 +102,7 @@ def test_scheduler_links_crud(seeded_client: TestClient) -> None:
     client = seeded_client
     res = client.get("/api/v1/scheduler-links")
     assert res.status_code == 200
-    assert res.json()["total"] >= 2
+    assert res.json()["total"] >= 1
 
     created = client.post(
         "/api/v1/scheduler-links",
@@ -131,7 +131,7 @@ def test_team_members_and_notifications(seeded_client: TestClient) -> None:
     client = seeded_client
     team_res = client.get("/api/v1/team/members")
     assert team_res.status_code == 200
-    assert team_res.json()["total"] >= 2
+    assert team_res.json()["total"] >= 1
 
     invited = client.post(
         "/api/v1/team/members",
@@ -158,7 +158,7 @@ def test_team_members_and_notifications(seeded_client: TestClient) -> None:
     notifs = client.get("/api/v1/notifications")
     assert notifs.status_code == 200
     n_data = notifs.json()
-    assert n_data["total"] >= 5
+    assert n_data["total"] >= 2
     first_id = n_data["items"][0]["id"]
     mark = client.patch(f"/api/v1/notifications/{first_id}", json={"is_read": True})
     assert mark.status_code == 200
@@ -174,7 +174,7 @@ def test_grounded_briefs_and_analytics(seeded_client: TestClient) -> None:
     daily = client.get("/api/v1/briefs/daily")
     assert daily.status_code == 200
     d = daily.json()
-    assert d["total_meetings_analyzed"] >= 8
+    assert d["total_meetings_analyzed"] >= 3
     assert len(d["recent_meetings"]) >= 1
     assert len(d["priority_tasks"]) >= 1
 
@@ -187,6 +187,53 @@ def test_grounded_briefs_and_analytics(seeded_client: TestClient) -> None:
     analytics = client.get("/api/v1/analytics/overview")
     assert analytics.status_code == 200
     a = analytics.json()
-    assert a["total_meetings"] >= 8
-    assert a["total_transcript_segments"] >= 100
+    assert a["total_meetings"] >= 3
+    assert a["total_transcript_segments"] >= 15
     assert len(a["top_speakers"]) >= 1
+
+
+def test_safe_seed_pruning_preserves_user_created_records(seeded_client: TestClient) -> None:
+    from app.seed import prune_obsolete_demo_seeds, seed_database
+
+    # Create a genuine user meeting & chat conversation
+    user_m = seeded_client.post(
+        "/api/v1/meetings",
+        json={"title": "User Created Architecture Review", "platform": "google_meet"},
+    ).json()
+    user_c = seeded_client.post("/api/v1/chat/conversations", json={"title": "User Thread"}).json()
+
+    with seeded_client.app.state.session_factory() as db:  # type: ignore[attr-defined]
+        prune_obsolete_demo_seeds(db)
+        # Re-seeding must be 100% idempotent
+        second = seed_database(db)
+        assert second["created_meetings"] == 0
+        assert second["created_segments"] == 0
+        assert second["created_tasks"] == 0
+
+    # User-created meeting & conversation MUST survive intact
+    assert seeded_client.get(f"/api/v1/meetings/{user_m['id']}").status_code == 200
+    assert seeded_client.get(f"/api/v1/chat/conversations/{user_c['id']}").status_code == 200
+
+
+def test_meetings_date_range_filter_boundaries_and_invalid_range(seeded_client: TestClient) -> None:
+    # Seeded dates: 2026-12-09 (Product Strategy), 2026-12-08 (Sprint Planning), 2026-12-07 (Investor Update)
+    exact_day = seeded_client.get("/api/v1/meetings?date_from=2026-12-09&date_to=2026-12-09")
+    assert exact_day.status_code == 200
+    assert exact_day.json()["total"] == 1
+    assert exact_day.json()["items"][0]["title"] == "Product Strategy Review"
+
+    two_days = seeded_client.get("/api/v1/meetings?date_from=2026-12-07&date_to=2026-12-08")
+    assert two_days.status_code == 200
+    assert two_days.json()["total"] == 2
+
+    combined = seeded_client.get("/api/v1/meetings?date_from=2026-12-07&date_to=2026-12-09&q=Investor")
+    assert combined.status_code == 200
+    assert combined.json()["total"] == 1
+    assert combined.json()["items"][0]["title"] == "Investor Update"
+
+    empty_range = seeded_client.get("/api/v1/meetings?date_from=2025-01-01&date_to=2025-01-31")
+    assert empty_range.status_code == 200
+    assert empty_range.json()["total"] == 0
+
+    invalid_range = seeded_client.get("/api/v1/meetings?date_from=2026-12-10&date_to=2026-12-05")
+    assert invalid_range.status_code == 422

@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Clock, Copy, Gift, Search } from "lucide-react";
+import { CheckCircle2, ChevronRight, Clock, Copy, Gift, Search, X } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
-import { useInviteTeamMember } from "@/hooks/useDashboardApi";
+import { useInviteTeamMember, useTeamMembers } from "@/hooks/useDashboardApi";
 import { useWorkspaceSearch } from "@/hooks/useMeetingsApi";
 import { formatMs } from "@/lib/formatters";
 import { INTEGRATIONS_CATALOG } from "@/lib/integrations-catalog";
+import { AddConnectorsModal } from "./AddConnectorsModal";
+import { ChatHistorySearchModal } from "./ChatHistorySearchModal";
+import { IntegrationIcon } from "./IntegrationIcon";
 import { useWorkspace } from "./WorkspaceProvider";
 
 export function WorkspaceModals() {
@@ -20,16 +23,33 @@ export function WorkspaceModals() {
     setHelpModalOpen,
     inviteModalOpen,
     setInviteModalOpen,
+    completeOnboardingReward,
   } = useWorkspace();
 
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [inviteEmail, setInviteEmail] = useState("");
-  const [inviteRole, setInviteRole] = useState<"member" | "admin" | "viewer">("member");
-  const [inviteSent, setInviteSent] = useState(false);
+  const [invitedEmails, setInvitedEmails] = useState<string[]>([]);
   const [inviteError, setInviteError] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const inviteMutation = useInviteTeamMember();
+  const teamMembersQuery = useTeamMembers();
+
+  const closeInviteModal = useCallback(() => {
+    setInviteModalOpen(false);
+    setInvitedEmails([]);
+    setInviteEmail("");
+    setInviteError(null);
+  }, [setInviteModalOpen]);
+
+  useEffect(() => {
+    if (!inviteModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeInviteModal();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [inviteModalOpen, closeInviteModal]);
 
   useEffect(() => {
     const t = window.setTimeout(() => setDebouncedQuery(query.trim()), 220);
@@ -211,132 +231,227 @@ export function WorkspaceModals() {
         </div>
       </Modal>
 
-      {/* Persisted Demo Invite Teammates Modal (screenshot-133455) */}
-      <Modal
-        open={inviteModalOpen}
-        onClose={() => {
-          setInviteModalOpen(false);
-          setInviteSent(false);
-          setInviteEmail("");
-          setInviteError(null);
-        }}
-        title="Invite your teammates"
-        description="Persists demo workspace teammates to SQLite (no external email is sent)."
-      >
-        {inviteSent ? (
-          <div className="space-y-4 text-xs">
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-emerald-300">
-              Teammate <span className="font-semibold">{inviteEmail}</span> added to your workspace team directory.
-            </div>
-            <div className="flex justify-end gap-2">
-              <Link
-                href="/settings?scope=team&section=teammates"
-                onClick={() => {
-                  setInviteModalOpen(false);
-                  setInviteSent(false);
-                  setInviteEmail("");
-                }}
-                className="rounded-lg border border-[#2E2E2E] px-3.5 py-2 text-[#D4D4D4] hover:bg-white/5"
-              >
-                View Team Directory
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setInviteModalOpen(false);
-                  setInviteSent(false);
-                  setInviteEmail("");
-                }}
-                className="rounded-lg bg-[#7045EA] px-4 py-2 font-semibold text-white"
-              >
-                Done
-              </button>
-            </div>
-          </div>
-        ) : (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              setInviteError(null);
-              const firstEmail = inviteEmail.split(/[,\t\s]+/).map((s) => s.trim()).filter(Boolean)[0];
-              if (!firstEmail) return;
-              try {
-                await inviteMutation.mutateAsync({ email: firstEmail, role: inviteRole });
-                setInviteEmail(firstEmail);
-                setInviteSent(true);
-              } catch (err) {
-                setInviteError(err instanceof Error ? err.message : "Failed to invite teammate.");
-              }
-            }}
-            className="space-y-3.5"
+      {/* Persisted Demo Invite Teammates Modal (Screen 4 reference layout) */}
+      {inviteModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="invite-modal-title"
+          onClick={closeInviteModal}
+        >
+          <div
+            className="w-full max-w-[600px]"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
-              <span className="flex items-center gap-2">
-                <Gift className="h-3.5 w-3.5 shrink-0" />
-                Collaborate on transcripts and action items across your demo workspace
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  if (typeof navigator !== "undefined" && navigator.clipboard) {
-                    void navigator.clipboard.writeText(`${window.location.origin}/auth/login?invite=demo`);
-                    setCopiedLink(true);
-                    window.setTimeout(() => setCopiedLink(false), 1800);
-                  }
-                }}
-                className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-violet-300 hover:bg-white/5"
-              >
-                <Copy className="h-3 w-3" />
-                {copiedLink ? "Copied" : "Invite Link"}
-              </button>
-            </div>
-
-            <div className="flex gap-2">
-              <input
-                type="email"
-                required
-                value={inviteEmail}
-                onChange={(e) => setInviteEmail(e.target.value)}
-                placeholder="teammate@company.demo"
-                className="flex-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-sm text-white placeholder-[#707070] focus:border-violet-500 focus:outline-none"
-              />
-              <select
-                aria-label="Teammate role"
-                value={inviteRole}
-                onChange={(e) => setInviteRole(e.target.value as "member" | "admin" | "viewer")}
-                className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-2.5 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
-              >
-                <option value="member">Member</option>
-                <option value="admin">Admin</option>
-                <option value="viewer">Viewer</option>
-              </select>
-            </div>
-
-            {inviteError && (
-              <div className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
-                {inviteError}
+            {/* Upper main invite card */}
+            <div className="rounded-[14px] border border-[#242424] bg-[#141414] p-5 shadow-2xl">
+              <div className="flex items-center justify-between gap-3">
+                <h2
+                  id="invite-modal-title"
+                  className="text-[15px] font-semibold text-[#F2F2F2]"
+                >
+                  Invite your teammates
+                </h2>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof navigator !== "undefined" && navigator.clipboard) {
+                        void navigator.clipboard.writeText(
+                          `${window.location.origin}/auth/login?invite=demo`,
+                        );
+                        setCopiedLink(true);
+                        window.setTimeout(() => setCopiedLink(false), 1800);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-[8px] px-2 py-1 text-[12px] font-medium text-[#9B7EF5] transition-colors hover:bg-white/[0.05] hover:text-white"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    {copiedLink ? "Copied!" : "Invite Link"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closeInviteModal}
+                    aria-label="Close invite modal"
+                    className="rounded-[8px] p-1 text-[#808080] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
-            )}
 
-            <div className="flex justify-end gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setInviteModalOpen(false)}
-                className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-xs text-[#D4D4D4] hover:bg-white/5"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={inviteMutation.isPending}
-                className="rounded-lg bg-[#7045EA] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6237DC] disabled:opacity-50"
-              >
-                {inviteMutation.isPending ? "Sending..." : "Send Invite"}
-              </button>
+              {/* Compact emerald collaboration strip (honest copy, no fake rewards) */}
+              <div className="mt-3.5 flex items-center gap-2 rounded-[10px] border border-emerald-500/20 bg-emerald-500/[0.08] px-3.5 py-2 text-[12px] text-emerald-300">
+                <Gift className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <span>Invite teammates to collaborate in your workspace.</span>
+              </div>
+
+              {invitedEmails.length > 0 ? (
+                <div className="mt-4 space-y-3.5 text-[12.5px]">
+                  <div className="rounded-[10px] border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-emerald-200">
+                    <div className="font-medium text-emerald-300">
+                      {invitedEmails.length === 1
+                        ? `Teammate ${invitedEmails[0]} invited`
+                        : `${invitedEmails.length} teammates invited: ${invitedEmails.join(", ")}`}
+                    </div>
+                    <p className="mt-1 text-[11.5px] text-emerald-200/80">
+                      Local demo invitation recorded in SQLite (no external email sent).
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-end gap-2">
+                    <Link
+                      href="/settings?scope=team&section=teammates"
+                      onClick={closeInviteModal}
+                      className="rounded-[9px] border border-[#2A2A2A] px-3.5 py-2 text-[12px] font-medium text-[#D4D4D4] transition-colors hover:bg-white/[0.05]"
+                    >
+                      View Team Directory
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInvitedEmails([]);
+                        setInviteEmail("");
+                        setInviteError(null);
+                      }}
+                      className="rounded-[9px] border border-[#2A2A2A] px-3.5 py-2 text-[12px] font-medium text-[#D4D4D4] transition-colors hover:bg-white/[0.05]"
+                    >
+                      Invite more
+                    </button>
+                    <button
+                      type="button"
+                      onClick={closeInviteModal}
+                      className="rounded-[9px] bg-[#7045EA] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#5F35D8]"
+                    >
+                      Done
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    setInviteError(null);
+                    const rawList = inviteEmail
+                      .split(/[,\t;\s]+/)
+                      .map((s) => s.trim().toLowerCase())
+                      .filter(Boolean);
+                    if (rawList.length === 0) {
+                      setInviteError("Enter at least one email address.");
+                      return;
+                    }
+                    const uniqueEmails = Array.from(new Set(rawList));
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    const invalid = uniqueEmails.filter((em) => !emailRegex.test(em));
+                    if (invalid.length > 0) {
+                      setInviteError(
+                        `Invalid email address${invalid.length > 1 ? "es" : ""}: ${invalid.join(", ")}`,
+                      );
+                      return;
+                    }
+                    const existingSet = new Set(
+                      (teamMembersQuery.data?.items ?? []).map((m) => m.email.toLowerCase()),
+                    );
+                    const duplicates = uniqueEmails.filter((em) => existingSet.has(em));
+                    if (duplicates.length > 0) {
+                      setInviteError(
+                        `Already invited in this workspace: ${duplicates.join(", ")}`,
+                      );
+                      return;
+                    }
+
+                    const succeeded: string[] = [];
+                    try {
+                      for (const em of uniqueEmails) {
+                        await inviteMutation.mutateAsync({ email: em, role: "member" });
+                        succeeded.push(em);
+                      }
+                      completeOnboardingReward("invite_teammate", {
+                        status: "completed",
+                        detail: "Local demo teammate invitation recorded (no external email sent)",
+                      });
+                      setInvitedEmails(succeeded);
+                    } catch (err) {
+                      if (succeeded.length > 0) {
+                        setInvitedEmails(succeeded);
+                      }
+                      setInviteError(
+                        err instanceof Error ? err.message : "Failed to invite teammate.",
+                      );
+                    }
+                  }}
+                  className="mt-3.5 space-y-2.5"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <input
+                      type="text"
+                      value={inviteEmail}
+                      onChange={(e) => {
+                        setInviteEmail(e.target.value);
+                        if (inviteError) setInviteError(null);
+                      }}
+                      placeholder="Emails separated by comma or tab"
+                      aria-label="Emails separated by comma or tab"
+                      autoFocus
+                      className="flex-1 rounded-[10px] border border-[#2A2A2A] bg-[#0F0F0F] px-3.5 py-2.5 text-[13px] text-[#F2F2F2] placeholder-[#6B6B6B] focus:border-[#7045EA] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={inviteMutation.isPending}
+                      className="shrink-0 rounded-[10px] bg-[#7045EA] px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#5F35D8] disabled:opacity-50"
+                    >
+                      {inviteMutation.isPending ? "Sending..." : "Send Invite"}
+                    </button>
+                  </div>
+
+                  {inviteError ? (
+                    <div
+                      role="alert"
+                      className="rounded-[9px] border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-[12px] text-rose-200"
+                    >
+                      {inviteError}
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-[#707070]">
+                      Local demo invitation recorded in SQLite (no external email sent).
+                    </p>
+                  )}
+                </form>
+              )}
             </div>
-          </form>
-        )}
-      </Modal>
+
+            {/* Lower separate bar: Invite teammates from other workspaces */}
+            <Link
+              href="/integrations"
+              onClick={closeInviteModal}
+              className="mt-2.5 flex items-center justify-between rounded-[14px] border border-[#242424] bg-[#141414] px-5 py-3.5 transition-colors hover:border-[#303030] hover:bg-[#191919]"
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-[13px] font-medium text-[#E5E5E5]">
+                  Invite teammates from other workspaces
+                </span>
+                <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-[#8E8E8E]">
+                  Demo
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md border border-[#262626] bg-[#1B1B1B]">
+                  <IntegrationIcon slug="ms-teams" className="h-3.5 w-3.5" />
+                </span>
+                <span className="flex h-6 w-6 items-center justify-center rounded-md border border-[#262626] bg-[#1B1B1B]">
+                  <IntegrationIcon slug="slack" className="h-3.5 w-3.5" />
+                </span>
+                <span className="flex h-6 w-6 items-center justify-center rounded-md border border-[#262626] bg-[#1B1B1B]">
+                  <IntegrationIcon slug="hubspot" className="h-3.5 w-3.5" />
+                </span>
+                <ChevronRight className="ml-0.5 h-4 w-4 text-[#808080]" />
+              </div>
+            </Link>
+          </div>
+        </div>
+      )}
+      <ChatHistorySearchModal />
+      <AddConnectorsModal />
     </>
   );
 }

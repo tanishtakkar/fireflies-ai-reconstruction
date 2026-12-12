@@ -26,7 +26,15 @@ class Settings(BaseSettings):
     max_media_upload_bytes: int = 50 * 1024 * 1024      # 50 MB
     media_storage_dir: str = "./data/media"
 
-    # AskFred Conversational AI (OpenAI Responses API — Backend-only!)
+    # AskFred Conversational AI (Backend-only — NEVER expose keys in frontend)
+    ai_provider: str = "groq"
+
+    # Groq Responses API (Free-tier open-weight GPT-OSS-120B)
+    groq_api_key: str = ""
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_model: str = "openai/gpt-oss-120b"
+
+    # OpenAI Responses API (Optional alternative provider)
     openai_api_key: str = ""
     openai_model: str = "gpt-4.1-mini"
     openai_timeout_seconds: float = 45.0
@@ -35,9 +43,17 @@ class Settings(BaseSettings):
     openai_max_tool_iterations: int = 5
     chat_rate_limit_per_minute: int = 30
 
+    @field_validator("ai_provider")
+    @classmethod
+    def normalize_ai_provider(cls, v: str) -> str:
+        normalized = v.strip().lower()
+        return normalized if normalized in ("groq", "openai") else "groq"
+
     @property
     def ai_configured(self) -> bool:
-        return bool(self.openai_api_key.strip())
+        if self.ai_provider == "openai":
+            return bool(self.openai_api_key.strip())
+        return bool(self.groq_api_key.strip())
 
     @field_validator("log_level")
     @classmethod

@@ -377,3 +377,62 @@ def test_18_conversation_rename_and_delete(seeded_ai_client: TestClient) -> None
     deleted = seeded_ai_client.delete(f"/api/v1/chat/conversations/{conv['id']}")
     assert deleted.status_code == 204
     assert seeded_ai_client.get(f"/api/v1/chat/conversations/{conv['id']}").status_code == 404
+
+
+def test_19_groq_provider_factory_and_config() -> None:
+    from app.core.config import Settings
+    from app.services.ai.factory import build_ai_provider
+    from app.services.ai.groq_provider import GroqResponsesProvider
+    from app.services.ai.openai_provider import OpenAIResponsesProvider
+
+    groq_cfg = Settings(
+        _env_file=None,  # type: ignore[call-arg]
+        ai_provider="groq",
+        groq_api_key="",
+        groq_base_url="https://api.groq.com/openai/v1",
+        groq_model="openai/gpt-oss-120b",
+    )
+    provider = build_ai_provider(groq_cfg)
+    assert isinstance(provider, GroqResponsesProvider)
+    assert provider.provider_name == "groq_responses"
+    assert provider.model_name == "openai/gpt-oss-120b"
+    assert provider.base_url == "https://api.groq.com/openai/v1"
+    assert provider.is_configured is False
+
+    openai_cfg = Settings(
+        _env_file=None,  # type: ignore[call-arg]
+        ai_provider="openai",
+        openai_api_key="",
+        openai_model="gpt-4.1-mini",
+    )
+    provider2 = build_ai_provider(openai_cfg)
+    assert isinstance(provider2, OpenAIResponsesProvider)
+    assert provider2.provider_name == "openai_responses"
+    assert provider2.model_name == "gpt-4.1-mini"
+
+
+def test_20_groq_provider_tool_item_extractor_and_retry_after() -> None:
+    from types import SimpleNamespace
+    from app.services.ai.groq_provider import _extract_tool_call_from_item, _parse_retry_after
+
+    tc_dict = _extract_tool_call_from_item(
+        {
+            "type": "function_call",
+            "call_id": "call_groq_1",
+            "name": "list_tasks",
+            "arguments": '{"status":"open"}',
+        }
+    )
+    assert tc_dict is not None
+    assert tc_dict.call_id == "call_groq_1"
+    assert tc_dict.name == "list_tasks"
+
+    tc_obj = _extract_tool_call_from_item(
+        SimpleNamespace(type="function_call", call_id="call_groq_2", name="search_meetings", arguments='{"query":"investor"}')
+    )
+    assert tc_obj is not None
+    assert tc_obj.name == "search_meetings"
+    assert _extract_tool_call_from_item({"type": "message", "content": "hi"}) is None
+
+    fake_exc = SimpleNamespace(response=SimpleNamespace(headers={"retry-after": "12.5"}))
+    assert _parse_retry_after(fake_exc) == 12.5  # type: ignore[arg-type]

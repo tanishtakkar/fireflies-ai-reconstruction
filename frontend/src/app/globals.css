@@ -3,23 +3,25 @@
 @tailwind utilities;
 
 :root {
-  /* Core Neutral Charcoal Dark Surfaces (Fireflies-Inspired) */
+  /* Deeper Matte-Black Surface Hierarchy (Neutral Charcoal) */
   --ff-bg-black: #000000;
-  --ff-bg-rail: #0b0b0b;
-  --ff-bg-sidebar: #0e0e0e;
-  --ff-bg-canvas: #111111;
-  --ff-bg-stage: #111111;
-  --ff-bg-surface: #161616;
-  --ff-bg-elevated: #1b1b1b;
-  --ff-bg-hover: #212121;
-  --ff-border-subtle: #242424;
-  --ff-border-strong: #323232;
+  --ff-bg-sidebar: #080808;
+  --ff-bg-rail: #080808;
+  --ff-bg-workspace: #090909;
+  --ff-bg-canvas: #0b0b0b;
+  --ff-bg-stage: #0b0b0b;
+  --ff-bg-surface: #101010;
+  --ff-bg-card: #141414;
+  --ff-bg-elevated: #191919;
+  --ff-bg-hover: #1e1e1e;
+  --ff-border-subtle: #222222;
+  --ff-border-strong: #303030;
 
   /* Selective Brand Accents */
   --ff-violet: #7045ea;
   --ff-violet-bright: #7c54f0;
   --ff-violet-hover: #6237dc;
-  --ff-violet-surface: #1d1734;
+  --ff-violet-surface: #19142b;
   --ff-magenta: #e11d8f;
   --ff-pink: #ec4899;
 
@@ -28,6 +30,21 @@
   --ff-text-secondary: #a0a0a0;
   --ff-text-muted: #707070;
   --ff-text-subtle: #5a5a5a;
+
+  /* Standardized Border Radii */
+  --ff-radius-control: 8px;
+  --ff-radius-button: 10px;
+  --ff-radius-input: 12px;
+  --ff-radius-card: 12px;
+  --ff-radius-panel: 14px;
+  --ff-radius-modal: 16px;
+
+  /* Cohesive Motion System */
+  --ff-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ff-dur-fast: 140ms;
+  --ff-dur-popover: 160ms;
+  --ff-dur-card: 190ms;
+  --ff-dur-modal: 220ms;
 
   /* Marketing Light Nav */
   --ff-mkt-nav-bg: #ffffff;
@@ -38,8 +55,8 @@
   /* Emerald Security Glow (Marketing) */
   --ff-security-glow: radial-gradient(
     ellipse 85% 65% at 50% 25%,
-    rgba(24, 119, 86, 0.55) 0%,
-    rgba(11, 59, 44, 0.35) 45%,
+    rgba(24, 119, 86, 0.5) 0%,
+    rgba(11, 59, 44, 0.3) 45%,
     rgba(0, 0, 0, 1) 85%
   );
 }
@@ -58,20 +75,107 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Subtle Focus Rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(112, 69, 234, 0.55);
+  outline-offset: 1px;
+}
+
+/* Motion Keyframes */
+@keyframes ffFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ffPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ffModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ffMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ff-backdrop-enter {
+  animation: ffFadeIn var(--ff-dur-popover) var(--ff-ease) both;
+}
+
+.ff-popover-enter {
+  animation: ffPopoverIn var(--ff-dur-popover) var(--ff-ease) both;
+}
+
+.ff-modal-enter {
+  animation: ffModalIn var(--ff-dur-modal) var(--ff-ease) both;
+}
+
+.ff-message-enter {
+  animation: ffMessageIn var(--ff-dur-card) var(--ff-ease) both;
+}
+
+.ff-interactive {
+  transition:
+    background-color var(--ff-dur-fast) var(--ff-ease),
+    border-color var(--ff-dur-fast) var(--ff-ease),
+    color var(--ff-dur-fast) var(--ff-ease),
+    transform var(--ff-dur-fast) var(--ff-ease);
+}
+
+.ff-interactive:active {
+  transform: scale(0.99);
+}
+
+.ff-card-hover {
+  transition:
+    background-color var(--ff-dur-card) var(--ff-ease),
+    border-color var(--ff-dur-card) var(--ff-ease);
+}
+
 .ff-security-bg {
   background: var(--ff-security-glow), #000000;
 }
 
 .ff-hero-bg {
   background:
-    radial-gradient(ellipse 70% 50% at 50% 10%, rgba(112, 69, 234, 0.2) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 35% at 80% 40%, rgba(236, 72, 153, 0.1) 0%, transparent 70%),
-    #08080c;
+    radial-gradient(ellipse 70% 50% at 50% 10%, rgba(112, 69, 234, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 35% at 80% 40%, rgba(236, 72, 153, 0.08) 0%, transparent 70%),
+    #08080a;
 }
 
 .ff-auth-stage-bg {
   background:
-    radial-gradient(circle at 50% 36%, rgba(112, 69, 234, 0.12) 0%, rgba(17, 17, 17, 0.45) 55%, #0c0c0c 100%);
+    radial-gradient(circle at 50% 36%, rgba(112, 69, 234, 0.1) 0%, rgba(11, 11, 11, 0.5) 55%, #090909 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

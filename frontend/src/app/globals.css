@@ -224,7 +224,40 @@ textarea:focus-visible {
   animation: ffAuthShimmer 3.6s ease-in-out infinite;
 }
 
+@keyframes ffMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ffMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ff-marquee-left {
+  animation: ffMarqueeLeft 36s linear infinite;
+  will-change: transform;
+}
+
+.ff-marquee-right {
+  animation: ffMarqueeRight 42s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ff-marquee-left,
+  .ff-marquee-right {
+    animation: none !important;
+    transform: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

@@ -2,6 +2,8 @@
 
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { HeroSection } from "@/components/marketing/HeroSection";
+import { FredHomepageSections } from "@/components/marketing/FredHomepageSections";
+import { OneFredRolesCarousel } from "@/components/marketing/OneFredRolesCarousel";
 import { IntegrationsShowcase } from "@/components/marketing/IntegrationsShowcase";
 import { SecurityAndTestimonials } from "@/components/marketing/SecurityAndTestimonials";
 import { FaqSection } from "@/components/marketing/FaqSection";
@@ -13,6 +15,8 @@ export default function MarketingHomePage() {
       {({ openRequestDemo }) => (
         <>
           <HeroSection onRequestDemo={openRequestDemo} />
+          <FredHomepageSections />
+          <OneFredRolesCarousel />
           <IntegrationsShowcase />
           <SecurityAndTestimonials />
           <FaqSection />

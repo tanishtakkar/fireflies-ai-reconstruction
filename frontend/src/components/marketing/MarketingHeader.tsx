@@ -47,6 +47,9 @@ import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 
 interface MarketingHeaderProps {
   onRequestDemo: () => void;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  topOffsetClass?: string;
 }
 
 type MegaMenuKey = "Product" | "Solutions" | "Integration" | "Resources";
@@ -68,17 +71,17 @@ const PRODUCT_COLUMNS: ProductColumn[] = [
     heading: "CAPTURE",
     items: [
       { label: "AI Notetaker", href: "/meetings", icon: <NotebookPen className="h-4 w-4" /> },
-      { label: "Fireflies Talk", href: "/meetings/import", icon: <Radio className="h-4 w-4" />, badge: "Preview" },
-      { label: "Fireflies Clips", href: "/meetings", icon: <Film className="h-4 w-4" /> },
+      { label: "Fireflies Talk", href: "/product/talk", icon: <Radio className="h-4 w-4" /> },
+      { label: "Fireflies Clips", href: "/product/clips", icon: <Film className="h-4 w-4" /> },
       { label: "Fireflies FLY", href: "/meetings/import", icon: <AudioLines className="h-4 w-4" />, badge: "Preview" },
     ],
   },
   {
     heading: "AI ASSISTANTS",
     items: [
-      { label: "Personal Assistant", href: "/daily-brief", icon: <Zap className="h-4 w-4" /> },
-      { label: "Email Assistant", href: "/email-assistant", icon: <Mail className="h-4 w-4" /> },
-      { label: "Slack Assistant", href: "/slack-assistant", icon: <SlackIcon className="h-4 w-4" /> },
+      { label: "Personal Assistant", href: "/product/personal-assistant", icon: <Zap className="h-4 w-4" /> },
+      { label: "Email Assistant", href: "/product/email-assistant", icon: <Mail className="h-4 w-4" /> },
+      { label: "Slack Assistant", href: "/product/slack-assistant", icon: <SlackIcon className="h-4 w-4" /> },
       { label: "Live Assist", href: "/meeting-prep", icon: <MessageSquare className="h-4 w-4" /> },
     ],
   },
@@ -88,36 +91,36 @@ const PRODUCT_COLUMNS: ProductColumn[] = [
       { label: "FredBots", href: "/ai-skills", icon: <Sparkles className="h-4 w-4" /> },
       { label: "AskFred", href: "/dashboard", icon: <Bot className="h-4 w-4" /> },
       { label: "Voice Agents", href: "/voice-agents", icon: <Headphones className="h-4 w-4" /> },
-      { label: "Scheduler", href: "/scheduler", icon: <CalendarClock className="h-4 w-4" /> },
+      { label: "Scheduler", href: "/product/scheduler", icon: <CalendarClock className="h-4 w-4" /> },
       { label: "Integrations", href: "/integrations", icon: <Plug className="h-4 w-4" /> },
     ],
   },
   {
     heading: "PLATFORMS",
     items: [
-      { label: "Desktop App", href: "/dashboard", icon: <Monitor className="h-4 w-4" />, badge: "Demo" },
-      { label: "Mobile", href: "/dashboard", icon: <Smartphone className="h-4 w-4" />, badge: "Demo" },
-      { label: "Chrome Extension", href: "/integrations/google-meet", icon: <Chrome className="h-4 w-4" />, badge: "Demo" },
+      { label: "Desktop App", href: "/product/talk", icon: <Monitor className="h-4 w-4" />, badge: "Preview" },
+      { label: "Mobile", href: "/product/talk", icon: <Smartphone className="h-4 w-4" />, badge: "Preview" },
+      { label: "Chrome Extension", href: "/product/clips", icon: <Chrome className="h-4 w-4" />, badge: "Preview" },
     ],
   },
 ];
 
 const SOLUTIONS_COLUMNS: MenuItem[][] = [
   [
-    { label: "Sales", href: "#testimonials", icon: <Headphones className="h-4 w-4" /> },
-    { label: "Marketing", href: "#testimonials", icon: <Megaphone className="h-4 w-4" /> },
-    { label: "Venture Capital", href: "#testimonials", icon: <Briefcase className="h-4 w-4" /> },
-    { label: "Finance", href: "#testimonials", icon: <DollarSign className="h-4 w-4" /> },
+    { label: "Sales", href: "/solutions/sales", icon: <Headphones className="h-4 w-4" /> },
+    { label: "Marketing", href: "/solutions/marketing", icon: <Megaphone className="h-4 w-4" /> },
+    { label: "Venture Capital", href: "/solutions/sales#roles", icon: <Briefcase className="h-4 w-4" /> },
+    { label: "Finance", href: "/solutions/sales#pricing", icon: <DollarSign className="h-4 w-4" /> },
   ],
   [
-    { label: "Podcasting", href: "#apps", icon: <Mic className="h-4 w-4" /> },
-    { label: "Recruiting", href: "#testimonials", icon: <Users className="h-4 w-4" /> },
-    { label: "Product & User-Research", href: "#apps", icon: <SearchCheck className="h-4 w-4" /> },
+    { label: "Podcasting", href: "/meetings", icon: <Mic className="h-4 w-4" /> },
+    { label: "Recruiting", href: "/product/personal-assistant#teams", icon: <Users className="h-4 w-4" /> },
+    { label: "Product & User-Research", href: "/solutions/marketing#analytics", icon: <SearchCheck className="h-4 w-4" /> },
   ],
   [
     { label: "Engineering", href: "/ai-skills", icon: <Code2 className="h-4 w-4" /> },
-    { label: "Healthcare", href: "#security", icon: <HeartPulse className="h-4 w-4" /> },
-    { label: "Real Estate", href: "#testimonials", icon: <Home className="h-4 w-4" /> },
+    { label: "Healthcare", href: "/#security", icon: <HeartPulse className="h-4 w-4" /> },
+    { label: "Real Estate", href: "/product/scheduler", icon: <Home className="h-4 w-4" /> },
   ],
 ];
 
@@ -144,13 +147,13 @@ const RESOURCES_ITEMS: { label: string; desc: string; href: string; icon: ReactN
   {
     label: "Frequently Asked Questions",
     desc: "Answers on AI skills, transcripts & privacy",
-    href: "#faq",
+    href: "/#faq",
     icon: <MessageSquare className="h-4 w-4" />,
   },
   {
     label: "Trust & Security",
     desc: "Workspace architecture & demo boundaries",
-    href: "#security",
+    href: "/#security",
     icon: <Building2 className="h-4 w-4" />,
   },
   {
@@ -185,7 +188,12 @@ function MegaItemLink({ item, onSelect }: { item: MenuItem; onSelect: () => void
  * Transparent desktop/mobile navigation header with full-width hover-triggered dark Mega Menu
  * for Product (4 cols), Solutions (3 cols), Integration (3 cols), and Resources.
  */
-export function MarketingHeader({ onRequestDemo }: MarketingHeaderProps) {
+export function MarketingHeader({
+  onRequestDemo,
+  primaryCtaLabel = "Open App",
+  primaryCtaHref = "/dashboard",
+  topOffsetClass = "top-0",
+}: MarketingHeaderProps) {
   const prefersReducedMotion = useReducedMotion();
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -259,7 +267,7 @@ export function MarketingHeader({ onRequestDemo }: MarketingHeaderProps) {
       ref={headerRef}
       onMouseLeave={scheduleClose}
       onMouseEnter={clearCloseTimer}
-      className={`fixed inset-x-0 top-0 z-50 w-full transition-colors duration-200 ${
+      className={`fixed inset-x-0 ${topOffsetClass} z-50 w-full transition-[background-color,border-color,top] duration-200 ${
         activeMenu !== null
           ? "border-b border-white/10 bg-[#060608]/95 backdrop-blur-md"
           : isHeaderSolid
@@ -307,7 +315,7 @@ export function MarketingHeader({ onRequestDemo }: MarketingHeaderProps) {
             })}
 
             <Link
-              href="#security"
+              href="/#security"
               onMouseEnter={() => scheduleClose()}
               onClick={closeAll}
               className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"
@@ -315,7 +323,7 @@ export function MarketingHeader({ onRequestDemo }: MarketingHeaderProps) {
               Enterprise
             </Link>
             <Link
-              href="#faq"
+              href="/plan"
               onMouseEnter={() => scheduleClose()}
               onClick={closeAll}
               className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"
@@ -338,11 +346,11 @@ export function MarketingHeader({ onRequestDemo }: MarketingHeaderProps) {
             Request Demo
           </button>
           <Link
-            href="/dashboard"
+            href={primaryCtaHref}
             onClick={closeAll}
             className="whitespace-nowrap rounded-[8px] bg-[#7C52F6] px-4 py-2 text-[13px] font-medium text-white shadow-sm shadow-[#7C52F6]/30 transition-colors hover:bg-[#6B42E6]"
           >
-            Open App
+            {primaryCtaLabel}
           </Link>
         </div>
 

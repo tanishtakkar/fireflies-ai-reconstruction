@@ -178,6 +178,52 @@ textarea:focus-visible {
     radial-gradient(circle at 50% 36%, rgba(112, 69, 234, 0.1) 0%, rgba(11, 11, 11, 0.5) 55%, #090909 100%);
 }
 
+@keyframes ffAuthFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes ffAuthFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes ffAuthShimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.ff-auth-float-1 {
+  animation: ffAuthFloatA 5.2s ease-in-out infinite;
+}
+
+.ff-auth-float-2 {
+  animation: ffAuthFloatB 6.1s ease-in-out 0.6s infinite;
+}
+
+.ff-auth-float-3 {
+  animation: ffAuthFloatA 5.6s ease-in-out 1.2s infinite;
+}
+
+.ff-auth-shimmer {
+  animation: ffAuthShimmer 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

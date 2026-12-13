@@ -14,7 +14,7 @@ A full-stack reconstruction of the Fireflies.ai meeting notes, interactive trans
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | Next.js 15 (`15.5.29`), React 19, TypeScript (strict), Tailwind CSS `3.4.19`, Framer Motion, Lucide Icons, TanStack Query v5, `openapi-typescript` |
+| **Frontend** | Next.js 15 (`15.5.29`), React 19, TypeScript (strict), Tailwind CSS `3.4.19`, Framer Motion, Lucide Icons, TanStack Query v5, `next-intl` (5 locales), `openapi-typescript` |
 | **Backend** | Python 3.13, FastAPI (synchronous SQLite routes + async SSE chat streaming), Pydantic v2, SQLAlchemy 2.0, Alembic, OpenAI Python SDK (Groq & OpenAI Responses API compatible), Pytest, HTTPX |
 | **Database** | SQLite 3 (`backend/data/fireflies.db`) with one-time WAL initialization, per-connection `foreign_keys=ON`, `busy_timeout=5000`, `synchronous=NORMAL`, and FTS5 virtual tables + triggers (with parameterized `LIKE` fallback) |
 
@@ -27,18 +27,18 @@ The backend follows a clean layered **modular monolith** (`api/v1/` thin routers
 ```text
 ACFRONT_APP/
 ├── backend/
-│   ├── alembic/                 # Explicit schema migrations (0001–0005)
+│   ├── alembic/                 # Explicit schema migrations (0001–0007)
 │   ├── app/
-│   │   ├── api/v1/              # Thin FastAPI routers (64 REST & SSE endpoints)
-│   │   ├── core/                # Config, SQLite init/pragmas, logging, exceptions
+│   │   ├── api/v1/              # Thin FastAPI routers (71 REST & SSE endpoints)
+│   │   ├── core/                # Config, SQLite init/pragmas, security, i18n, logging, exceptions
 │   │   ├── domain/              # Invariants, transcript analytics, extractive summaries
-│   │   ├── models/              # SQLAlchemy 2.0 ORM models (21 tables)
+│   │   ├── models/              # SQLAlchemy 2.0 ORM models (25 relational tables + 4 FTS5)
 │   │   ├── repositories/        # Domain-specific persistence queries
 │   │   ├── schemas/             # Pydantic v2 request/response contracts
 │   │   ├── search/              # SQLite FTS5 + parameterized LIKE fallback
-│   │   ├── services/            # Use-case services & AI providers (Groq / OpenAI)
+│   │   ├── services/            # Use-case services & AI providers (Groq / OpenAI + isolated public support)
 │   │   └── seed.py              # Idempotent deterministic minimal seed engine
-│   ├── tests/                   # 39 Pytest unit, integration, migration & AI tests
+│   ├── tests/                   # 63 Pytest unit, integration, security, i18n, migration & AI tests
 │   └── .env.example             # Backend environment template (no secrets)
 ├── frontend/
 │   ├── public/brand/            # Official brand-mark.webp asset
@@ -98,8 +98,8 @@ npx next start --port 3005
 - **Location:** `backend/data/fireflies.db` (excluded from Git).
 - **Core Assignment Tables (12 tables):** `meetings`, `participants`, `meeting_participants` (composite PK, `CASCADE`), `transcript_segments` (`FK → meetings CASCADE`, `CHECK(start_ms >= 0 AND end_ms >= start_ms)`), `summaries` (1:1 `UNIQUE meeting_id`, `CASCADE`), `summary_sections` (`sort_order`, `CASCADE`), `action_items` (`FK → meetings CASCADE`, status/priority `CHECK`), `topics`, `meeting_topics`, `workspace_settings`, `meeting_media`, `import_records` (`UNIQUE idempotency_key`).
 - **Search & Extended Tables:** 4 FTS5 virtual tables (`meetings_fts`, `transcript_segments_fts`, `summaries_fts`, `action_items_fts`) synced via SQLite triggers, plus `ai_skills`, `voice_agents`, `scheduler_links`, `team_members`, `notifications`, `chat_conversations`, `chat_messages`, `channels`, and `meeting_channels` (many-to-many join table with `ON DELETE CASCADE` so deleting a channel preserves meetings).
-- **Migrations:** Managed strictly with Alembic (`0001`–`0005`, where `0005_channels.py` adds `channels` and `meeting_channels` with indexes and foreign-key constraints). Verified `upgrade head → downgrade base → upgrade head` on clean SQLite databases.
-- **Idempotent Minimal Seeding:** `python -m app.seed` uses deterministic UUIDv5 IDs to seed 3 realistic meetings (16 segments each and linked action items), 2 AI Skills, 2 Voice Agents, 1 Scheduler Link, 1 Admin Team Member, and 2 Notifications. Re-running creates 0 duplicates and never touches user-created records.
+- **Migrations:** Managed strictly with Alembic (`0001`–`0007`, including `0005_channels`, `0006_demo_requests`, and `0007_security_sessions_and_audit`). Verified cleanly on empty SQLite databases with `PRAGMA foreign_key_check = 0` violations and `PRAGMA integrity_check = ok`.
+- **Idempotent Minimal Seeding:** `python -m app.seed` uses deterministic UUIDv5 IDs to seed 3 realistic multi-speaker meetings (5 timestamped segments each / 15 total, 3 summaries with 12 sections, and 7 linked action items), 2 AI Skills, 2 Voice Agents, 1 Scheduler Link, 1 Admin Team Member, and 2 Notifications. Re-running creates 0 duplicates and never touches user-created records.
 
 ---
 
@@ -114,7 +114,7 @@ npx next start --port 3005
 
 ---
 
-## API Overview (64 REST & SSE Endpoints)
+## API Overview (71 REST & SSE Endpoints)
 
 - **Health:** `GET /api/v1/health`, `GET /api/v1/ready`
 - **Meetings:** `GET/POST /api/v1/meetings` (supports `q`, `participant_id`, `status`, `topic`, `date_from`, `date_to`, `sort`, `page`, `page_size`), `GET/PATCH/DELETE /api/v1/meetings/{id}`
@@ -141,8 +141,9 @@ npx next start --port 3005
 cd backend
 .\.venv\Scripts\python.exe -m pytest -q
 
-# Frontend OpenAPI contract parity, unit tests, typecheck, lint & production build
+# Frontend OpenAPI contract parity, i18n parity, unit tests, typecheck, lint & production build
 cd ..\frontend
+node scripts/check-i18n.mjs
 npm run check:contracts
 npm run test:campaigns
 node --experimental-strip-types --test scripts/test-onboarding-rewards.ts

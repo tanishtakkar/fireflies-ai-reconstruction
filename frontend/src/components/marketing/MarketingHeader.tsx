@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
@@ -196,10 +197,12 @@ export function MarketingHeader({
   primaryCtaHref = "/dashboard",
   topOffsetClass = "top-0",
 }: MarketingHeaderProps) {
+  const router = useRouter();
   const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
   const prefersReducedMotion = useReducedMotion();
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
+  const [openingApp, setOpeningApp] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<MegaMenuKey | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -235,6 +238,28 @@ export function MarketingHeader({
     setMobileOpen(false);
     setMobileAccordion(null);
   }, [clearCloseTimer]);
+
+  const handleOpenApp = useCallback(async () => {
+    if (openingApp) return;
+    closeAll();
+    if (primaryCtaHref !== "/dashboard") {
+      router.push(primaryCtaHref);
+      return;
+    }
+    setOpeningApp(true);
+    try {
+      const res = await fetch("/api/v1/auth/session", {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      });
+      router.push(res.ok ? "/dashboard" : "/auth/login");
+    } catch {
+      router.push("/auth/login");
+    } finally {
+      setOpeningApp(false);
+    }
+  }, [openingApp, closeAll, primaryCtaHref, router]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -357,13 +382,14 @@ export function MarketingHeader({
           >
             {tCommon("requestDemo")}
           </button>
-          <Link
-            href={primaryCtaHref}
-            onClick={closeAll}
-            className="whitespace-nowrap rounded-[8px] bg-[#7C52F6] px-4 py-2 text-[13px] font-medium text-white shadow-sm shadow-[#7C52F6]/30 transition-colors hover:bg-[#6B42E6]"
+          <button
+            type="button"
+            disabled={openingApp}
+            onClick={() => void handleOpenApp()}
+            className="whitespace-nowrap rounded-[8px] bg-[#7C52F6] px-4 py-2 text-[13px] font-medium text-white shadow-sm shadow-[#7C52F6]/30 transition-colors hover:bg-[#6B42E6] disabled:opacity-60"
           >
             {primaryCtaLabel === "Open App" ? tCommon("openApp") : primaryCtaLabel}
-          </Link>
+          </button>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -614,13 +640,14 @@ export function MarketingHeader({
               >
                 Request Demo
               </button>
-              <Link
-                href="/dashboard"
-                onClick={closeAll}
-                className="w-full rounded-[9px] bg-[#7C52F6] px-4 py-2.5 text-center text-[13.5px] font-medium text-white"
+              <button
+                type="button"
+                disabled={openingApp}
+                onClick={() => void handleOpenApp()}
+                className="w-full rounded-[9px] bg-[#7C52F6] px-4 py-2.5 text-center text-[13.5px] font-medium text-white disabled:opacity-60"
               >
-                Open App
-              </Link>
+                {tCommon("openApp")}
+              </button>
             </div>
           </div>
         </div>

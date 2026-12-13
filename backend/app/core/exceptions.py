@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.core.i18n import localized_error_message
 from app.core.logging import request_id_ctx
 
 logger = logging.getLogger(__name__)
@@ -86,7 +87,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(RequestValidationError)
-    def handle_validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    def handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
         details = [
             {
                 "field": ".".join(str(loc) for loc in err.get("loc", ())),
@@ -94,11 +95,16 @@ def register_exception_handlers(app: FastAPI) -> None:
             }
             for err in exc.errors()
         ]
+        msg = localized_error_message(
+            "VALIDATION_ERROR",
+            request.headers.get("accept-language"),
+            "Request validation failed",
+        )
         return JSONResponse(
             status_code=422,
             content=build_error_envelope(
                 code="VALIDATION_ERROR",
-                message="Request validation failed",
+                message=msg,
                 details=details,
             ),
             headers={"X-Request-ID": request_id_ctx.get()},
@@ -131,13 +137,18 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(Exception)
-    def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
+    def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
         logger.exception("Unhandled server exception", exc_info=exc)
+        msg = localized_error_message(
+            "INTERNAL_ERROR",
+            request.headers.get("accept-language"),
+            "An unexpected internal error occurred.",
+        )
         return JSONResponse(
             status_code=500,
             content=build_error_envelope(
                 code="INTERNAL_ERROR",
-                message="An unexpected internal error occurred.",
+                message=msg,
             ),
             headers={"X-Request-ID": request_id_ctx.get()},
         )

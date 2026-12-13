@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
   Image as ImageIcon,
@@ -19,6 +20,8 @@ import {
   Send,
   X,
 } from "lucide-react";
+import { LanguageSelector } from "@/components/i18n/LanguageSelector";
+import { useAppLocale } from "@/i18n/LocaleContext";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import { FredMascot } from "./FredMascot";
 
@@ -76,6 +79,9 @@ function FredAvatar({ size = "sm" }: { size?: "sm" | "md" }) {
 }
 
 export function PublicSupportWidget() {
+  const t = useTranslations("supportWidget");
+  const tCommon = useTranslations("common");
+  const { locale } = useAppLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"chat" | "overview">("chat");
   const [messages, setMessages] = useState<SupportMessage[]>(createWelcomeMessages);
@@ -189,9 +195,6 @@ export function PublicSupportWidget() {
       abortRef.current = controller;
 
       try {
-        const locale =
-          typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
-
         const res = await fetch("/api/v1/public/support/chat", {
           method: "POST",
           headers: {
@@ -324,7 +327,7 @@ export function PublicSupportWidget() {
         setIsStreaming(false);
       }
     },
-    [messages],
+    [messages, locale],
   );
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -394,7 +397,7 @@ export function PublicSupportWidget() {
               <FredAvatar size="md" />
               <div>
                 <div className="text-[15px] font-semibold leading-tight text-[#111827]">
-                  Fireflies AI
+                  {t("title")}
                 </div>
                 <div
                   data-testid="support-status-label"
@@ -411,24 +414,27 @@ export function PublicSupportWidget() {
                   />
                   <span>
                     {serviceStatus === "online"
-                      ? "Always active"
+                      ? t("statusActive")
                       : serviceStatus === "offline"
-                        ? "Service temporarily offline"
-                        : "Connecting..."}
+                        ? t("statusOffline")
+                        : tCommon("loading")}
                   </span>
                 </div>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setConfirmResetOpen((v) => !v)}
-              aria-label="Refresh conversation"
-              title="Start new conversation"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800"
-            >
-              <RefreshCw className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-1.5">
+              <LanguageSelector variant="compact" theme="light" />
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen((v) => !v)}
+                aria-label={t("refreshLabel")}
+                title={t("refreshLabel")}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800"
+              >
+                <RefreshCw className="h-4 w-4" />
+              </button>
+            </div>
           </header>
 
           {/* Deliberate New-Conversation Confirmation Bar */}
@@ -516,8 +522,7 @@ export function PublicSupportWidget() {
                     >
                       {msg.id === "welcome-1" ? (
                         <span>
-                          Hello, I&apos;m Fred, an AI assistant designed to help you with your
-                          questions. To reach out to a human, please use the widget on{" "}
+                          {t("welcome1")}{" "}
                           <Link
                             href="/auth/signup"
                             onClick={() => setIsOpen(false)}
@@ -527,6 +532,8 @@ export function PublicSupportWidget() {
                           </Link>
                           .
                         </span>
+                      ) : msg.id === "welcome-2" ? (
+                        <span>{t("welcome2")}</span>
                       ) : msg.content ? (
                         <span className="whitespace-pre-wrap break-words">{msg.content}</span>
                       ) : (
@@ -574,17 +581,23 @@ export function PublicSupportWidget() {
                 data-testid="support-suggested-chips"
                 className="flex flex-wrap items-center gap-2 px-4 pb-3 sm:px-5"
               >
-                {SUGGESTED_QUESTIONS.map((chip) => (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    disabled={isStreaming}
-                    onClick={() => void submitMessage(chip.prompt)}
-                    className="rounded-xl border border-gray-200/80 bg-[#F4F5F7] px-4 py-2 text-[13.5px] font-medium text-[#4B5563] transition-colors hover:border-gray-300 hover:bg-[#EAECEF] disabled:opacity-50"
-                  >
-                    {chip.label}
-                  </button>
-                ))}
+                {SUGGESTED_QUESTIONS.map((chip) => {
+                  const chipLabel =
+                    chip.id === "meeting-summary"
+                      ? t("chipMeetingSummary")
+                      : t("chipActionItems");
+                  return (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      disabled={isStreaming}
+                      onClick={() => void submitMessage(chipLabel)}
+                      className="rounded-xl border border-gray-200/80 bg-[#F4F5F7] px-4 py-2 text-[13.5px] font-medium text-[#4B5563] transition-colors hover:border-gray-300 hover:bg-[#EAECEF] disabled:opacity-50"
+                    >
+                      {chipLabel}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
@@ -614,8 +627,8 @@ export function PublicSupportWidget() {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Write a message"
-                  aria-label="Write a message"
+                  placeholder={t("placeholder")}
+                  aria-label={t("placeholder")}
                   maxLength={2000}
                   disabled={isStreaming}
                   className="max-h-24 min-h-[28px] flex-1 resize-none bg-transparent py-1 text-[13.5px] text-gray-900 placeholder:text-gray-400 focus:outline-none disabled:opacity-60"
@@ -650,7 +663,7 @@ export function PublicSupportWidget() {
             {/* Footer: Powered by Fireflies.ai + Dismissible Privacy Notice */}
             <footer className="border-t border-gray-100 px-4 pb-3.5 pt-2.5 sm:px-5">
               <div className="flex items-center justify-center gap-1.5 text-[12px] text-gray-500">
-                <span>Powered by</span>
+                <span>{t("poweredBy")}</span>
                 <span className="font-semibold text-gray-900">Fireflies.ai</span>
                 <FirefliesLogo size={16} showWordmark={false} />
               </div>
@@ -662,13 +675,13 @@ export function PublicSupportWidget() {
                 >
                   <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400" />
                   <p className="flex-1">
-                    By using this widget, you agree to Fireflies&apos;{" "}
+                    {t("termsPrefix")}{" "}
                     <Link
                       href="/#security"
                       onClick={() => setIsOpen(false)}
                       className="text-[#7045EA] hover:underline"
                     >
-                      Terms of Service
+                      {t("termsOfService")}
                     </Link>
                     ,{" "}
                     <Link
@@ -676,15 +689,15 @@ export function PublicSupportWidget() {
                       onClick={() => setIsOpen(false)}
                       className="text-[#7045EA] hover:underline"
                     >
-                      Privacy Policy
+                      {t("privacyPolicy")}
                     </Link>{" "}
-                    and{" "}
+                    {t("and")}{" "}
                     <Link
                       href="/#security"
                       onClick={() => setIsOpen(false)}
                       className="text-[#7045EA] hover:underline"
                     >
-                      Data Processing Terms
+                      {t("dataProcessing")}
                     </Link>
                     .
                   </p>

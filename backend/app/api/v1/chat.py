@@ -155,6 +155,7 @@ async def stream_conversation_message(
     svc: ConversationService = Depends(get_chat_service),
 ) -> StreamingResponse:
     session_factory = request.app.state.session_factory
+    effective_locale = payload.locale or request.headers.get("accept-language")
     generator = svc.stream_message(
         session_factory,
         conversation_id,
@@ -162,6 +163,7 @@ async def stream_conversation_message(
         skill_id=payload.skill_id,
         context_meeting_ids=payload.context_meeting_ids,
         memory_enabled=payload.memory_enabled,
+        locale=effective_locale,
     )
     return StreamingResponse(
         generator,

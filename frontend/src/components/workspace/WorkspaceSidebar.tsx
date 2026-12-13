@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   CalendarCheck,
   CalendarClock,
@@ -23,24 +24,25 @@ import { useChatConversations, useDeleteChatConversation } from "@/hooks/useChat
 import { useWorkspace } from "./WorkspaceProvider";
 
 interface SidebarNavItem {
-  label: string;
+  key: "dailyBrief" | "meetingPrep" | "scheduler" | "taskManager" | "emailAssistant" | "slackAssistant";
   href: string;
   icon: ReactNode;
 }
 
 const SIDEBAR_ITEMS: SidebarNavItem[] = [
-  { label: "Daily Brief", href: "/daily-brief", icon: <Rss className="h-3.5 w-3.5" /> },
-  { label: "Meeting Prep", href: "/meeting-prep", icon: <CalendarCheck className="h-3.5 w-3.5" /> },
-  { label: "Scheduler", href: "/scheduler", icon: <CalendarClock className="h-3.5 w-3.5" /> },
-  { label: "Task Manager", href: "/tasks", icon: <ListTodo className="h-3.5 w-3.5" /> },
-  { label: "Email Assistant", href: "/email-assistant", icon: <GmailIcon className="h-3.5 w-3.5" /> },
-  { label: "Slack Assistant", href: "/slack-assistant", icon: <SlackIcon className="h-3.5 w-3.5" /> },
+  { key: "dailyBrief", href: "/daily-brief", icon: <Rss className="h-3.5 w-3.5" /> },
+  { key: "meetingPrep", href: "/meeting-prep", icon: <CalendarCheck className="h-3.5 w-3.5" /> },
+  { key: "scheduler", href: "/scheduler", icon: <CalendarClock className="h-3.5 w-3.5" /> },
+  { key: "taskManager", href: "/tasks", icon: <ListTodo className="h-3.5 w-3.5" /> },
+  { key: "emailAssistant", href: "/email-assistant", icon: <GmailIcon className="h-3.5 w-3.5" /> },
+  { key: "slackAssistant", href: "/slack-assistant", icon: <SlackIcon className="h-3.5 w-3.5" /> },
 ];
 
 /**
  * Secondary 228px navigation sidebar with SQLite-persisted AskFred chat history.
  */
 export function WorkspaceSidebar() {
+  const t = useTranslations("workspace");
   const pathname = usePathname();
   const router = useRouter();
   const {
@@ -121,7 +123,7 @@ export function WorkspaceSidebar() {
             className="ff-interactive flex h-9 flex-1 items-center gap-2 rounded-[10px] border border-[#222222] bg-[#121212] px-3 text-[13px] font-medium text-[#F2F2F2] hover:border-[#303030] hover:bg-[#191919]"
           >
             <Plus className="h-3.5 w-3.5 text-[#8E8E8E]" />
-            <span>New Chat</span>
+            <span>{t("newChat")}</span>
           </button>
         </div>
 
@@ -131,10 +133,11 @@ export function WorkspaceSidebar() {
             const baseHref = item.href.split("?")[0] ?? item.href;
             const isActive =
               baseHref !== "/dashboard" && pathname === baseHref;
+            const label = t(item.key);
 
             return (
               <Link
-                key={item.label}
+                key={item.key}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
                 className={`flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] transition-colors ${
@@ -144,7 +147,7 @@ export function WorkspaceSidebar() {
                 }`}
               >
                 <span className={isActive ? "text-[#F2F2F2]" : "text-[#808080]"}>{item.icon}</span>
-                <span className="truncate">{item.label}</span>
+                <span className="truncate">{label}</span>
               </Link>
             );
           })}
@@ -153,7 +156,7 @@ export function WorkspaceSidebar() {
         {/* Persisted SQLite Chats History Section */}
         <div className="mt-6 flex-1 overflow-y-auto">
           <div className="flex items-center justify-between px-2.5">
-            <span className="text-[11.5px] font-medium text-[#707070]">Chats</span>
+            <span className="text-[11.5px] font-medium text-[#707070]">{t("chats")}</span>
             <button
               type="button"
               onClick={() => {

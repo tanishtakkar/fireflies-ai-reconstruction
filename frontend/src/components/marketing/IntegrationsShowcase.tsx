@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type ComponentType } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Zap } from "lucide-react";
 import {
   AirtableIcon,
@@ -225,6 +226,7 @@ function MarqueeRow({
 }
 
 export function IntegrationsShowcase() {
+  const t = useTranslations("homepage");
   const [pageHidden, setPageHidden] = useState(false);
 
   useEffect(() => {
@@ -243,10 +245,10 @@ export function IntegrationsShowcase() {
           {/* Centred Heading & Subtitle */}
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="text-[28px] font-medium leading-[1.18] tracking-[-0.025em] text-[#F3F3F5] sm:text-[34px] lg:text-[38px]">
-              Works With The Tools You Already Use
+              {t("integrationsTitle")}
             </h2>
             <p className="mt-3.5 text-[14.5px] leading-[1.55] text-[#9A9AA6]">
-              Fred connects with 240+ apps your team works in every day.
+              {t("integrationsSubtitle")}
             </p>
           </div>
 
@@ -255,31 +257,37 @@ export function IntegrationsShowcase() {
             data-testid="integration-category-grid"
             className="mt-14 grid grid-cols-1 gap-x-12 gap-y-10 text-left sm:grid-cols-2 lg:grid-cols-3"
           >
-            {INTEGRATION_CATEGORIES.map((category) => (
-              <div key={category.id} data-testid="integration-category-item">
-                <div className="flex items-center gap-2.5">
-                  {category.logos.map((logo) => {
-                    const LogoIcon = logo.Icon;
-                    return (
-                      <span
-                        key={logo.name}
-                        title={logo.name}
-                        aria-label={logo.name}
-                        className="inline-flex h-5 w-5 items-center justify-center"
-                      >
-                        <LogoIcon className="h-5 w-5" />
-                      </span>
-                    );
-                  })}
+            {INTEGRATION_CATEGORIES.map((category) => {
+              const catKey =
+                category.id === "project-management"
+                  ? "projectManagement"
+                  : (category.id as "meetings" | "email" | "collaboration" | "crm" | "ats");
+              return (
+                <div key={category.id} data-testid="integration-category-item">
+                  <div className="flex items-center gap-2.5">
+                    {category.logos.map((logo) => {
+                      const LogoIcon = logo.Icon;
+                      return (
+                        <span
+                          key={logo.name}
+                          title={logo.name}
+                          aria-label={logo.name}
+                          className="inline-flex h-5 w-5 items-center justify-center"
+                        >
+                          <LogoIcon className="h-5 w-5" />
+                        </span>
+                      );
+                    })}
+                  </div>
+                  <h3 className="mt-3 text-[14px] font-semibold tracking-[-0.01em] text-[#F3F3F5]">
+                    {t(`integrationsCategories.${catKey}.title`)}
+                  </h3>
+                  <p className="mt-2 max-w-[310px] text-[13.5px] leading-[1.55] text-[#9A9AA6]">
+                    {t(`integrationsCategories.${catKey}.desc`)}
+                  </p>
                 </div>
-                <h3 className="mt-3 text-[14px] font-semibold tracking-[-0.01em] text-[#F3F3F5]">
-                  {category.title}
-                </h3>
-                <p className="mt-2 max-w-[310px] text-[13.5px] leading-[1.55] text-[#9A9AA6]">
-                  {category.description}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Wide Blue -> Indigo -> Purple Animated Integration Ecosystem Panel */}
@@ -382,18 +390,17 @@ export function IntegrationsShowcase() {
             <Zap className="h-6 w-6" />
           </div>
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[44px] lg:leading-tight">
-            Supercharge your meetings with Fireflies apps.
+            {t("appsTitle")}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-[#B6B9C8]">
-            Use AI to automate actions from meetings. Answer questions, customize notes, and
-            generate content with a click.
+            {t("appsSubtitle")}
           </p>
           <div className="mt-8">
             <Link
               href="/auth/signup"
               className="inline-flex items-center rounded-lg bg-[#7C5CFF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6B46FF]"
             >
-              Try AskFred
+              {t("tryAskFred")}
             </Link>
           </div>
         </div>

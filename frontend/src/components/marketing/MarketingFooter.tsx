@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import { PublicSupportWidget } from "./PublicSupportWidget";
 
@@ -60,10 +61,8 @@ const FOOTER_COLUMNS = {
   ],
 };
 
-const LANGUAGES = ["English", "Español", "Deutsch", "Français", "Português (BR)"];
-
 export function MarketingFooter() {
-  const [selectedLang, setSelectedLang] = useState("English");
+  const t = useTranslations("homepage.footer");
 
   return (
     <>
@@ -72,7 +71,7 @@ export function MarketingFooter() {
           <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
             {/* Product */}
             <div>
-              <h3 className="text-sm font-semibold text-white">Product</h3>
+              <h3 className="text-sm font-semibold text-white">{t("product")}</h3>
               <ul className="mt-4 space-y-2.5 text-xs">
                 {FOOTER_COLUMNS.Product.map((item) => (
                   <li key={item.label}>
@@ -205,25 +204,10 @@ export function MarketingFooter() {
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#6B7280] md:flex-row">
             <div className="flex items-center gap-3">
               <FirefliesLogo size={20} showWordmark={false} />
-              <span>© 2026 Fireflies Reconstruction Demo. Local Full-Stack Project.</span>
+              <span>{t("rights")}</span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {LANGUAGES.map((lang, idx) => (
-                <span key={lang} className="inline-flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedLang(lang)}
-                    className={`transition-colors ${
-                      selectedLang === lang ? "font-semibold text-white" : "hover:text-white"
-                    }`}
-                  >
-                    {lang}
-                  </button>
-                  {idx < LANGUAGES.length - 1 && <span className="text-white/20">·</span>}
-                </span>
-              ))}
-            </div>
+            <LanguageSelector variant="footer" />
 
             <div className="flex items-center gap-3 text-white/60">
               <Link

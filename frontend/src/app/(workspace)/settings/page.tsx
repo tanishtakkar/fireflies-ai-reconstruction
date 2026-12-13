@@ -24,6 +24,7 @@ import {
   Users,
   Video,
 } from "lucide-react";
+import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { useWorkspace } from "@/components/workspace/WorkspaceProvider";
 import { useBackendSettings, useUpdateBackendSettings } from "@/hooks/useMeetingsApi";
 import {
@@ -374,6 +375,16 @@ export default function WorkspaceSettingsPage() {
                     <option value="teammates_only">Teammates only</option>
                     <option value="only_me">Only me</option>
                   </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-[#A0A0A0]">Interface language</label>
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-[#2E2E2E] bg-[#101010] px-3 py-2">
+                    <span className="text-[12px] text-[#8E8E98]">
+                      Applies across workspace, menus, AskFred &amp; date formatting
+                    </span>
+                    <LanguageSelector variant="dropdown" align="right" />
+                  </div>
                 </div>
 
                 <div>

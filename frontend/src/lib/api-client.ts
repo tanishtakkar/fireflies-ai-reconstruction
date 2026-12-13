@@ -65,6 +65,9 @@ export async function apiRequest<TResponse>(
   const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
   const mergedHeaders = new Headers(headers);
+  if (!mergedHeaders.has("Accept-Language") && typeof document !== "undefined" && document.documentElement.lang) {
+    mergedHeaders.set("Accept-Language", document.documentElement.lang);
+  }
   if (!(body instanceof FormData) && body !== undefined && !mergedHeaders.has("Content-Type")) {
     mergedHeaders.set("Content-Type", "application/json");
   }

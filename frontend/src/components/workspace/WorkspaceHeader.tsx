@@ -18,6 +18,7 @@ import {
   Video,
   X,
 } from "lucide-react";
+import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import { Modal } from "@/components/ui/Modal";
 import {
@@ -119,6 +120,9 @@ export function WorkspaceHeader() {
 
       {/* Right Control Cluster */}
       <div className="flex items-center gap-2 sm:gap-3">
+        {/* Global Language Selector */}
+        <LanguageSelector variant="compact" align="right" />
+
         {/* Global Search */}
         <button
           type="button"

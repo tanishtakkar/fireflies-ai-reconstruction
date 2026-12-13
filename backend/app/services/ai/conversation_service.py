@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
 from app.core.exceptions import NotFoundError, ValidationDomainError
+from app.core.i18n import build_locale_ai_instruction
 from app.models.chat import ChatConversation, ChatMessage
 from app.models.dashboard_ext import AISkill
 from app.models.meeting import Meeting, utc_now
@@ -229,6 +230,7 @@ class ConversationService:
         skill_id: str | None = None,
         context_meeting_ids: list[str] | None = None,
         memory_enabled: bool = True,
+        locale: str | None = None,
     ) -> AsyncIterator[str]:
         cleaned = user_content.strip()
         if not cleaned:
@@ -325,6 +327,9 @@ class ConversationService:
             input_items = build_input_items(history_rows, self._settings.openai_max_history_messages)
 
             extra_instructions: list[str] = []
+            locale_instruction = build_locale_ai_instruction(locale)
+            if locale_instruction:
+                extra_instructions.append(locale_instruction)
             if skill_id:
                 skill_row = db.get(AISkill, skill_id)
                 if skill_row is not None:

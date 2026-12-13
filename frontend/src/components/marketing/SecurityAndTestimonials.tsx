@@ -1,4 +1,7 @@
+"use client";
+
 import { Award, Globe, ShieldCheck, Stethoscope } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { TestimonialsMarquee } from "./TestimonialsMarquee";
 
 const SECURITY_CARDS = [
@@ -25,6 +28,7 @@ const SECURITY_CARDS = [
 ];
 
 export function SecurityAndTestimonials() {
+  const t = useTranslations("homepage");
   return (
     <>
       {/* Enterprise-Grade Security Section (download (10).png) */}
@@ -32,11 +36,10 @@ export function SecurityAndTestimonials() {
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
-              Enterprise-Grade Security
+              {t("securityTitle")}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#C9DBD4] sm:text-base">
-              Fireflies is the preferred platform for CIOs across modern teams, offering robust
-              admin controls and stringent security protocols.
+              {t("securitySubtitle")}
             </p>
           </div>
 

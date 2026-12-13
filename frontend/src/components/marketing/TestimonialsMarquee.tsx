@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { useTranslations } from "next-intl";
 
 interface TestimonialItem {
   id: string;
@@ -94,6 +95,7 @@ function TestimonialCardList({ copyKey }: { copyKey: "a" | "b" }) {
 }
 
 export function TestimonialsMarquee() {
+  const t = useTranslations("homepage");
   const [pageHidden, setPageHidden] = useState(false);
 
   useEffect(() => {
@@ -114,7 +116,7 @@ export function TestimonialsMarquee() {
     >
       <div className="mx-auto max-w-[1160px]">
         <h2 className="text-center text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#F3F3F5] sm:text-[34px] lg:text-[36px]">
-          Trusted By Teams Everywhere
+          {t("testimonialsTitle")}
         </h2>
 
         {/* Continuous Right-to-Left Marquee Viewport with Subtle Edge Fades */}
@@ -149,7 +151,7 @@ export function TestimonialsMarquee() {
         </div>
 
         <p className="mt-7 text-center text-[11px] text-[#6B7280]">
-          Illustrative reference showcase for demonstration purposes.
+          {t("testimonialsDisclosure")}
         </p>
       </div>
     </section>

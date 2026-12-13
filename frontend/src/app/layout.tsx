@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { LOCALE_META } from "@/i18n/config";
+import { LocaleProvider } from "@/i18n/LocaleContext";
+import { loadMessages } from "@/i18n/messages";
+import { resolveServerLocale } from "@/i18n/request";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,11 +28,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = await resolveServerLocale();
+  const messages = await loadMessages(locale);
+  const dir = LOCALE_META[locale].dir;
+
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang={locale} dir={dir} className={inter.variable}>
       <body className="min-h-screen font-sans antialiased">
-        <QueryProvider>{children}</QueryProvider>
+        <LocaleProvider initialLocale={locale} initialMessages={messages}>
+          <QueryProvider>{children}</QueryProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

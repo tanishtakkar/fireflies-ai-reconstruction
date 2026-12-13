@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import {
   AudioLines,
   Bot,
@@ -194,6 +196,8 @@ export function MarketingHeader({
   primaryCtaHref = "/dashboard",
   topOffsetClass = "top-0",
 }: MarketingHeaderProps) {
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const prefersReducedMotion = useReducedMotion();
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -287,7 +291,14 @@ export function MarketingHeader({
             className="hidden items-center gap-0.5 lg:flex xl:gap-1"
             aria-label="Primary navigation"
           >
-            {(["Product", "Solutions", "Integration", "Resources"] as const).map((key) => {
+            {(
+              [
+                { key: "Product" as const, label: tNav("product") },
+                { key: "Solutions" as const, label: tNav("solutions") },
+                { key: "Integration" as const, label: tNav("integration") },
+                { key: "Resources" as const, label: tNav("resources") },
+              ] as const
+            ).map(({ key, label }) => {
               const isOpen = activeMenu === key;
               return (
                 <button
@@ -304,7 +315,7 @@ export function MarketingHeader({
                       : "text-white/90 hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
-                  <span>{key}</span>
+                  <span>{label}</span>
                   <ChevronDown
                     className={`h-3.5 w-3.5 text-white/70 transition-transform duration-150 ${
                       isOpen ? "rotate-180 text-white" : ""
@@ -320,7 +331,7 @@ export function MarketingHeader({
               onClick={closeAll}
               className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"
             >
-              Enterprise
+              {tNav("enterprise")}
             </Link>
             <Link
               href="/solutions/sales#pricing"
@@ -328,13 +339,14 @@ export function MarketingHeader({
               onClick={closeAll}
               className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-white/[0.08] hover:text-white xl:px-3"
             >
-              Pricing
+              {tNav("pricing")}
             </Link>
           </nav>
         </div>
 
-        {/* Right: Request Demo + Open App (Desktop) */}
+        {/* Right: Language + Request Demo + Open App (Desktop) */}
         <div className="hidden items-center gap-2.5 lg:flex">
+          <LanguageSelector variant="compact" />
           <button
             type="button"
             onClick={() => {
@@ -343,14 +355,14 @@ export function MarketingHeader({
             }}
             className="whitespace-nowrap rounded-[8px] bg-white px-4 py-2 text-[13px] font-medium text-[#14141A] shadow-sm transition-colors hover:bg-white/90"
           >
-            Request Demo
+            {tCommon("requestDemo")}
           </button>
           <Link
             href={primaryCtaHref}
             onClick={closeAll}
             className="whitespace-nowrap rounded-[8px] bg-[#7C52F6] px-4 py-2 text-[13px] font-medium text-white shadow-sm shadow-[#7C52F6]/30 transition-colors hover:bg-[#6B42E6]"
           >
-            {primaryCtaLabel}
+            {primaryCtaLabel === "Open App" ? tCommon("openApp") : primaryCtaLabel}
           </Link>
         </div>
 

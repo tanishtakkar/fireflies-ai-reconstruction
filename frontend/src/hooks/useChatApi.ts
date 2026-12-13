@@ -159,6 +159,8 @@ export async function streamAskFredMessage(params: {
   handlers: StreamHandlers;
 }): Promise<void> {
   const csrf = getCsrfCookie();
+  const activeLocale =
+    typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
   const res = await fetch(
     `${API_BASE_URL}/api/v1/chat/conversations/${params.conversationId}/messages/stream`,
     {
@@ -167,6 +169,7 @@ export async function streamAskFredMessage(params: {
       headers: {
         "Content-Type": "application/json",
         Accept: "text/event-stream",
+        "Accept-Language": activeLocale,
         ...(csrf ? { "X-CSRF-Token": csrf } : {}),
       },
       body: JSON.stringify({
@@ -174,6 +177,7 @@ export async function streamAskFredMessage(params: {
         skill_id: params.skillId ?? null,
         context_meeting_ids: params.contextMeetingIds ?? [],
         memory_enabled: params.memoryEnabled ?? true,
+        locale: activeLocale,
       }),
       signal: params.signal,
     },

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GmailIcon, ZoomIcon } from "@/components/ui/BrandIcons";
@@ -82,8 +83,16 @@ function JiraTileIcon() {
  * dual CTAs, and large illuminated dark-purple showcase panel with Fred & floating integration tiles.
  */
 export function HeroSection({ onRequestDemo }: HeroSectionProps) {
+  const t = useTranslations("hero");
+  const tCommon = useTranslations("common");
   const prefersReducedMotion = useReducedMotion();
   const [catIndex, setCatIndex] = useState(0);
+
+  const rotatingLabels = [
+    t("categories.tasks"),
+    t("categories.emails"),
+    t("categories.meetings"),
+  ];
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -157,12 +166,12 @@ export function HeroSection({ onRequestDemo }: HeroSectionProps) {
         {/* Two-Line Dynamic Headline */}
         <h1 className="mx-auto max-w-4xl font-semibold tracking-[-0.025em] text-white">
           <span className="flex flex-wrap items-center justify-center gap-3 text-[36px] leading-[1.14] sm:gap-3.5 sm:text-[48px] lg:text-[58px]">
-            <span>Meet Fred</span>
+            <span>{t("meetFred")}</span>
             <FredMascot variant="badge" />
           </span>
 
           <span className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2.5 text-[32px] leading-[1.16] sm:text-[46px] lg:text-[56px]">
-            <span>Your AI Teammate For</span>
+            <span>{t("yourAiTeammateFor")}</span>
             <span className="relative inline-flex h-[1.18em] min-w-[4.6ch] items-center justify-start overflow-hidden align-bottom text-left">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -173,7 +182,7 @@ export function HeroSection({ onRequestDemo }: HeroSectionProps) {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block bg-gradient-to-r from-[#C8B5FF] via-[#B294FF] to-[#9E7CFF] bg-clip-text text-transparent"
                 >
-                  {activeCategory}
+                  {rotatingLabels[catIndex] ?? activeCategory}
                 </motion.span>
               </AnimatePresence>
             </span>
@@ -186,7 +195,7 @@ export function HeroSection({ onRequestDemo }: HeroSectionProps) {
             href="/auth/signup"
             className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-gradient-to-b from-[#8A61FF] to-[#6B3DF0] px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_8px_28px_rgba(122,77,245,0.45)] transition-all hover:brightness-110 sm:px-6 sm:py-3 sm:text-[14px]"
           >
-            <span>Get Started For Free</span>
+            <span>{tCommon("getStartedFree")}</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
 
@@ -195,7 +204,7 @@ export function HeroSection({ onRequestDemo }: HeroSectionProps) {
             onClick={onRequestDemo}
             className="inline-flex items-center justify-center rounded-[10px] border border-white/25 bg-white/[0.12] px-5 py-2.5 text-[13.5px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/[0.2] sm:px-6 sm:py-3 sm:text-[14px]"
           >
-            Request Demo
+            {tCommon("requestDemo")}
           </button>
         </div>
 

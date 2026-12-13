@@ -3,7 +3,9 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight, Lock } from "lucide-react";
+import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import { AppleIcon, GoogleIcon, MicrosoftIcon } from "@/components/ui/BrandIcons";
 import { Modal } from "@/components/ui/Modal";
@@ -20,6 +22,7 @@ interface AuthScreenProps {
  * while preserving honest local demo session semantics (no fake OAuth or certifications).
  */
 export function AuthScreen({ mode }: AuthScreenProps) {
+  const t = useTranslations("auth");
   const router = useRouter();
   const { signInDemo, updateState } = useWorkspaceState();
 
@@ -84,8 +87,8 @@ export function AuthScreen({ mode }: AuthScreenProps) {
         {/* LEFT PANEL (~55%) — Official Brand, Heading, Consent, Sign-In   */}
         {/* =============================================================== */}
         <div className="flex flex-col justify-between border-b border-[#1E1E24] bg-[#111114] px-6 py-8 sm:px-14 sm:py-12 lg:border-b-0 lg:border-r lg:px-20 lg:py-14">
-          {/* Top Brand Mark */}
-          <div>
+          {/* Top Brand Mark + Language Selector */}
+          <div className="flex items-center justify-between gap-3">
             <Link
               href="/"
               aria-label="Back to Fireflies homepage"
@@ -93,12 +96,13 @@ export function AuthScreen({ mode }: AuthScreenProps) {
             >
               <FirefliesLogo showWordmark={false} size={24} />
             </Link>
+            <LanguageSelector variant="dropdown" align="right" />
           </div>
 
           {/* Main Centered Auth Block */}
           <div className="my-auto w-full max-w-[460px] py-10">
             <h1 className="text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F4F4F6] sm:text-[38px] lg:text-[40px]">
-              Get the #1 AI Assistant for Your Meetings
+              {t("heading")}
             </h1>
 
             <p className="mt-5 text-[13.5px] leading-relaxed text-[#9A9AA6]">
@@ -125,11 +129,11 @@ export function AuthScreen({ mode }: AuthScreenProps) {
             <div className="mt-8 space-y-3.5">
               {(
                 [
-                  { id: "google" as const, label: "Continue with Google", icon: <GoogleIcon /> },
-                  { id: "microsoft" as const, label: "Continue with Microsoft", icon: <MicrosoftIcon /> },
+                  { id: "google" as const, label: t("continueGoogle"), icon: <GoogleIcon /> },
+                  { id: "microsoft" as const, label: t("continueMicrosoft"), icon: <MicrosoftIcon /> },
                   {
                     id: "apple" as const,
-                    label: "Continue with Apple",
+                    label: t("continueApple"),
                     icon: <AppleIcon className="h-[18px] w-[18px] text-white" />,
                   },
                 ] as const
@@ -160,7 +164,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                 }}
                 className="text-[13.5px] font-medium text-[#C8C8D2] underline decoration-[#585866] underline-offset-4 transition-colors hover:text-white"
               >
-                Use Single Sign-On
+                {t("useSso")}
               </button>
             </div>
 

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ArrowRight, FileText, Search, X } from "lucide-react";
 import { FirefliesLogo } from "@/components/ui/FirefliesLogo";
 import { GmailIcon } from "@/components/ui/BrandIcons";
@@ -122,6 +123,8 @@ function renderHighlightedTitle(title: string, query: string) {
 }
 
 export function FredFindsAnswersSection() {
+  const t = useTranslations("homepage");
+  const tCommon = useTranslations("common");
   const [query, setQuery] = useState("Sales");
   const [selectedId, setSelectedId] = useState<string>("playbook");
 
@@ -148,18 +151,17 @@ export function FredFindsAnswersSection() {
         {/* Left-Aligned Heading, Description & CTA */}
         <div>
           <h2 className="text-[28px] font-medium leading-[1.18] tracking-[-0.025em] text-[#F3F3F5] sm:text-[34px] lg:text-[38px]">
-            Fred Finds Answers
+            {t("fredFindsAnswersTitle")}
           </h2>
           <p className="mt-4 max-w-[540px] text-[14.5px] leading-[1.55] text-[#9A9AA6]">
-            Fred organizes your company&apos;s scattered knowledge into one searchable place, and
-            finds anything you need across your apps.
+            {t("fredFindsAnswersDesc")}
           </p>
           <div className="mt-6">
             <Link
               href="/auth/signup"
               className="inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-b from-[#8A61FF] to-[#6B3DF0] px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_8px_24px_rgba(112,69,234,0.35)] transition-all hover:brightness-110"
             >
-              <span>Get Started For Free</span>
+              <span>{tCommon("getStartedFree")}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { authApi } from "./api-client";
 import {
   normalizeOnboardingRewards,
@@ -160,6 +160,7 @@ export const workspaceStore = {
 export function useWorkspaceState() {
   const [state, setState] = useState<WorkspaceOnboardingState>(DEFAULT_WORKSPACE_STATE);
   const [hydrated, setHydrated] = useState(false);
+  const logoutPromiseRef = useRef<Promise<void> | null>(null);
 
   useEffect(() => {
     setState(workspaceStore.load());
@@ -211,14 +212,27 @@ export function useWorkspaceState() {
     [],
   );
 
-  const signOutDemo = useCallback(() => {
-    void authApi.logout().catch(() => {});
-    setState((prev) =>
-      workspaceStore.save({
-        ...prev,
-        session: null,
-      }),
-    );
+  const signOutDemo = useCallback(async (): Promise<void> => {
+    if (logoutPromiseRef.current) {
+      return logoutPromiseRef.current;
+    }
+
+    const promise = (async () => {
+      await authApi.logout();
+      setState((prev) =>
+        workspaceStore.save({
+          ...prev,
+          session: null,
+        }),
+      );
+    })();
+
+    logoutPromiseRef.current = promise;
+    try {
+      await promise;
+    } finally {
+      logoutPromiseRef.current = null;
+    }
   }, []);
 
   const resetAll = useCallback(() => {

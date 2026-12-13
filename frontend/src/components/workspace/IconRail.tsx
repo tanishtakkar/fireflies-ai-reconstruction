@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   BarChart2,
@@ -41,7 +41,6 @@ const PRIMARY_RAIL_ITEMS = [
  */
 export function IconRail() {
   const pathname = usePathname();
-  const router = useRouter();
   const {
     state,
     signOutDemo,
@@ -51,6 +50,22 @@ export function IconRail() {
   } = useWorkspace();
   const [profileOpen, setProfileOpen] = useState(false);
   const [loginNotice, setLoginNotice] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+
+  const handleLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    setLogoutError(null);
+    setProfileOpen(false);
+    try {
+      await signOutDemo();
+      window.location.replace("/");
+    } catch {
+      setIsLoggingOut(false);
+      setLogoutError("Unable to confirm logout with the server. Your session may still be active—please try again.");
+    }
+  };
   const analyticsQuery = useAnalyticsOverview();
   const totalMeetings = analyticsQuery.data?.total_meetings ?? 0;
   const usedMinutes = Math.round(analyticsQuery.data?.total_duration_minutes ?? 0);
@@ -186,14 +201,11 @@ export function IconRail() {
                   <div className="mt-2 border-t border-[#242428] pt-2">
                     <button
                       type="button"
-                      onClick={() => {
-                        setProfileOpen(false);
-                        signOutDemo();
-                        router.push("/auth/login");
-                      }}
-                      className="block w-full rounded-md px-1.5 py-1.5 text-left text-[12.5px] text-[#D4D4DC] transition-colors hover:bg-white/5 hover:text-rose-300"
+                      disabled={isLoggingOut}
+                      onClick={() => void handleLogout()}
+                      className="block w-full rounded-md px-1.5 py-1.5 text-left text-[12.5px] text-[#D4D4DC] transition-colors hover:bg-white/5 hover:text-rose-300 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      Logout
+                      {isLoggingOut ? "Logging out..." : "Logout"}
                     </button>
                   </div>
                 </div>
@@ -388,6 +400,23 @@ export function IconRail() {
           <HelpCircle className="h-4 w-4" />
         </button>
       </div>
+      {logoutError && (
+        <div
+          role="alert"
+          data-testid="logout-error-toast"
+          className="fixed bottom-5 right-5 z-[90] flex max-w-sm items-start gap-3 rounded-xl border border-rose-500/40 bg-[#1B1116] px-4 py-3 text-[12.5px] text-rose-200 shadow-2xl"
+        >
+          <span className="flex-1 leading-relaxed">{logoutError}</span>
+          <button
+            type="button"
+            onClick={() => setLogoutError(null)}
+            aria-label="Dismiss logout error"
+            className="shrink-0 rounded px-1.5 py-0.5 text-[11px] text-rose-300 hover:bg-rose-500/20 hover:text-white"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
     </aside>
   );
 }

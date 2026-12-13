@@ -25,7 +25,7 @@ interface WorkspaceContextValue {
   hydrated: boolean;
   updateState: (updater: (prev: WorkspaceOnboardingState) => WorkspaceOnboardingState) => void;
   signInDemo: (provider: DemoAuthProvider, email?: string) => WorkspaceOnboardingState;
-  signOutDemo: () => void;
+  signOutDemo: () => Promise<void>;
   resetAll: () => void;
   toggleIntegration: (slug: string) => void;
   completeOnboardingReward: (
@@ -65,6 +65,41 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [inviteModalOpen, setInviteModalOpen] = useState(false);
   const [addConnectorsModalOpen, setAddConnectorsModalOpen] = useState(false);
   const [chatSearchOpen, setChatSearchOpen] = useState(false);
+  const [bfcacheVerifying, setBfcacheVerifying] = useState(false);
+
+  // Browser back-forward cache (BFCache) restoration guard:
+  // Revalidate authoritative server session before allowing restored workspace UI to appear.
+  useEffect(() => {
+    let active = true;
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      setBfcacheVerifying(true);
+      void (async () => {
+        try {
+          const res = await fetch("/api/v1/auth/session", {
+            method: "GET",
+            credentials: "include",
+            cache: "no-store",
+          });
+          if (!res.ok) {
+            window.location.replace("/");
+            return;
+          }
+          if (active) {
+            setBfcacheVerifying(false);
+          }
+        } catch {
+          window.location.replace("/");
+        }
+      })();
+    };
+
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      active = false;
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
 
   // Global Cmd/Ctrl+K shortcut to open workspace search shell
   useEffect(() => {
@@ -134,6 +169,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setChatSearchOpen,
       }}
     >
+      {bfcacheVerifying && (
+        <div
+          data-testid="bfcache-session-guard"
+          aria-busy="true"
+          className="fixed inset-0 z-[100] bg-[#080808]"
+        />
+      )}
       {children}
     </WorkspaceContext.Provider>
   );

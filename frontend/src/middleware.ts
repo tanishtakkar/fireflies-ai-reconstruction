@@ -33,16 +33,22 @@ function isAdminPath(pathname: string): boolean {
   return pathname === "/admin" || pathname.startsWith("/admin/");
 }
 
-function redirectToLogin(request: NextRequest, clearCookie = false): NextResponse {
-  const loginUrl = request.nextUrl.clone();
-  loginUrl.pathname = "/auth/login";
-  const nextPath = `${request.nextUrl.pathname}${request.nextUrl.search}`;
-  loginUrl.searchParams.set("next", nextPath);
-  const res = NextResponse.redirect(loginUrl);
+function applyNoStoreHeaders(res: NextResponse): NextResponse {
+  res.headers.set("Cache-Control", "private, no-store, max-age=0, must-revalidate");
+  res.headers.set("Pragma", "no-cache");
+  res.headers.set("Expires", "0");
+  return res;
+}
+
+function redirectToLanding(request: NextRequest, clearCookie = false): NextResponse {
+  const landingUrl = request.nextUrl.clone();
+  landingUrl.pathname = "/";
+  landingUrl.search = "";
+  const res = NextResponse.redirect(landingUrl);
   if (clearCookie) {
     res.cookies.delete(SESSION_COOKIE_NAME);
   }
-  return res;
+  return applyNoStoreHeaders(res);
 }
 
 export async function middleware(request: NextRequest) {
@@ -56,7 +62,7 @@ export async function middleware(request: NextRequest) {
 
   const sessionCookie = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   if (!sessionCookie) {
-    return redirectToLogin(request);
+    return redirectToLanding(request);
   }
 
   // Server-side verification against FastAPI auth_sessions (forged/expired cookies fail closed)
@@ -70,23 +76,24 @@ export async function middleware(request: NextRequest) {
     });
 
     if (!verifyRes.ok) {
-      return redirectToLogin(request, true);
+      return redirectToLanding(request, true);
     }
 
     if (requiresAdmin) {
       const principal = (await verifyRes.json()) as { role?: string };
       if (principal.role !== "admin") {
-        return new NextResponse("Forbidden: administrator privileges required.", {
+        const forbidden = new NextResponse("Forbidden: administrator privileges required.", {
           status: 403,
           headers: { "Content-Type": "text/plain; charset=utf-8" },
         });
+        return applyNoStoreHeaders(forbidden);
       }
     }
 
-    return NextResponse.next();
+    return applyNoStoreHeaders(NextResponse.next());
   } catch {
     // Fail closed if auth backend is unreachable
-    return redirectToLogin(request);
+    return redirectToLanding(request);
   }
 }
 
